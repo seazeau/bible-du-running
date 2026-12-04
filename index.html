@@ -1143,7 +1143,7 @@
           if (!hay.includes(q)) return false;
         }
         return true;
-      });
+      }).sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(a.title || '').localeCompare(String(b.title || '')));
     }
 
     function renderMain() {
