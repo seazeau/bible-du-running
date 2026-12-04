@@ -1,0 +1,38 @@
+name: Auto-Alimentation Hebdomadaire
+
+on:
+  schedule:
+    - cron: '0 7 * * 1' # Tous les lundis à 07h00 UTC
+  workflow_dispatch:    # Déclenchable manuellement à tout moment en 1 clic
+
+permissions:
+  contents: write
+
+jobs:
+  auto-publish-science:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collecter, synthétiser et publier les nouvelles études
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/fetch_papers.py --limit 2 --max-new 6 --auto-publish
+
+      - name: Commit & push automatique vers main
+        run: |
+          git config user.name "La Bible du Running Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/references.json
+          if git diff --staged --quiet; then
+            echo "Aucune nouvelle étude cette semaine."
+          else
+            git commit -m "chore(auto): ajout automatique des nouvelles études scientifiques"
+            git push
+          fi

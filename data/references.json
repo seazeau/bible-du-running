@@ -1,0 +1,814 @@
+[
+  {
+    "id": "jones-2024",
+    "title": "The fourth dimension: physiological resilience as an independent determinant of endurance exercise performance",
+    "authors": "Jones AM",
+    "year": 2024,
+    "journal": "The Journal of Physiology, 602(17), 4113-4128",
+    "doi": "10.1113/JP284205",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37606604/",
+    "domain": "physio",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "4e pilier : la durabilité en fin de course",
+    "summary": "Introduit la « résilience physiologique » (ou durabilité) comme 4e déterminant indépendant de la performance : la capacité à limiter la dégradation de la vitesse critique, du seuil et de l’économie de course après plusieurs heures d’effort.",
+    "takeaways": [
+      "Deux coureurs ayant le même profil en laboratoire à l’état frais peuvent diverger fortement au 32e km d’un marathon.",
+      "Travailler la durabilité via des sorties longues progressives, un ravitaillement glucidique élevé et du renforcement musculaire.",
+      "Surveiller la dérive cardiaque (decoupling) sur les sorties longues comme indicateur terrain."
+    ],
+    "limits": "Concept récent dont les protocoles de mesure standardisés en course à pied et les meilleures méthodes d’entraînement restent activement étudiés.",
+    "tags": [
+      "durabilité",
+      "résilience physiologique",
+      "vitesse critique",
+      "marathon",
+      "fatigue"
+    ]
+  },
+  {
+    "id": "hoogkamer-2018",
+    "title": "A Comparison of the Energetic Cost of Running in Marathon Racing Shoes",
+    "authors": "Hoogkamer W, Kipp S, Frank JH, Farina EM, Luo G, Kram R",
+    "year": 2018,
+    "journal": "Sports Medicine, 48(4), 1009-1019",
+    "doi": "10.1007/s40279-017-0811-2",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29143929/",
+    "domain": "biomeca",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "-4 % de coût énergétique moyen",
+    "summary": "Étude emblématique évaluant la première chaussure à mousse PEBA haute résilience et plaque en fibre de carbone (Nike Vaporfly 4 %) face à deux chaussures de marathon classiques à 14, 16 et 18 km/h : réduction moyenne du coût métabolique de 4 %.",
+    "takeaways": [
+      "Le gain provient de la synergie entre mousse super-critique légère à fort retour d’énergie et géométrie/rigidité de la plaque carbone.",
+      "Un gain de 4 % d’économie se traduit typiquement par 2 à 3 % de gain de vitesse sur marathon.",
+      "La réponse individuelle varie fortement (de ~1 % à > 6 %) : tester la chaussure avant la compétition."
+    ],
+    "limits": "Étude financée en partie par le fabricant (avec protocole en laboratoire indépendant), réalisée à allures rapides (14–18 km/h) ; les gains à allures plus lentes (< 12 km/h) sont généralement plus modestes.",
+    "tags": [
+      "chaussures carbone",
+      "super shoes",
+      "économie de course",
+      "Vaporfly",
+      "matériel"
+    ]
+  },
+  {
+    "id": "lauersen-2014",
+    "title": "The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials",
+    "authors": "Lauersen JB, Bertelsen DM, Andersen LB",
+    "year": 2014,
+    "journal": "British Journal of Sports Medicine, 48(11), 871-877",
+    "doi": "10.1136/bjsports-2013-092538",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24100287/",
+    "domain": "blessures",
+    "type": "Méta-analyse / Revue",
+    "evidence": "A",
+    "metric": "-68 % blessures avec renforcement (étirements : 0 %)",
+    "summary": "Méta-analyse majeure portant sur 25 essais contrôlés randomisés (26 610 participants, 3 464 blessures). Démontre que le renforcement musculaire réduit les blessures sportives à moins d’un tiers et divise presque par deux les blessures de surmenage, alors que les étirements n’ont aucun effet préventif significatif.",
+    "takeaways": [
+      "Prioriser 2 séances hebdomadaires de renforcement musculaire progressif plutôt que de compter sur les étirements pour éviter les blessures.",
+      "La proprioception réduit également le risque, mais moins nettement que la musculation.",
+      "Les étirements gardent un intérêt pour la mobilité ou la détente, mais pas comme bouclier anti-blessure."
+    ],
+    "limits": "Inclut plusieurs sports au-delà de la seule course à pied, bien que les mécanismes de tolérance tissulaire s’appliquent directement aux coureurs.",
+    "tags": [
+      "prévention blessures",
+      "renforcement musculaire",
+      "étirements",
+      "méta-analyse",
+      "surmenage"
+    ]
+  },
+  {
+    "id": "mountjoy-2023",
+    "title": "2023 International Olympic Committee’s (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs)",
+    "authors": "Mountjoy M, Ackerman KE, Bailey DM, Burke LM et al.",
+    "year": 2023,
+    "journal": "British Journal of Sports Medicine, 57(17), 1073-1097",
+    "doi": "10.1136/bjsports-2023-106994",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/",
+    "domain": "nutrition",
+    "type": "Consensus",
+    "evidence": "A",
+    "metric": "Déficit énergétique relatif (REDs) : femmes & hommes",
+    "summary": "Mise à jour majeure du consensus du CIO sur le syndrome de déficit énergétique relatif dans le sport (REDs). Distingue faible disponibilité énergétique adaptable vs problématique et souligne le rôle spécifique du manque de glucides.",
+    "takeaways": [
+      "Le REDs touche aussi bien les coureuses que les coureurs, souvent involontairement lors d’une hausse de volume.",
+      "Signaux d’alerte : fractures de fatigue à répétition, aménorrhée/troubles du cycle, baisse de libido/testostérone, fatigue chronique, baisse de performance.",
+      "Assurer une disponibilité énergétique et glucidique suffisante autour des séances clés pour protéger l’os, les hormones et la progression."
+    ],
+    "limits": "Le calcul exact de la disponibilité énergétique (kcal/kg de masse maigre) reste difficile au quotidien ; le dépistage clinique (outil IOC REDs CAT2) prévaut.",
+    "tags": [
+      "REDs",
+      "disponibilité énergétique",
+      "fracture de fatigue",
+      "femmes",
+      "CIO",
+      "consensus"
+    ]
+  },
+  {
+    "id": "millet-2011-utmb",
+    "title": "Neuromuscular Consequences of an Extreme Mountain Ultra-Marathon (UTMB)",
+    "authors": "Millet GY, Tomazin K, Verges S, Vincent C, Bonnefoy R, Boisson RC et al.",
+    "year": 2011,
+    "journal": "PLoS ONE, 6(2), e17059",
+    "doi": "10.1371/journal.pone.0017059",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3043077/",
+    "domain": "psycho",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "-35 % force quadriceps après 166 km / 9500 m D+",
+    "summary": "Étude terrain pionnière menée sur l’Ultra-Trail du Mont-Blanc (166 km, 9 500 m D+) mesurant la perte de force maximale volontaire, l’activation centrale et les dommages musculaires avant et après la course.",
+    "takeaways": [
+      "Les contractions excentriques répétées en descente provoquent des pertes de force majeures (~35 % sur les extenseurs du genou).",
+      "Intégrer du travail excentrique spécifique (descentes maîtrisées, renforcement quadriceps/mollets) en préparation d’ultra.",
+      "Prévoir une récupération post-ultra complète (plusieurs semaines) même lorsque les courbatures disparaissent après 4–5 jours."
+    ],
+    "limits": "Échantillon de coureurs finishers volontaires (n = 22) ; les résultats varient selon la technicité et la durée de l’épreuve.",
+    "tags": [
+      "UTMB",
+      "ultra-trail",
+      "descente",
+      "excentrique",
+      "quadriceps",
+      "récupération"
+    ]
+  },
+  {
+    "id": "llanos-lagos-2024",
+    "title": "Effect of Strength Training Programs in Middle- and Long-Distance Runners’ Economy at Different Running Speeds: A Systematic Review with Meta-analysis",
+    "authors": "Llanos-Lagos C, Ramirez-Campillo R, Moran J, Sáez de Villarreal E",
+    "year": 2024,
+    "journal": "Sports Medicine, 54(4), 895-932",
+    "doi": "10.1007/s40279-023-01978-y",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38165636/",
+    "domain": "blessures",
+    "type": "Méta-analyse / Revue",
+    "evidence": "A",
+    "metric": "Charges lourdes (≥ 80 % 1RM) + Pliométrie",
+    "summary": "Méta-analyse récente analysant l’effet des différentes méthodes de musculation (lourde, pliométrique, combinée, sous-maximale) sur l’économie de course selon la vitesse de course.",
+    "takeaways": [
+      "Les charges lourdes (≥ 80 % 1RM, faibles répétitions) et les programmes combinés (lourd + pliométrie) offrent les meilleurs gains d’économie.",
+      "La pliométrie est particulièrement efficace à des vitesses de course modérées à rapides.",
+      "Le travail léger en séries longues (« endurance musculaire ») a beaucoup moins d’impact sur l’économie de course."
+    ],
+    "limits": "Nécessite une maîtrise technique préalable des mouvements polyarticulaires (squat, soulevé de terre, fentes) et une période minimale de 6 à 10 semaines.",
+    "tags": [
+      "musculation",
+      "pliométrie",
+      "économie de course",
+      "charges lourdes",
+      "méta-analyse"
+    ]
+  },
+  {
+    "id": "casado-2023",
+    "title": "Does Lactate-Guided Threshold Interval Training within a High-Volume Low-Intensity Approach Represent the \"Next Step\" in Distance Running Training?",
+    "authors": "Casado A, Foster C, Bakken M, Tjelta LI",
+    "year": 2023,
+    "journal": "International Journal of Environmental Research and Public Health / SJSP",
+    "doi": "10.3390/ijerph20053782",
+    "url": "https://sjsp.aearedo.es/index.php/sjsp/article/view/norwegian-double-threshold-method-distance-running",
+    "domain": "physio",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "Double seuil contrôlé (2–3 mmol/L lactate)",
+    "summary": "Analyse détaillée du modèle norvégien (popularisé par Marius Bakken et les frères Ingebrigtsen) combinant haut volume facile et deux séances de fractionné au seuil le même jour, strictement calibrées par lactatémie (2 à 3 mmol/L).",
+    "takeaways": [
+      "Contrôler l’intensité sous-seuil permet d’accumuler un grand volume de travail aérobie qualitatif sans épuisement nerveux.",
+      "Pour les coureurs amateurs (50–90 km/sem), retenir l’esprit (séances sub-threshold maîtrisées avec récupérations courtes) sans forcément doubler dans la même journée.",
+      "Sans lecteur de lactate, cibler une allure semi-marathon maîtrisée (83–87 % FCmax, RPE modéré)."
+    ],
+    "limits": "Littérature encore essentiellement observationnelle sur des coureurs élites de 1500–5000 m (150–180 km/sem) ; absence d’essais contrôlés randomisés longs sur marathon.",
+    "tags": [
+      "méthode norvégienne",
+      "double seuil",
+      "lactate",
+      "Ingebrigtsen",
+      "fractionné"
+    ]
+  },
+  {
+    "id": "seiler-2010",
+    "title": "What is best practice for training intensity and duration distribution in endurance athletes?",
+    "authors": "Seiler S",
+    "year": 2010,
+    "journal": "International Journal of Sports Physiology and Performance, 5(3), 276-291",
+    "doi": "10.1123/ijspp.5.3.276",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20861519/",
+    "domain": "physio",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "Modèle polarisé ~80 % facile / 20 % intense",
+    "summary": "Synthèse de référence analysant la répartition des intensités d’entraînement chez les athlètes d’endurance d’élite. Montre qu’environ 80 % des séances sont réalisées à basse intensité (sous le premier seuil ventilatoire/lactique) et 15–20 % à haute intensité.",
+    "takeaways": [
+      "Courir vraiment lentement lors des footings d’endurance fondamentale pour maximiser le volume sans stress autonome excessif.",
+      "Éviter la « zone grise » systématique (trop rapide pour bien récupérer, trop lente pour un stimulus maximal).",
+      "Réserver 1 à 2 séances clés par semaine aux intensités élevées bien récupérées."
+    ],
+    "limits": "Observation issue majoritairement d’athlètes s’entraînant 10 à 13 fois/semaine ; chez les amateurs à faible volume (< 4 h/sem), un modèle pyramidal fonctionne souvent tout aussi bien.",
+    "tags": [
+      "polarisé",
+      "80/20",
+      "zones d’intensité",
+      "endurance fondamentale",
+      "périodisation"
+    ]
+  },
+  {
+    "id": "jeukendrup-2014",
+    "title": "A Step Towards Personalized Sports Nutrition: Carbohydrate Intake During Exercise",
+    "authors": "Jeukendrup A",
+    "year": 2014,
+    "journal": "Sports Medicine, 44(Suppl 1), S25-S33",
+    "doi": "10.1007/s40279-014-0148-z",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807/",
+    "domain": "nutrition",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "30 g/h (1–2 h) → 60–90+ g/h (> 2 h 30)",
+    "summary": "Cadre de référence mondial pour les apports glucidiques à l’effort en fonction de la durée. Explique le rôle des transporteurs intestinaux multiples (SGLT1 pour glucose + GLUT5 pour fructose) permettant de dépasser la limite de 60 g/h.",
+    "takeaways": [
+      "Effort 1–2 h : 30 g/h ; 2–3 h : 60 g/h ; > 2 h 30 (marathon, ultra) : jusqu’à 90 g/h avec un mix glucose/fructose (ratio ~2:1 ou 1:0,8).",
+      "L’intestin s’entraîne (« gut training ») : pratiquer sa stratégie nutritionnelle sur les sorties longues plusieurs semaines avant la course.",
+      "Adapter l’apport à l’intensité absolue : un coureur plus lent oxyde moins de glucides qu’un élite."
+    ],
+    "limits": "Des travaux récents explorent jusqu’à 100–120 g/h chez les élites, mais le risque de troubles gastro-intestinaux augmente nettement sans entraînement digestif.",
+    "tags": [
+      "glucides",
+      "gut training",
+      "marathon",
+      "fructose",
+      "ravitaillement"
+    ]
+  },
+  {
+    "id": "these-stet-2025",
+    "title": "Performance, fatigue et récupération : une comparaison entre le trail running et la course à pied sur route",
+    "authors": "Thèse de doctorat (en cours) — Université Jean Monnet (Saint-Étienne)",
+    "year": 2025,
+    "journal": "Theses.fr — Réf. s417357 (Laboratoire LIBM)",
+    "doi": "s417357",
+    "url": "https://theses.fr/s417357",
+    "domain": "psycho",
+    "type": "Thèse de doctorat",
+    "evidence": "C",
+    "metric": "Comparaison directe Route vs Trail",
+    "summary": "Travaux doctoraux récents du laboratoire stéphanois (référence internationale en physiologie du trail) comparant directement les déterminants de la performance, la cinétique de fatigue et la récupération entre course sur route et trail running.",
+    "takeaways": [
+      "À durée d’effort comparable, les contraintes mécaniques (dénivelé, terrain instable) créent une signature de fatigue distincte en trail.",
+      "Ne pas transposer aveuglément les délais de récupération d’un marathon route à un trail de durée équivalente.",
+      "Suivre les publications issues du LIBM (Saint-Étienne) pour rester à la pointe de la science du trail francophone."
+    ],
+    "limits": "Thèse en cours (démarrée en 2025) : les résultats définitifs seront consolidés au fil des publications associées.",
+    "tags": [
+      "thèse française",
+      "trail",
+      "route",
+      "fatigue",
+      "récupération",
+      "LIBM"
+    ]
+  },
+  {
+    "id": "joyner-2008",
+    "title": "Endurance exercise performance: the physiology of champions",
+    "authors": "Joyner MJ, Coyle EF",
+    "year": 2008,
+    "journal": "The Journal of Physiology, 586(1), 35-44",
+    "doi": "10.1113/jphysiol.2007.143834",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17901124/",
+    "domain": "physio",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "3 piliers : VO2max × Seuil × Économie",
+    "summary": "Article fondateur modélisant la performance en endurance autour de trois déterminants physiologiques majeurs : la consommation maximale d’oxygène (VO2max), la fraction de VO2max soutenable au seuil lactique et l’économie de course (coût énergétique).",
+    "takeaways": [
+      "Un VO2max élevé ne suffit pas : à niveau égal, le seuil lactique et l’économie de course départagent les coureurs.",
+      "Structurer une préparation autour des trois leviers plutôt que de ne travailler que la VMA.",
+      "L’économie de course continue de s’améliorer sur plusieurs années de volume aérobie cumulé."
+    ],
+    "limits": "Modèle mesuré à l’état frais qui n’intégrait pas encore la notion de dérive en fin d’épreuve (durabilité), ajoutée plus tard par Andrew Jones (2024).",
+    "tags": [
+      "VO2max",
+      "seuil lactique",
+      "économie de course",
+      "modèle physiologique",
+      "marathon"
+    ]
+  },
+  {
+    "id": "heiderscheit-2011",
+    "title": "Effects of Step Rate Manipulation on Joint Mechanics during Running",
+    "authors": "Heiderscheit BC, Chumanov ES, Michalski MP, Wille CM, Ryan MB",
+    "year": 2011,
+    "journal": "Medicine & Science in Sports & Exercise, 43(2), 296-302",
+    "doi": "10.1249/MSS.0b013e3181ebedf4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3022995/",
+    "domain": "biomeca",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "+5 à +10 % cadence = charge genou/hanche réduite",
+    "summary": "Analyse biomécanique 3D chez 45 coureurs récréatifs montrant qu’une augmentation subtile de la cadence (+5 % à +10 % par rapport à la cadence spontanée) réduit significativement l’absorption d’énergie mécanique au genou et à la hanche.",
+    "takeaways": [
+      "Inutile de viser dogmatiquement 180 pas/min : une hausse modérée de +5 % suffit souvent à réduire le freinage (overstriding).",
+      "Outil clinique de choix en réathlétisation du syndrome fémoro-patellaire ou des douleurs de hanche.",
+      "Une hausse ≤ 10 % n’altère quasiment pas le coût énergétique, contrairement aux changements plus extrêmes."
+    ],
+    "limits": "Mesures aiguës sur tapis roulant ; le transfert de charge vers la cheville et le tendon d’Achille impose une transition progressive.",
+    "tags": [
+      "cadence",
+      "foulée",
+      "genou",
+      "biomécanique",
+      "overstriding"
+    ]
+  },
+  {
+    "id": "gabbett-2016",
+    "title": "The training—injury prevention paradox: should athletes be training smarter and harder?",
+    "authors": "Gabbett TJ",
+    "year": 2016,
+    "journal": "British Journal of Sports Medicine, 50(5), 273-280",
+    "doi": "10.1136/bjsports-2015-095788",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26758673/",
+    "domain": "blessures",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "Paradoxe charge chronique protectrice",
+    "summary": "Expose le « paradoxe entraînement-blessure » : ce ne sont pas les charges élevées en soi qui blessent, mais les augmentations trop rapides de charge aiguë par rapport à la charge chronique à laquelle les tissus sont habitués.",
+    "takeaways": [
+      "Construire une base chronique solide protège contre les blessures lors des pics de compétition.",
+      "Éviter les sauts brusques de volume ou d’intensité (notamment après une coupure, maladie ou vacances).",
+      "Suivre la charge interne (durée × RPE) autant que le kilométrage brut."
+    ],
+    "limits": "Le ratio mathématique ACWR (Acute:Chronic Workload Ratio) a depuis été critiqué sur le plan statistique ; retenir le principe biologique de progressivité plutôt qu’un seuil chiffré rigide.",
+    "tags": [
+      "charge d’entraînement",
+      "progressivité",
+      "ACWR",
+      "prévention blessures",
+      "RPE"
+    ]
+  },
+  {
+    "id": "racinais-2015",
+    "title": "Consensus Recommendations on Training and Competing in the Heat",
+    "authors": "Racinais S, Alonso JM, Coutts AJ, Flouris AD, Girard O et al.",
+    "year": 2015,
+    "journal": "British Journal of Sports Medicine, 49(18), 1164-1173",
+    "doi": "10.1136/bjsports-2015-094915",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26069301/",
+    "domain": "nutrition",
+    "type": "Consensus",
+    "evidence": "A",
+    "metric": "Acclimatation chaleur : 7 à 14 jours",
+    "summary": "Déclaration de consensus international sur l’entraînement et la compétition par temps chaud. Détaille les adaptations cardiovasculaires (expansion du volume plasmatique, baisse de FC, sudation plus précoce) et les stratégies de refroidissement.",
+    "takeaways": [
+      "Prévoir au moins 7 jours — idéalement 10 à 14 jours — d’exposition progressive à la chaleur (60–90 min/jour) avant un objectif estival.",
+      "Utiliser le pré-refroidissement (boissons fraîches, serviettes glacées, aspersion) et adapter son allure dès le départ par forte chaleur/humidité.",
+      "L’acclimatation thermique améliore le volume plasmatique et peut même produire des effets bénéfiques par temps tempéré."
+    ],
+    "limits": "Les protocoles de sauna ou bains chauds post-séance sont des alternatives pratiques lorsque le climat local est frais, mais induisent une charge thermique supplémentaire à doser.",
+    "tags": [
+      "chaleur",
+      "thermorégulation",
+      "acclimatation",
+      "cooling",
+      "consensus"
+    ]
+  },
+  {
+    "id": "marcora-2009",
+    "title": "Mental fatigue impairs physical performance in humans",
+    "authors": "Marcora SM, Staiano W, Manning V",
+    "year": 2009,
+    "journal": "Journal of Applied Physiology, 106(3), 857-864",
+    "doi": "10.1152/japplphysiol.91324.2008",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19131473/",
+    "domain": "psycho",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "-15 % temps jusqu’à épuisement sous fatigue mentale",
+    "summary": "Expérience croisée randomisée démontrant que 90 minutes de tâche cognitive exigeante avant un effort d’endurance réduisent le temps jusqu’à épuisement d’environ 15 %, sans altération cardiorespiratoire ou métabolique, uniquement via une perception de l’effort (RPE) plus élevée.",
+    "takeaways": [
+      "Le cerveau et la perception de l’effort jouent un rôle décisif dans l’arrêt ou le ralentissement en course (modèle psychobiologique).",
+      "Éviter la surcharge cognitive (écrans, stress décisionnel prolongé) dans les heures précédant une course ou une séance clé.",
+      "Des outils mentaux (discours interne positif / self-talk, découpage d’objectif, caféine) réduisent le RPE et améliorent l’endurance."
+    ],
+    "limits": "Protocole réalisé sur ergocycle en laboratoire (n = 16) ; le débat scientifique continue entre modèle psychobiologique pur et limites physiologiques périphériques.",
+    "tags": [
+      "fatigue mentale",
+      "psychologie",
+      "RPE",
+      "modèle psychobiologique",
+      "self-talk"
+    ]
+  },
+  {
+    "id": "lieberman-2010",
+    "title": "Foot strike patterns and collision forces in habitually barefoot versus shod runners",
+    "authors": "Lieberman DE, Venkadesan M, Werbel WA, Daoud AI et al.",
+    "year": 2010,
+    "journal": "Nature, 463(7280), 531-535",
+    "doi": "10.1038/nature08723",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20111000/",
+    "domain": "biomeca",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "Pic d’impact réduit en attaque avant-pied",
+    "summary": "Étude célèbre publiée dans Nature comparant des coureurs habituellement pieds nus et chaussés. Montre que l’attaque avant-pied/médio-pied réduit le pic transitoire de force d’impact au contact initial grâce à la compliance de la cheville.",
+    "takeaways": [
+      "L’attaque talon n’est pas intrinsèquement « mauvaise », mais modifie la répartition des contraintes (plus sur genou/tibia vs plus sur mollet/Achille en avant-pied).",
+      "Ne jamais changer brutalement de pose de pied ou passer au minimalisme sans transition longue (plusieurs mois).",
+      "Renforcer les muscles intrinsèques du pied et le complexe mollet-Achille avant toute baisse de drop."
+    ],
+    "limits": "L’étude n’a pas démontré une réduction globale du taux de blessures : l’attaque avant-pied diminue les impacts au genou mais augmente fortement les contraintes sur le tendon d’Achille et les métatarses.",
+    "tags": [
+      "pose de pied",
+      "minimalisme",
+      "attaque talon",
+      "forces d’impact",
+      "drop"
+    ]
+  },
+  {
+    "id": "silbernagel-2007",
+    "title": "Continued sports activity, using a pain-monitoring model, during rehabilitation in patients with Achilles tendinopathy: a randomized controlled study",
+    "authors": "Silbernagel KG, Thomeé R, Eriksson BI, Karlsson J",
+    "year": 2007,
+    "journal": "American Journal of Sports Medicine, 35(6), 897-906",
+    "doi": "10.1177/0363546506298279",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17307888/",
+    "domain": "blessures",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "Douleur tolérée ≤ 5/10 sans aggravation à 24 h",
+    "summary": "Essai contrôlé randomisé fondateur démontrant que les patients souffrant de tendinopathie d’Achille peuvent poursuivre une activité sportive encadrée via un modèle de surveillance de la douleur (échelle 0–10) sans compromettre leur guérison à 12 mois.",
+    "takeaways": [
+      "Le repos complet prolongé affaiblit le tendon : privilégier une mise en charge progressive (lourd-lent / excentrique-concentrique).",
+      "Feu vert si la douleur pendant et après la séance reste ≤ 4–5/10 et que la raideur matinale n’augmente pas le lendemain.",
+      "La rééducation tendineuse s’inscrit sur 12 semaines minimum, avec un suivi fonctionnel."
+    ],
+    "limits": "S’applique à la tendinopathie corporéale d’Achille ; ne pas transposer tel quel aux fractures de fatigue (qui exigent une décharge stricte).",
+    "tags": [
+      "tendinopathie",
+      "Achille",
+      "réathlétisation",
+      "douleur",
+      "protocole Silbernagel"
+    ]
+  },
+  {
+    "id": "fullagar-2015",
+    "title": "Sleep and Athletic Performance: The Effects of Sleep Loss on Exercise Performance, and Physiological and Cognitive Responses to Exercise",
+    "authors": "Fullagar HHK, Skorski S, Duffield R, Hammes D, Coutts AJ, Meyer T",
+    "year": 2015,
+    "journal": "Sports Medicine, 45(2), 161-186",
+    "doi": "10.1007/s40279-014-0260-0",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25315456/",
+    "domain": "nutrition",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "Sommeil < 7 h = RPE accru & récupération altérée",
+    "summary": "Revue exhaustive sur l’impact de la privation et de la restriction chronique de sommeil sur la performance d’endurance, la perception de l’effort (RPE), la cognition et les marqueurs hormonaux/immunitaires.",
+    "takeaways": [
+      "Une seule mauvaise nuit avant une course altère peu la capacité physiologique maximale, mais la dette chronique dégrade nettement l’endurance et augmente le risque de blessure.",
+      "Viser 7 à 9 h de sommeil par nuit (voire plus en période de gros volume) et utiliser la sieste courte (20–30 min) en complément.",
+      "Protéger la régularité des horaires de coucher et limiter les séances très intenses tard le soir."
+    ],
+    "limits": "La majorité des études mesurent la privation aiguë totale (24–36 h) plutôt que la restriction partielle chronique typique des coureurs actifs professionnellement.",
+    "tags": [
+      "sommeil",
+      "récupération",
+      "RPE",
+      "immunité",
+      "fatigue"
+    ]
+  },
+  {
+    "id": "balsalobre-2016",
+    "title": "Effects of Strength Training on Running Economy in Highly Trained Runners: A Systematic Review With Meta-Analysis of Controlled Trials",
+    "authors": "Balsalobre-Fernández C, Santos-Concejero J, Grivas GV",
+    "year": 2016,
+    "journal": "Journal of Strength and Conditioning Research, 30(8), 2361-2368",
+    "doi": "10.1519/JSC.0000000000001316",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26694507/",
+    "domain": "blessures",
+    "type": "Méta-analyse / Revue",
+    "evidence": "A",
+    "metric": "+2 à +4 % d’économie sans prise de masse",
+    "summary": "Méta-analyse ciblant spécifiquement des coureurs très entraînés (VO2max > 60 mL/kg/min). Confirme qu’un programme de 8 à 12 semaines de musculation (2–3 fois/sem, charges modérées à lourdes + pliométrie) améliore fortement l’économie de course sans hypertrophie néfaste.",
+    "takeaways": [
+      "Même chez des coureurs déjà très entraînés, le potentiel d’adaptation neuromusculaire reste important.",
+      "La crainte de « prendre trop de poids » en soulevant lourd est infondée dans un contexte d’entraînement d’endurance concurrent.",
+      "Format type efficace : 2 séances/semaine de 30–40 min, 2–4 exercices bas du corps."
+    ],
+    "limits": "Nombre restreint d’essais contrôlés inclus (5 études) répondant aux critères stricts de haut niveau.",
+    "tags": [
+      "renforcement",
+      "haut niveau",
+      "économie de course",
+      "neuromusculaire",
+      "méta-analyse"
+    ]
+  },
+  {
+    "id": "millet-2011-flush",
+    "title": "Can neuromuscular fatigue explain running strategies and performance in ultra-marathons? The flush model",
+    "authors": "Millet GY",
+    "year": 2011,
+    "journal": "Sports Medicine, 41(6), 489-506",
+    "doi": "10.2165/11588760-000000000-00000",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21615190/",
+    "domain": "psycho",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "Modèle « Flush » (fatigue centrale & périphérique)",
+    "summary": "Revue conceptuelle majeure de Guillaume Millet proposant le « Flush Model » pour expliquer la régulation de l’allure et la performance en ultra-marathon à partir de l’interaction entre fatigue centrale, dommages musculaires périphériques, privation de sommeil et motivation.",
+    "takeaways": [
+      "En ultra-trail, la fatigue centrale (baisse de la commande nerveuse) devient prépondérante par rapport à la seule fatigue musculaire locale.",
+      "Gérer son allure dès le début et préserver les quadriceps en descente retarde l’atteinte de la « réserve de sécurité ».",
+      "La motivation, la nutrition et le sommeil modulent directement la tolérance à la fatigue sur très longue distance."
+    ],
+    "limits": "Modèle holistique difficile à quantifier entièrement en temps réel sur le terrain.",
+    "tags": [
+      "ultra-trail",
+      "fatigue neuromusculaire",
+      "modèle Flush",
+      "Millet",
+      "gestion d’allure"
+    ]
+  },
+  {
+    "id": "videbaek-2015",
+    "title": "Incidence of Running-Related Injuries Per 1000 h of Running in Different Types of Runners: A Systematic Review and Meta-Analysis",
+    "authors": "Videbæk S, Bueno AM, Nielsen RO, Rasmussen S",
+    "year": 2015,
+    "journal": "Sports Medicine, 45(7), 1017-1026",
+    "doi": "10.1007/s40279-015-0333-8",
+    "url": "https://www.researchgate.net/publication/276067913_Incidence_of_Running-Related_Injuries_Per_1000_h_of_running_in_Different_Types_of_Runners_A_Systematic_Review_and_Meta-Analysis",
+    "domain": "blessures",
+    "type": "Méta-analyse / Revue",
+    "evidence": "A",
+    "metric": "17,8 blessures/1000 h débutants vs 7,7 récréatifs",
+    "summary": "Méta-analyse quantifiant le risque de blessure pour 1 000 heures de course selon le profil. Les coureurs débutants présentent un taux plus de deux fois supérieur (17,8 / 1000 h) aux coureurs récréatifs réguliers (7,7 / 1000 h).",
+    "takeaways": [
+      "La phase la plus critique pour la blessure est les 6 à 12 premiers mois de pratique : privilégier l’alternance marche/course.",
+      "Les tissus ostéo-tendineux s’adaptent plus lentement que le système cardio-respiratoire.",
+      "Comparer les risques par heure d’exposition est plus pertinent que le simple pourcentage annuel."
+    ],
+    "limits": "Moins de données disponibles pour les ultra-traileurs et coureurs élites sur piste.",
+    "tags": [
+      "débutants",
+      "incidence",
+      "1000 heures",
+      "épidémiologie",
+      "méta-analyse"
+    ]
+  },
+  {
+    "id": "barnes-2015",
+    "title": "Strategies to Improve Running Economy",
+    "authors": "Barnes KR, Kilding AE",
+    "year": 2015,
+    "journal": "Sports Medicine, 45(1), 37-56",
+    "doi": "10.1007/s40279-014-0246-y",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25164465/",
+    "domain": "biomeca",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "Revue complète des leviers de l’économie",
+    "summary": "Revue de référence passant au crible toutes les interventions visant à améliorer l’économie de course : musculation lourde, pliométrie, entraînement en côte, altitude, volume aérobie, nutrition (nitrates) et biomécanique.",
+    "takeaways": [
+      "Les interventions les plus robustes pour gagner 2 à 8 % d’économie sont le renforcement musculaire lourd/explosif et la pliométrie.",
+      "La raideur musculo-tendineuse (leg stiffness) optimise la restitution d’énergie élastique à chaque foulée.",
+      "Les étirements statiques intensifs avant la course peuvent nuire à la raideur élastique et donc à l’économie."
+    ],
+    "limits": "Revue narrative antérieure à l’arrivée des chaussures à plaque carbone (2017–2018).",
+    "tags": [
+      "économie de course",
+      "pliométrie",
+      "raideur tendineuse",
+      "côtes",
+      "performance"
+    ]
+  },
+  {
+    "id": "sawka-2007",
+    "title": "American College of Sports Medicine Position Stand: Exercise and Fluid Replacement",
+    "authors": "Sawka MN, Burke LM, Eichner ER, Maughan RJ, Montain SJ, Stachenfeld NS",
+    "year": 2007,
+    "journal": "Medicine & Science in Sports & Exercise, 39(2), 377-390",
+    "doi": "10.1249/mss.0b013e31802ca597",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17277604/",
+    "domain": "nutrition",
+    "type": "Consensus",
+    "evidence": "A",
+    "metric": "Limiter la perte hydrique < 2 % & éviter la surhydratation",
+    "summary": "Position officielle de l’ACSM détaillant la physiologie de la déshydratation, l’estimation individuelle du taux de sudation, le rôle du sodium et la prévention de l’hyponatrémie associée à l’exercice (EAH).",
+    "takeaways": [
+      "Se peser avant/après une sortie d’1 h dans des conditions similaires à la course pour connaître son taux de sudation individuel (souvent 0,5 à 1,5 L/h).",
+      "Ne jamais boire au-delà de ses pertes sudorales : la prise de poids en course expose à l’hyponatrémie potentiellement grave.",
+      "Apporter du sodium (électrolytes) lors des efforts prolongés (> 2 h) ou par forte chaleur."
+    ],
+    "limits": "Le seuil strict des 2 % de perte de masse corporelle est débattu en compétition réelle : de nombreux marathoniens élites performent avec 3–4 % de perte hydrique.",
+    "tags": [
+      "hydratation",
+      "sodium",
+      "hyponatrémie",
+      "ACSM",
+      "consensus"
+    ]
+  },
+  {
+    "id": "tanaka-2008",
+    "title": "Endurance exercise performance in Masters athletes: age-associated changes and underlying physiological mechanisms",
+    "authors": "Tanaka H, Seals DR",
+    "year": 2008,
+    "journal": "The Journal of Physiology, 586(1), 55-63",
+    "doi": "10.1113/jphysiol.2007.141879",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17717011/",
+    "domain": "psycho",
+    "type": "Méta-analyse / Revue",
+    "evidence": "B",
+    "metric": "Déclin lent 35–55 ans, accéléré après 60 ans",
+    "summary": "Revue de référence sur le vieillissement physiologique des athlètes d’endurance Masters. Montre que la baisse de performance est principalement liée à la diminution du VO2max (via la FC maximale et le volume d’entraînement), alors que l’économie de course et le seuil relatif restent remarquablement préservés.",
+    "takeaways": [
+      "Maintenir un stimulus d’intensité (séances seuil / VO2max) et de renforcement musculaire freine nettement le déclin lié à l’âge.",
+      "L’économie de course ne se dégrade pratiquement pas avec l’âge chez les coureurs réguliers.",
+      "Adapter la récupération (davantage de jours faciles entre séances dures) et l’apport protéique chez les coureurs > 40–50 ans."
+    ],
+    "limits": "Données historiques comportant une majorité d’athlètes masculins ; la recherche spécifique sur les femmes masters (périménopause/ménopause) reste en plein essor.",
+    "tags": [
+      "masters",
+      "vieillissement",
+      "VO2max",
+      "longévité",
+      "profils spécifiques"
+    ]
+  },
+  {
+    "id": "vangent-2007",
+    "title": "Incidence and determinants of lower extremity running injuries in long distance runners: a systematic review",
+    "authors": "van Gent RN, Siem D, van Middelkoop M, van Os AG et al.",
+    "year": 2007,
+    "journal": "British Journal of Sports Medicine, 41(8), 469-480",
+    "doi": "10.1136/bjsm.2006.033548",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2465455/",
+    "domain": "blessures",
+    "type": "Méta-analyse / Revue",
+    "evidence": "A",
+    "metric": "Genou = site n°1 (7–50 %) · 19–79 % d’incidence",
+    "summary": "Revue systématique de référence sur l’épidémiologie des blessures des membres inférieurs chez les coureurs de fond. Identifie le genou comme la zone la plus touchée et l’antécédent de blessure comme facteur de risque majeur.",
+    "takeaways": [
+      "Un antécédent de blessure est le meilleur prédicteur d’une nouvelle blessure : ne jamais bâcler la réathlétisation.",
+      "Les zones prioritaires à renforcer chez le coureur sont le complexe genou-hanche, la jambe (tibia/mollet) et le pied.",
+      "L’augmentation progressive du volume peut avoir un effet protecteur sur le genou via l’adaptation tissulaire."
+    ],
+    "limits": "Forte hétérogénéité des définitions de « blessure » entre les études incluses, expliquant la large fourchette d’incidence.",
+    "tags": [
+      "épidémiologie",
+      "genou",
+      "facteurs de risque",
+      "blessures",
+      "revue systématique"
+    ]
+  },
+  {
+    "id": "daniels-2022",
+    "title": "Daniels’ Running Formula (4e édition)",
+    "authors": "Daniels J",
+    "year": 2022,
+    "journal": "Human Kinetics (Ouvrage de référence)",
+    "doi": "ISBN 978-1-7182-0366-2",
+    "url": "https://us.humankinetics.com/products/daniels-running-formula-4th-edition",
+    "domain": "physio",
+    "type": "Livre de référence",
+    "evidence": "C",
+    "metric": "Système VDOT & 5 zones d’allure (E, M, T, I, R)",
+    "summary": "Ouvrage incontournable de physiologie appliquée à l’entraînement du coureur. Introduit l’indice VDOT (reliant performance chronométrique et allures d’entraînement) et une périodisation structurée en 4 phases du 800 m au marathon.",
+    "takeaways": [
+      "Calibrer ses allures d’entraînement sur ses performances réelles actuelles (VDOT) et non sur un chrono rêvé.",
+      "Chaque séance doit avoir un objectif physiologique précis : Easy, Marathon, Threshold, Interval ou Repetition.",
+      "Maintenir un palier de volume pendant 3 à 4 semaines avant d’augmenter la charge."
+    ],
+    "limits": "Les tables VDOT supposent une équivalence entre distances qui peut surestimer le potentiel marathon chez les coureurs manquant de volume aérobie.",
+    "tags": [
+      "VDOT",
+      "périodisation",
+      "allures",
+      "plans d’entraînement",
+      "classique"
+    ]
+  },
+  {
+    "id": "these-reims-2019",
+    "title": "Gestion des modifications podales et des pressions plantaires en ultra-trail par des semelles orthopédiques équipées de barres rétro-capitales métatarsiennes",
+    "authors": "Thèse de doctorat — Université de Reims Champagne-Ardenne",
+    "year": 2019,
+    "journal": "Theses.fr — NNT : 2019REIMS005",
+    "doi": "2019REIMS005",
+    "url": "https://theses.fr/2019REIMS005",
+    "domain": "psycho",
+    "type": "Thèse de doctorat",
+    "evidence": "C",
+    "metric": "Réduction des pressions avant-pied en ultra-trail",
+    "summary": "Thèse de doctorat étudiant les modifications du pied et des pressions plantaires en ultra-trail ainsi que l’effet immédiat, à 4 semaines et à 12 semaines de semelles équipées de barres rétro-capitales (BRC) sur la répartition des pressions et la cinématique.",
+    "takeaways": [
+      "En longue distance / ultra-trail, le pied s’élargit et les pressions sous les têtes métatarsiennes augmentent : choisir une toe-box suffisamment large.",
+      "Les semelles avec barre rétro-capitale réduisent efficacement les hyperpressions de l’avant-pied dès les premières semaines.",
+      "Toute adaptation orthopédique doit être testée sur 4 à 12 semaines avant une compétition majeure."
+    ],
+    "limits": "Échantillon expérimental longitudinal restreint (10 coureurs par groupe) ; l’indication d’orthèses reste individuelle.",
+    "tags": [
+      "thèse française",
+      "ultra-trail",
+      "podologie",
+      "pressions plantaires",
+      "pied"
+    ]
+  },
+  {
+    "id": "these-stet-2008",
+    "title": "Les facteurs mécaniques influençant le rendement en course à pied",
+    "authors": "Thèse de doctorat — Université Jean Monnet (Saint-Étienne)",
+    "year": 2008,
+    "journal": "Theses.fr — NNT : 2008STET001T",
+    "doi": "2008STET001T",
+    "url": "https://theses.fr/2008STET001T",
+    "domain": "biomeca",
+    "type": "Thèse de doctorat",
+    "evidence": "C",
+    "metric": "Cycle étirement-détente & énergie élastique",
+    "summary": "Thèse française développant une méthode de quantification des rendements musculaires (phases négative et positive) et de l’énergie élastique stockée/restituée lors de la course à pied en fonction de la vitesse et de la gravité.",
+    "takeaways": [
+      "La quantité d’énergie élastique restituée diminue significativement (-30 %) lorsque la vitesse ou l’amplitude du cycle étirement-détente est réduite.",
+      "Courir trop lentement ou de façon excessivement « écrasée » exploite moins bien le ressort tendineux.",
+      "Intégrer des lignes droites dynamiques (éducatifs / strides) aide à entretenir l’efficacité du cycle étirement-détente."
+    ],
+    "limits": "Travaux expérimentaux de laboratoire nécessitant une interprétation prudente pour l’ultra-endurance sur terrain irrégulier.",
+    "tags": [
+      "thèse française",
+      "énergie élastique",
+      "rendement mécanique",
+      "cycle étirement-détente"
+    ]
+  },
+  {
+    "id": "levine-1997",
+    "title": "\"Living high-training low\": effect of moderate-altitude acclimatization with low-altitude training on performance",
+    "authors": "Levine BD, Stray-Gundersen J",
+    "year": 1997,
+    "journal": "Journal of Applied Physiology, 83(1), 102-112",
+    "doi": "10.1152/jappl.1997.83.1.102",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9216951/",
+    "domain": "physio",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "LHTL : 2500 m vie / 1250 m entraînement",
+    "summary": "Étude princeps démontrant que vivre à altitude modérée (~2500 m) tout en effectuant les séances intenses plus bas (~1250 m) augmente la masse d’hémoglobine et le VO2max tout en préservant les vitesses d’entraînement, améliorant le chrono sur 5000 m au niveau de la mer.",
+    "takeaways": [
+      "Un stage efficace en altitude dure généralement 3 à 4 semaines autour de 2000–2500 m.",
+      "Vérifier impérativement la ferritine (statut martial) avant tout stage en hypoxie pour permettre l’érythropoïèse.",
+      "Réduire les allures cibles les premiers jours d’acclimatation."
+    ],
+    "limits": "Forte variabilité interindividuelle (« répondeurs » vs « non-répondeurs ») et contraintes logistiques importantes.",
+    "tags": [
+      "altitude",
+      "LHTL",
+      "hypoxie",
+      "hémoglobine",
+      "VO2max"
+    ]
+  },
+  {
+    "id": "noakes-2003",
+    "title": "Lore of Running (4e édition)",
+    "authors": "Noakes T",
+    "year": 2003,
+    "journal": "Human Kinetics (Ouvrage encyclopédique)",
+    "doi": "ISBN 978-0-87322-959-3",
+    "url": "https://us.humankinetics.com/",
+    "domain": "psycho",
+    "type": "Livre de référence",
+    "evidence": "C",
+    "metric": "Encyclopédie de référence (> 900 pages)",
+    "summary": "Monument historique de la science de la course à pied couvrant physiologie, entraînement, histoire des grands champions, blessures, hydratation et le célèbre modèle du « Gouverneur Central » (régulation cérébrale de l’effort).",
+    "takeaways": [
+      "Indispensable pour comprendre l’évolution historique des théories d’entraînement (Lydiard, Cerutty, Igloi, etc.).",
+      "A contribué à sensibiliser le monde du marathon aux dangers de la surhydratation (hyponatrémie).",
+      "À lire avec un regard critique actualisé sur certains chapitres (nutrition low-carb, chaussures modernes)."
+    ],
+    "limits": "Ouvrage publié en 2003 : certaines sections (chaussures carbone, nutrition glucidique moderne, durabilité) ont été dépassées par la recherche des 15 dernières années.",
+    "tags": [
+      "classique",
+      "encyclopédie",
+      "gouverneur central",
+      "histoire",
+      "entraînement"
+    ]
+  }
+]
