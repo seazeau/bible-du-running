@@ -1,4 +1,4 @@
-name: Auto-Alimentation Hebdomadaire
+name: Auto-Alimentation Études Complètes
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  auto-publish-science:
+  fetch-fulltext-studies:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,10 +20,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Collecter, synthétiser et publier les nouvelles études
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/fetch_papers.py --limit 2 --max-new 6 --auto-publish
+      - name: Récupérer les vraies études complètes (Europe PMC Open Access + Thèses PDF HAL)
+        run: python3 scripts/fetch_papers.py --limit 3 --max-new 10 --auto-publish
 
       - name: Commit & push automatique vers main
         run: |
@@ -33,6 +31,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "Aucune nouvelle étude cette semaine."
           else
-            git commit -m "chore(auto): ajout automatique des nouvelles études scientifiques"
+            git commit -m "chore(auto): ajout de nouvelles études complètes Open Access & PDF"
             git push
           fi

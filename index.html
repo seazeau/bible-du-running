@@ -513,21 +513,38 @@
             <div id="drawer-metric" class="font-serif-display italic text-2xl sm:text-3xl text-[var(--foreground)] leading-snug"></div>
           </blockquote>
 
-          <!-- Summary with Drop Cap -->
-          <div class="space-y-3">
-            <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">I. Synthèse scientifique</h3>
+          <!-- Full-Text Official Study Banner (if PDF / Open Access available) -->
+          <div id="drawer-oa-bar" class="hidden p-4 bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="font-mono-ed text-[10px] uppercase tracking-[0.22em] text-[var(--primary)] font-semibold">Accès Libre · Étude Complète</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Texte intégral officiel &amp; document PDF téléchargeable.</div>
+            </div>
+            <a id="drawer-pdf-top" href="#" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2 font-mono-ed text-[11px] uppercase tracking-[0.16em] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 no-underline">
+              Ouvrir le PDF intégral ↗
+            </a>
+          </div>
+
+          <!-- Real Full-Text Official Sections (Europe PMC / HAL) -->
+          <div id="drawer-fulltext-wrap" class="hidden space-y-6">
+            <div id="drawer-fulltext-sections" class="space-y-6"></div>
+          </div>
+
+          <!-- Summary with Drop Cap (for references without embedded XML full text) -->
+          <div id="drawer-summary-wrap" class="space-y-3">
+            <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Abstract / Présentation</h3>
             <p id="drawer-summary" class="drop-cap font-serif-body text-[15px] sm:text-base text-[var(--foreground)] leading-[1.75]"></p>
           </div>
 
-          <!-- Takeaways -->
-          <div class="space-y-3">
-            <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">II. Du laboratoire au terrain</h3>
+          <!-- Takeaways (shown only when present) -->
+          <div id="drawer-takeaways-wrap" class="space-y-3">
+            <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Points clés de l’étude</h3>
             <ol id="drawer-takeaways" class="divide-y divide-[var(--border)] border-y border-[var(--border)]"></ol>
           </div>
 
-          <!-- Critical Reading -->
-          <div class="bg-[var(--content)] border-l-2 border-[var(--primary)] p-5 space-y-1.5">
-            <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">III. Regard critique &amp; limites</h3>
+          <!-- Critical Reading (shown only when present) -->
+          <div id="drawer-limits-wrap" class="bg-[var(--content)] border-l-2 border-[var(--primary)] p-5 space-y-1.5">
+            <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Limites &amp; nuances</h3>
             <p id="drawer-limits" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
           </div>
 
@@ -570,10 +587,16 @@
           <button id="drawer-btn-bibtex" type="button" class="px-2.5 py-1.5 border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">BibTeX</button>
           <button id="drawer-btn-delete" type="button" class="hidden px-2.5 py-1.5 border border-[var(--border)] text-[var(--error)] cursor-pointer">Suppr.</button>
         </div>
-        <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer"
-          class="px-4 py-1.5 bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 no-underline">
-          Source ↗
-        </a>
+        <div class="flex items-center gap-2">
+          <a id="drawer-pdf-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="hidden px-3.5 py-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 no-underline">
+            PDF ↗
+          </a>
+          <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-4 py-1.5 bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 no-underline">
+            Étude originale ↗
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -826,7 +849,8 @@
       { v: 'all', l: 'Tout' },
       { v: 'fav', l: '★ Favoris' },
       { v: 'unread', l: 'À lire' },
-      { v: 'read', l: '✓ Lues' }
+      { v: 'read', l: '✓ Lues' },
+      { v: 'fulltext', l: 'PDF / Intégral' }
     ];
 
     function renderChips() {
@@ -877,6 +901,7 @@
         if (filters.status === 'fav' && !state.favs.includes(r.id)) return false;
         if (filters.status === 'read' && !state.read.includes(r.id)) return false;
         if (filters.status === 'unread' && state.read.includes(r.id)) return false;
+        if (filters.status === 'fulltext' && !(r.pdfUrl || (r.fullTextSections && r.fullTextSections.length))) return false;
         if (filters.tag && !(r.tags || []).some(t => t.toLowerCase() === filters.tag.toLowerCase())) return false;
         if (q) {
           const hay = [
@@ -1080,7 +1105,7 @@
             class="px-2 py-0.5 border cursor-pointer transition-colors ${isRead ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
             ${isRead ? '✓ LU' : 'À LIRE'}
           </button>
-          ${hasNote ? '<span class="text-[var(--primary)]">NOTE</span>' : ''}
+          ${r.pdfUrl ? '<span class="px-1.5 py-0.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">PDF</span>' : ''}${hasNote ? '<span class="text-[var(--primary)]">NOTE</span>' : ''}
         </div>`;
     }
 
@@ -1215,14 +1240,60 @@
         mBox.classList.add('hidden');
       }
 
-      document.getElementById('drawer-summary').textContent = ref.summary;
-      document.getElementById('drawer-takeaways').innerHTML = (ref.takeaways || []).map((t, i) => `
-        <li class="py-3.5 flex items-start gap-4 text-sm text-[var(--foreground)]">
-          <span class="font-serif-display italic text-xl text-[var(--primary)] leading-none shrink-0">0${i + 1}</span>
-          <span class="font-serif-body leading-relaxed">${escapeHtml(t)}</span>
-        </li>`).join('');
+      const oaBar = document.getElementById('drawer-oa-bar');
+      const pdfTop = document.getElementById('drawer-pdf-top');
+      const pdfBtn = document.getElementById('drawer-pdf-btn');
+      if (ref.pdfUrl) {
+        oaBar.classList.remove('hidden');
+        pdfTop.href = ref.pdfUrl;
+        pdfBtn.href = ref.pdfUrl;
+        pdfBtn.classList.remove('hidden');
+      } else {
+        oaBar.classList.add('hidden');
+        pdfBtn.classList.add('hidden');
+      }
 
-      document.getElementById('drawer-limits').textContent = ref.limits || 'Non spécifiées.';
+      const ftWrap = document.getElementById('drawer-fulltext-wrap');
+      const ftContainer = document.getElementById('drawer-fulltext-sections');
+      const sumWrap = document.getElementById('drawer-summary-wrap');
+      if (ref.fullTextSections && ref.fullTextSections.length) {
+        ftWrap.classList.remove('hidden');
+        sumWrap.classList.add('hidden');
+        ftContainer.innerHTML = ref.fullTextSections.map((sec, sIdx) => {
+          const paras = String(sec.content || '').split(/\n\n+/).map((p, pIdx) =>
+            `<p class="${sIdx === 0 && pIdx === 0 ? 'drop-cap ' : ''}font-serif-body text-[15px] text-[var(--foreground)] leading-[1.8]">${escapeHtml(p)}</p>`
+          ).join('');
+          return `
+            <section class="space-y-2.5 pb-5 border-b border-[var(--card-border)]">
+              <h3 class="font-mono-ed text-[11px] uppercase tracking-[0.22em] text-[var(--primary)] font-semibold">${escapeHtml(sec.heading)}</h3>
+              <div class="space-y-3">${paras}</div>
+            </section>`;
+        }).join('');
+      } else {
+        ftWrap.classList.add('hidden');
+        sumWrap.classList.remove('hidden');
+        document.getElementById('drawer-summary').textContent = ref.summary;
+      }
+
+      const tkWrap = document.getElementById('drawer-takeaways-wrap');
+      if (ref.takeaways && ref.takeaways.length) {
+        tkWrap.classList.remove('hidden');
+        document.getElementById('drawer-takeaways').innerHTML = ref.takeaways.map((t, i) => `
+          <li class="py-3.5 flex items-start gap-4 text-sm text-[var(--foreground)]">
+            <span class="font-serif-display italic text-xl text-[var(--primary)] leading-none shrink-0">0${i + 1}</span>
+            <span class="font-serif-body leading-relaxed">${escapeHtml(t)}</span>
+          </li>`).join('');
+      } else {
+        tkWrap.classList.add('hidden');
+      }
+
+      const limWrap = document.getElementById('drawer-limits-wrap');
+      if (ref.limits && ref.limits.trim()) {
+        limWrap.classList.remove('hidden');
+        document.getElementById('drawer-limits').textContent = ref.limits;
+      } else {
+        limWrap.classList.add('hidden');
+      }
 
       const tagsEl = document.getElementById('drawer-tags');
       tagsEl.innerHTML = (ref.tags || []).map(tag => `
