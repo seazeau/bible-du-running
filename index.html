@@ -1536,7 +1536,7 @@
         sumWrap.classList.remove('hidden');
         document.getElementById('drawer-summary').textContent = ref.summary;
         loadFtEl.classList.add('hidden');
-        if (ref.doi && ref.doi.startsWith('10.')) {
+        if (ref.pmcid || (ref.doi && ref.doi.startsWith('10.'))) {
           loadFtEl.classList.remove('hidden');
           loadLiveFullText(ref).then(result => {
             if (activeRefId !== ref.id) return;
@@ -1882,14 +1882,17 @@
     // Live on-demand Europe PMC Full-Text XML fetcher (zero truncation)
     async function loadLiveFullText(ref) {
       try {
-        const q = encodeURIComponent(`DOI:"${ref.doi}"`);
-        const searchRes = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&resultType=core&format=json`);
-        if (!searchRes.ok) return null;
-        const searchJson = await searchRes.json();
-        const hit = searchJson?.resultList?.result?.[0];
-        if (!hit) return null;
-
-        const pmcid = hit.pmcid;
+        let pmcid = ref.pmcid || null;
+        let hit = null;
+        if (!pmcid && ref.doi) {
+          const q = encodeURIComponent(`DOI:"${ref.doi}"`);
+          const searchRes = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&resultType=core&format=json`);
+          if (searchRes.ok) {
+            const searchJson = await searchRes.json();
+            hit = searchJson?.resultList?.result?.[0] || null;
+            pmcid = hit?.pmcid || null;
+          }
+        }
         const sections = [];
         let pdfUrl = null;
 
@@ -1924,7 +1927,7 @@
         }
 
         // Fallback: display complete verbatim official abstract if publisher blocks full-text XML
-        if (!sections.length && hit.abstractText) {
+        if (!sections.length && hit && hit.abstractText) {
           const cleanAbs = hit.abstractText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
           if (cleanAbs.length > 60) {
             sections.push({

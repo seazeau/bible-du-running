@@ -3,7 +3,12 @@ name: Auto-Alimentation Études Complètes
 on:
   schedule:
     - cron: '0 7 * * 1' # Tous les lundis à 07h00 UTC
-  workflow_dispatch:    # Déclenchable manuellement à tout moment en 1 clic
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "Nombre max de nouvelles études à ajouter"
+        required: false
+        default: "120"
 
 permissions:
   contents: write
@@ -21,7 +26,7 @@ jobs:
           python-version: '3.12'
 
       - name: Récupérer les vraies études complètes (Europe PMC Open Access + Thèses PDF HAL)
-        run: python3 scripts/fetch_papers.py --limit 3 --max-new 10 --auto-publish
+        run: python3 scripts/fetch_papers.py --limit 18 --max-new "${{ github.event.inputs.max_new || '30' }}" --auto-publish
 
       - name: Commit & push automatique vers main
         run: |

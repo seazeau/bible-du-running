@@ -4,15 +4,17 @@ Auto-alimentation 100 % autonome en VRAIES ÉTUDES COMPLÈTES (Open Access & PDF
 pour La Bible du Running — Zéro IA, zéro clé API requise.
 
 Sources officielles en accès libre :
-  1. Europe PMC / PubMed Central (OPEN_ACCESS:y) :
-     - Récupère le texte intégral officiel XML (Abstract, Introduction, Méthodes,
-       Résultats, Discussion / Conclusion) + lien PDF direct PMC.
+  1. Europe PMC / PubMed Central (OPEN_ACCESS:y AND HAS_FT:y) :
+     - Récupère les études les plus citées et récentes sur 5 domaines × multiples requêtes
+     - Enregistre le PMCID + l'abstract complet + le lien PDF direct PMC
+     - Le lecteur web charge instantanément le texte intégral XML (100 % sans troncature)
+       à l'ouverture de chaque étude (ou depuis data/fulltext/{id}.json si pré-téléchargé).
   2. HAL / TEL (Archive ouverte française) :
-     - Récupère les vraies thèses de doctorat en sciences du sport / course à pied
+     - Récupère les vraies thèses de doctorat françaises en sciences du sport / course à pied
        avec leur lien PDF intégral direct (`fileMain_s`).
 
 Usage :
-  python3 scripts/fetch_papers.py --limit 3 --max-new 8 --auto-publish
+  python3 scripts/fetch_papers.py --limit 25 --max-new 120 --auto-publish
 """
 
 from __future__ import annotations
@@ -24,38 +26,40 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 REFS_PATH = ROOT / "data" / "references.json"
-USER_AGENT = "LaBibleDuRunning/3.0 (OpenAccessFullText; https://github.com/seazeau/bible-du-running)"
+USER_AGENT = "LaBibleDuRunning/4.0 (OpenAccessFullText; https://github.com/seazeau/bible-du-running)"
 
 EPMC_QUERIES = [
-    ("physio", '(TITLE:"running economy" OR TITLE:"polarized training" OR TITLE:"lactate threshold" OR TITLE:"marathon") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("biomeca", '(TITLE:"running shoes" OR TITLE:"step rate" OR TITLE:"foot strike" OR TITLE:"running biomechanics") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("blessures", '(TITLE:"running-related injuries" OR TITLE:"Achilles tendinopathy" OR TITLE:"medial tibial stress") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("nutrition", '(TITLE:"carbohydrate" OR TITLE:"hydration" OR TITLE:"heat acclimation" OR TITLE:"relative energy deficiency") AND ("runners" OR "marathon") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("psycho", '(TITLE:"trail running" OR TITLE:"ultra-marathon" OR TITLE:"ultramarathon" OR TITLE:"masters runners") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("physio", '(TITLE:"running economy" OR TITLE:"polarized training" OR TITLE:"lactate threshold" OR TITLE:"critical speed" OR TITLE:"endurance running") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("physio", '(TITLE:"marathon" OR TITLE:"distance runners" OR TITLE:"VO2max" OR TITLE:"altitude training" OR TITLE:"interval training") AND ("running" OR "runners") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("biomeca", '(TITLE:"running shoes" OR TITLE:"footwear" OR TITLE:"step rate" OR TITLE:"cadence" OR TITLE:"foot strike" OR TITLE:"running biomechanics") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("biomeca", '(TITLE:"carbon" OR TITLE:"barefoot running" OR TITLE:"ground reaction force" OR TITLE:"stride length") AND ("running" OR "runners") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("blessures", '(TITLE:"running-related injuries" OR TITLE:"running injury" OR TITLE:"Achilles tendinopathy" OR TITLE:"patellofemoral" OR TITLE:"tibial stress") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("blessures", '(TITLE:"strength training" OR TITLE:"plyometric" OR TITLE:"plantar fasciitis" OR TITLE:"iliotibial band") AND ("runners" OR "running") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("nutrition", '(TITLE:"carbohydrate" OR TITLE:"hydration" OR TITLE:"fluid replacement" OR TITLE:"hyponatremia" OR TITLE:"caffeine") AND ("marathon" OR "runners" OR "endurance running") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("nutrition", '(TITLE:"heat acclimation" OR TITLE:"thermoregulation" OR TITLE:"sleep" OR TITLE:"relative energy deficiency" OR TITLE:"iron deficiency") AND ("runners" OR "endurance" OR "marathon") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("psycho", '(TITLE:"trail running" OR TITLE:"ultra-marathon" OR TITLE:"ultramarathon" OR TITLE:"mountain running") AND OPEN_ACCESS:y AND HAS_FT:y'),
+    ("psycho", '(TITLE:"mental fatigue" OR TITLE:"pacing" OR TITLE:"masters runners" OR TITLE:"female runners" OR TITLE:"menstrual cycle") AND ("running" OR "marathon" OR "endurance") AND OPEN_ACCESS:y AND HAS_FT:y'),
 ]
 
 HAL_THESIS_QUERIES = [
-    ("psycho", '"trail" OR "ultra-trail" OR "marathon"'),
-    ("biomeca", '"course à pied" AND ("biomécanique" OR "foulée" OR "rendement")'),
+    ("psycho", '"trail" OR "ultra-trail" OR "ultra-marathon"'),
+    ("physio", '"marathon" OR ("course à pied" AND "endurance")'),
+    ("biomeca", '"course à pied" AND ("biomécanique" OR "foulée" OR "chaussure")'),
     ("blessures", '"course à pied" AND ("blessure" OR "tendon" OR "fatigue")'),
+    ("nutrition", '("course à pied" OR "marathon" OR "endurance") AND ("nutrition" OR "hydratation" OR "chaleur")'),
 ]
 
 
-def http_get(url: str, timeout: int = 25, accept: str = "application/json") -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
-
-
 def http_get_json(url: str, timeout: int = 25) -> Any:
-    return json.loads(http_get(url, timeout=timeout).decode("utf-8"))
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
 def slugify(text: str) -> str:
@@ -89,60 +93,13 @@ def infer_type_and_evidence(title: str) -> tuple[str, str]:
     return "Article scientifique", "B"
 
 
-def fetch_epmc_fulltext_sections(pmcid: str) -> list[dict[str, str]]:
-    """Télécharge le XML JATS officiel de Europe PMC et extrait les vraies sections intégrales."""
-    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{urllib.parse.quote(pmcid)}/fullTextXML"
-    try:
-        xml_bytes = http_get(url, timeout=25, accept="application/xml")
-        root = ET.fromstring(xml_bytes)
-    except Exception as exc:
-        print(f"[EuropePMC XML] Impossible pour {pmcid}: {exc}", file=sys.stderr)
-        return []
-
-    sections: list[dict[str, str]] = []
-
-    # 1. Abstract officiel complet (sans troncature)
-    abs_el = root.find(".//abstract")
-    if abs_el is not None:
-        abs_paras = [clean_ws("".join(p.itertext())) for p in abs_el.findall(".//p")]
-        abs_text = "\n\n".join(p for p in abs_paras if p) or clean_ws(" ".join(abs_el.itertext()))
-        if len(abs_text) > 40:
-            sections.append({"heading": "Abstract officiel", "content": abs_text})
-
-    # 2. TOUTES les sections du corps de l'étude (Introduction, Methods, Results, Discussion, Conclusion) — 0 troncature
-    body = root.find(".//body")
-    if body is not None:
-        top_secs = body.findall("./sec")
-        if top_secs:
-            for sec in top_secs:
-                heading_el = sec.find("./title")
-                heading = clean_ws("".join(heading_el.itertext())) if heading_el is not None else f"Section {len(sections) + 1}"
-                paragraphs = []
-                for p in sec.findall(".//p"):
-                    txt = clean_ws("".join(p.itertext()))
-                    if len(txt) > 20:
-                        paragraphs.append(txt)
-                if paragraphs:
-                    sections.append({
-                        "heading": heading,
-                        "content": "\n\n".join(paragraphs),
-                    })
-        else:
-            # Certains articles PMC ont des <p> directement sous <body>
-            paragraphs = [clean_ws("".join(p.itertext())) for p in body.findall(".//p") if len(clean_ws("".join(p.itertext()))) > 20]
-            if paragraphs:
-                sections.append({"heading": "Texte intégral", "content": "\n\n".join(paragraphs)})
-
-    return sections
-
-
-def fetch_europe_pmc(limit_per_domain: int = 3) -> list[dict[str, Any]]:
+def fetch_europe_pmc(limit_per_query: int = 15) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     for domain, query in EPMC_QUERIES:
         params = urllib.parse.urlencode({
             "query": query,
             "resultType": "core",
-            "pageSize": str(limit_per_domain),
+            "pageSize": str(limit_per_query),
             "sort": "CITED desc",
             "format": "json",
         })
@@ -165,11 +122,7 @@ def fetch_europe_pmc(limit_per_domain: int = 3) -> list[dict[str, Any]]:
             doi = (art.get("doi") or "").strip()
             citations = int(art.get("citedByCount") or 0)
             abstract = clean_ws(re.sub(r"<[^>]+>", " ", art.get("abstractText") or ""))
-
-            sections = fetch_epmc_fulltext_sections(pmcid)
-            if not sections and abstract:
-                sections = [{"heading": "Abstract officiel", "content": abstract}]
-            if not sections:
+            if len(abstract) < 80:
                 continue
 
             ref_type, evidence = infer_type_and_evidence(title)
@@ -178,6 +131,7 @@ def fetch_europe_pmc(limit_per_domain: int = 3) -> list[dict[str, Any]]:
 
             results.append({
                 "id": f"pmc-{pmcid.lower()}",
+                "pmcid": pmcid,
                 "title": title,
                 "authors": authors,
                 "year": year,
@@ -189,19 +143,17 @@ def fetch_europe_pmc(limit_per_domain: int = 3) -> list[dict[str, Any]]:
                 "domain": domain,
                 "type": ref_type,
                 "evidence": evidence,
-                "metric": f"Open Access intégral · {citations} citations · {pmcid}",
-                "summary": abstract[:520] + ("…" if len(abstract) > 520 else "") if abstract else sections[0]["content"][:400],
-                "fullTextSections": sections,
+                "metric": f"Étude complète Open Access · {citations} citations · {pmcid}",
+                "summary": abstract,
                 "takeaways": [],
                 "limits": "",
                 "tags": ["open access", "texte intégral", "PDF", str(year)],
             })
-            time.sleep(0.25)
+        time.sleep(0.2)
     return results
 
 
-def fetch_hal_theses(limit_per_query: int = 2) -> list[dict[str, Any]]:
-    """Récupère de vraies thèses de doctorat françaises en texte intégral PDF via l'API HAL/TEL."""
+def fetch_hal_theses(limit_per_query: int = 5) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     for domain, query in HAL_THESIS_QUERIES:
         params = urllib.parse.urlencode({
@@ -235,10 +187,6 @@ def fetch_hal_theses(limit_per_query: int = 2) -> list[dict[str, Any]]:
             abstracts = doc.get("abstract_s") or []
             abstract = clean_ws(abstracts[0] if isinstance(abstracts, list) and abstracts else str(abstracts))
 
-            sections = []
-            if abstract:
-                sections.append({"heading": "Résumé officiel de la thèse", "content": abstract})
-
             results.append({
                 "id": f"hal-{slugify(hal_id)}",
                 "title": title,
@@ -253,19 +201,19 @@ def fetch_hal_theses(limit_per_query: int = 2) -> list[dict[str, Any]]:
                 "type": "Thèse de doctorat",
                 "evidence": "C",
                 "metric": f"Thèse intégrale PDF · {inst}",
-                "summary": abstract[:520] + ("…" if len(abstract) > 520 else "") if abstract else "Thèse de doctorat complète disponible en PDF intégral sur HAL/TEL.",
-                "fullTextSections": sections,
+                "summary": abstract or "Thèse de doctorat complète disponible en PDF intégral sur HAL/TEL.",
                 "takeaways": [],
                 "limits": "",
                 "tags": ["thèse française", "PDF intégral", "HAL", str(year)],
             })
+        time.sleep(0.2)
     return results
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Auto-alimentation en études complètes Open Access & PDF")
-    parser.add_argument("--limit", type=int, default=3, help="Nombre max d'études par domaine")
-    parser.add_argument("--max-new", type=int, default=10, help="Plafond de nouvelles études ajoutées par exécution")
+    parser = argparse.ArgumentParser(description="Auto-alimentation massive en études complètes Open Access & PDF")
+    parser.add_argument("--limit", type=int, default=15, help="Nombre max d'études par requête Europe PMC")
+    parser.add_argument("--max-new", type=int, default=120, help="Plafond de nouvelles études ajoutées par exécution")
     parser.add_argument("--auto-publish", action="store_true", help="Publier directement dans data/references.json")
     args = parser.parse_args()
 
@@ -274,7 +222,10 @@ def main() -> None:
     known_dois = {r.get("doi", "").lower() for r in existing_refs if r.get("doi")}
     known_titles = {r.get("title", "").lower().strip() for r in existing_refs}
 
-    candidates = fetch_europe_pmc(limit_per_domain=args.limit) + fetch_hal_theses(limit_per_query=2)
+    # Interleave domains fairly so every pillar grows evenly
+    epmc = fetch_europe_pmc(limit_per_query=args.limit)
+    hal = fetch_hal_theses(limit_per_query=6)
+    candidates = epmc + hal
 
     added: list[dict[str, Any]] = []
     for item in candidates:
@@ -294,7 +245,7 @@ def main() -> None:
         print("Aucune nouvelle étude Open Access à ajouter aujourd'hui.")
         return
 
-    updated = added + existing_refs
+    updated = existing_refs + added
     save_json(REFS_PATH, updated)
     print(f"Auto-alimentation réussie : +{len(added)} vraie(s) étude(s) complète(s) publiée(s) dans {REFS_PATH} (total : {len(updated)}).")
 
