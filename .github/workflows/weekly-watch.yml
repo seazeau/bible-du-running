@@ -32,5 +32,6 @@ jobs:
             echo "Aucune nouvelle étude cette semaine."
           else
             git commit -m "chore(auto): ajout de nouvelles études complètes Open Access & PDF"
+            git pull --rebase origin main
             git push
           fi
