@@ -682,7 +682,7 @@
   <!-- EDITORIAL ARTICLE READER DRAWER (WITH PROGRESS BAR)       -->
   <!-- ========================================================= -->
   <div id="detail-drawer" class="drawer-backdrop fixed inset-0 z-50 hidden justify-end bg-black/65 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div class="drawer-panel bg-[var(--card)] border-l border-[var(--border)] w-full max-w-2xl h-full flex flex-col shadow-2xl relative">
+    <div id="drawer-panel-box" class="drawer-panel bg-[var(--card)] border-l border-[var(--border)] w-full max-w-3xl h-full flex flex-col shadow-2xl relative transition-[max-width] duration-300">
       <!-- Reading Progress Bar -->
       <div class="h-[3px] w-full bg-[var(--border)] shrink-0">
         <div id="reader-progress" class="h-full bg-[var(--primary)] transition-all duration-100" style="width: 0%"></div>
@@ -697,10 +697,16 @@
 
           <div class="absolute top-4 left-5 right-5 flex items-center justify-between">
             <span id="drawer-dossier-tag" class="font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/55 backdrop-blur-sm px-3 py-1 border on-photo-line"></span>
-            <button id="btn-close-detail" type="button" aria-label="Fermer l'article"
-              class="w-9 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo flex items-center justify-center text-lg hover:bg-black/80 cursor-pointer">
-              &times;
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="btn-expand-drawer" type="button" title="Mode lecture plein écran"
+                class="px-3 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo font-mono-ed text-[10px] uppercase tracking-wider hover:bg-black/80 cursor-pointer">
+                ⤢ Plein écran
+              </button>
+              <button id="btn-close-detail" type="button" aria-label="Fermer l'article"
+                class="w-9 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo flex items-center justify-center text-lg hover:bg-black/80 cursor-pointer">
+                &times;
+              </button>
+            </div>
           </div>
 
           <div class="absolute bottom-5 left-6 right-6 sm:left-9 sm:right-9 space-y-2">
@@ -738,9 +744,21 @@
             </a>
           </div>
 
+          <!-- Live Full-Text Loader Status -->
+          <div id="drawer-loading-ft" class="hidden py-4 px-4 border border-[var(--border)] bg-[var(--content)] font-mono-ed text-xs text-[var(--muted-foreground)]">
+            Chargement du texte intégral officiel depuis Europe PMC…
+          </div>
+
           <!-- Real Full-Text Official Sections (Europe PMC / HAL) -->
           <div id="drawer-fulltext-wrap" class="hidden space-y-6">
-            <div id="drawer-fulltext-sections" class="space-y-6"></div>
+            <div id="drawer-toc-wrap" class="hidden p-4 bg-[var(--content)] border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-ed text-[10px] uppercase tracking-[0.22em] text-[var(--muted-foreground)]">Sommaire de l’étude complète</span>
+                <span id="drawer-word-count" class="font-mono-ed text-[10px] text-[var(--muted-foreground)]"></span>
+              </div>
+              <div id="drawer-toc" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div id="drawer-fulltext-sections" class="space-y-7"></div>
           </div>
 
           <!-- Summary with Drop Cap (for references without embedded XML full text) -->
@@ -1468,24 +1486,68 @@
 
       const ftWrap = document.getElementById('drawer-fulltext-wrap');
       const ftContainer = document.getElementById('drawer-fulltext-sections');
+      const tocWrap = document.getElementById('drawer-toc-wrap');
+      const tocEl = document.getElementById('drawer-toc');
+      const wcEl = document.getElementById('drawer-word-count');
       const sumWrap = document.getElementById('drawer-summary-wrap');
-      if (ref.fullTextSections && ref.fullTextSections.length) {
+      const loadFtEl = document.getElementById('drawer-loading-ft');
+
+      function renderSectionsUI(sections, pdfUrlOverride) {
+        if (pdfUrlOverride) {
+          oaBar.classList.remove('hidden');
+          pdfTop.href = pdfUrlOverride;
+          pdfBtn.href = pdfUrlOverride;
+          pdfBtn.classList.remove('hidden');
+        }
         ftWrap.classList.remove('hidden');
         sumWrap.classList.add('hidden');
-        ftContainer.innerHTML = ref.fullTextSections.map((sec, sIdx) => {
+        const totalWords = sections.reduce((acc, s) => acc + String(s.content || '').split(/\s+/).filter(Boolean).length, 0);
+        if (sections.length > 1) {
+          tocWrap.classList.remove('hidden');
+          wcEl.textContent = `≈ ${totalWords.toLocaleString('fr-FR')} mots · ${sections.length} sections`;
+          tocEl.innerHTML = sections.map((sec, i) => `
+            <a href="#ft-sec-${i}" class="px-2.5 py-1 border border-[var(--border)] bg-[var(--card)] font-mono-ed text-[10px] text-[var(--foreground)] hover:border-[var(--primary)] no-underline">
+              ${escapeHtml(sec.heading)}
+            </a>`).join('');
+        } else {
+          tocWrap.classList.add('hidden');
+        }
+        ftContainer.innerHTML = sections.map((sec, sIdx) => {
           const paras = String(sec.content || '').split(/\n\n+/).map((p, pIdx) =>
-            `<p class="${sIdx === 0 && pIdx === 0 ? 'drop-cap ' : ''}font-serif-body text-[15px] text-[var(--foreground)] leading-[1.8]">${escapeHtml(p)}</p>`
+            `<p class="${sIdx === 0 && pIdx === 0 ? 'drop-cap ' : ''}font-serif-body text-[15px] sm:text-base text-[var(--foreground)] leading-[1.85]">${escapeHtml(p)}</p>`
           ).join('');
           return `
-            <section class="space-y-2.5 pb-5 border-b border-[var(--card-border)]">
-              <h3 class="font-mono-ed text-[11px] uppercase tracking-[0.22em] text-[var(--primary)] font-semibold">${escapeHtml(sec.heading)}</h3>
-              <div class="space-y-3">${paras}</div>
+            <section id="ft-sec-${sIdx}" class="space-y-3 pb-6 border-b border-[var(--card-border)] scroll-mt-4">
+              <h3 class="font-mono-ed text-xs uppercase tracking-[0.22em] text-[var(--primary)] font-semibold">${escapeHtml(sec.heading)}</h3>
+              <div class="space-y-3.5">${paras}</div>
             </section>`;
         }).join('');
+      }
+
+      const cachedFt = window.__ftCache?.[ref.id];
+      if (ref.fullTextSections && ref.fullTextSections.length) {
+        loadFtEl.classList.add('hidden');
+        renderSectionsUI(ref.fullTextSections, ref.pdfUrl);
+      } else if (cachedFt) {
+        loadFtEl.classList.add('hidden');
+        renderSectionsUI(cachedFt.sections, cachedFt.pdfUrl);
       } else {
         ftWrap.classList.add('hidden');
         sumWrap.classList.remove('hidden');
         document.getElementById('drawer-summary').textContent = ref.summary;
+        loadFtEl.classList.add('hidden');
+        if (ref.doi && ref.doi.startsWith('10.')) {
+          loadFtEl.classList.remove('hidden');
+          loadLiveFullText(ref).then(result => {
+            if (activeRefId !== ref.id) return;
+            loadFtEl.classList.add('hidden');
+            if (result && result.sections && result.sections.length) {
+              window.__ftCache = window.__ftCache || {};
+              window.__ftCache[ref.id] = result;
+              renderSectionsUI(result.sections, result.pdfUrl);
+            }
+          });
+        }
       }
 
       const tkWrap = document.getElementById('drawer-takeaways-wrap');
@@ -1807,6 +1869,76 @@
         statusEl.textContent = 'Impossible de récupérer automatiquement cette référence (' + err.message + ').';
       }
     });
+
+
+    // Fullscreen toggle for comfortable full-study reading
+    document.getElementById('btn-expand-drawer').addEventListener('click', (e) => {
+      const box = document.getElementById('drawer-panel-box');
+      const isFull = box.classList.toggle('max-w-full');
+      box.classList.toggle('max-w-3xl', !isFull);
+      e.currentTarget.textContent = isFull ? '⤡ Réduire' : '⤢ Plein écran';
+    });
+
+    // Live on-demand Europe PMC Full-Text XML fetcher (zero truncation)
+    async function loadLiveFullText(ref) {
+      try {
+        const q = encodeURIComponent(`DOI:"${ref.doi}"`);
+        const searchRes = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&resultType=core&format=json`);
+        if (!searchRes.ok) return null;
+        const searchJson = await searchRes.json();
+        const hit = searchJson?.resultList?.result?.[0];
+        if (!hit) return null;
+
+        const pmcid = hit.pmcid;
+        const sections = [];
+        let pdfUrl = null;
+
+        if (pmcid) {
+          pdfUrl = `https://europepmc.org/backend/ptpmcrender.fcgi?accid=${pmcid}&blobtype=pdf`;
+          const xmlRes = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${encodeURIComponent(pmcid)}/fullTextXML`);
+          if (xmlRes.ok) {
+            const xmlText = await xmlRes.text();
+            const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+            const absNode = doc.querySelector('abstract');
+            if (absNode) {
+              const absParas = Array.from(absNode.querySelectorAll('p')).map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+              const absTxt = absParas.length ? absParas.join('\n\n') : absNode.textContent.replace(/\s+/g, ' ').trim();
+              if (absTxt.length > 40) sections.push({ heading: 'Abstract officiel', content: absTxt });
+            }
+            const body = doc.querySelector('body');
+            if (body) {
+              const topSecs = Array.from(body.children).filter(el => el.tagName.toLowerCase() === 'sec');
+              if (topSecs.length) {
+                topSecs.forEach((sec, idx) => {
+                  const titleEl = Array.from(sec.children).find(el => el.tagName.toLowerCase() === 'title');
+                  const heading = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : `Section ${idx + 1}`;
+                  const paras = Array.from(sec.querySelectorAll('p')).map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(t => t.length > 20);
+                  if (paras.length) sections.push({ heading, content: paras.join('\n\n') });
+                });
+              } else {
+                const paras = Array.from(body.querySelectorAll('p')).map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(t => t.length > 20);
+                if (paras.length) sections.push({ heading: 'Texte intégral', content: paras.join('\n\n') });
+              }
+            }
+          }
+        }
+
+        // Fallback: display complete verbatim official abstract if publisher blocks full-text XML
+        if (!sections.length && hit.abstractText) {
+          const cleanAbs = hit.abstractText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          if (cleanAbs.length > 60) {
+            sections.push({
+              heading: 'Abstract officiel complet (éditeur sous abonnement)',
+              content: cleanAbs + '\n\nNote : le texte intégral de cette revue est protégé par l’éditeur ; utilisez le bouton « Étude originale ↗ » ci-dessous pour y accéder.'
+            });
+          }
+        }
+
+        return sections.length ? { sections, pdfUrl } : null;
+      } catch {
+        return null;
+      }
+    }
 
     async function bootstrap() {
       try {

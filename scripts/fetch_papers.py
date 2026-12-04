@@ -101,37 +101,37 @@ def fetch_epmc_fulltext_sections(pmcid: str) -> list[dict[str, str]]:
 
     sections: list[dict[str, str]] = []
 
-    # 1. Abstract officiel complet
+    # 1. Abstract officiel complet (sans troncature)
     abs_el = root.find(".//abstract")
     if abs_el is not None:
-        abs_text = clean_ws(" ".join(abs_el.itertext()))
-        if len(abs_text) > 60:
-            sections.append({"heading": "Abstract officiel", "content": abs_text[:4000]})
+        abs_paras = [clean_ws("".join(p.itertext())) for p in abs_el.findall(".//p")]
+        abs_text = "\n\n".join(p for p in abs_paras if p) or clean_ws(" ".join(abs_el.itertext()))
+        if len(abs_text) > 40:
+            sections.append({"heading": "Abstract officiel", "content": abs_text})
 
-    # 2. Sections principales du corps de l'étude (Introduction, Methods, Results, Discussion, Conclusion)
+    # 2. TOUTES les sections du corps de l'étude (Introduction, Methods, Results, Discussion, Conclusion) — 0 troncature
     body = root.find(".//body")
     if body is not None:
-        for sec in body.findall("./sec"):
-            heading_el = sec.find("./title")
-            heading = clean_ws("".join(heading_el.itertext())) if heading_el is not None else ""
-            # Récupérer les paragraphes de la section (sans les tableaux bruts)
-            paragraphs = []
-            for p in sec.findall(".//p"):
-                txt = clean_ws("".join(p.itertext()))
-                if len(txt) > 35:
-                    paragraphs.append(txt)
-            if not paragraphs:
-                continue
-            content = "\n\n".join(paragraphs)
-            # Limite généreuse par section pour garder references.json rapide à charger dans le navigateur
-            if len(content) > 6500:
-                content = content[:6500].rsplit(" ", 1)[0] + " […] (suite disponible dans le PDF intégral)"
-            sections.append({
-                "heading": heading or f"Section {len(sections) + 1}",
-                "content": content,
-            })
-            if len(sections) >= 7:
-                break
+        top_secs = body.findall("./sec")
+        if top_secs:
+            for sec in top_secs:
+                heading_el = sec.find("./title")
+                heading = clean_ws("".join(heading_el.itertext())) if heading_el is not None else f"Section {len(sections) + 1}"
+                paragraphs = []
+                for p in sec.findall(".//p"):
+                    txt = clean_ws("".join(p.itertext()))
+                    if len(txt) > 20:
+                        paragraphs.append(txt)
+                if paragraphs:
+                    sections.append({
+                        "heading": heading,
+                        "content": "\n\n".join(paragraphs),
+                    })
+        else:
+            # Certains articles PMC ont des <p> directement sous <body>
+            paragraphs = [clean_ws("".join(p.itertext())) for p in body.findall(".//p") if len(clean_ws("".join(p.itertext()))) > 20]
+            if paragraphs:
+                sections.append({"heading": "Texte intégral", "content": "\n\n".join(paragraphs)})
 
     return sections
 
