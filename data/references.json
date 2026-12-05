@@ -1,5 +1,35 @@
 [
   {
+    "id": "casado-2021-deliberate",
+    "title": "World-Class Long-Distance Running Performances Are Best Predicted by Volume of Easy Runs and Deliberate Practice of Short-Interval and Tempo Runs",
+    "authors": "Casado A, Hanley B, Santos-Concejero J, Ruiz-Pérez LM",
+    "year": 2021,
+    "journal": "Journal of Strength and Conditioning Research, 35(9), 2525-2531",
+    "doi": "10.1519/JSC.0000000000003176",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31045681/",
+    "pdfUrl": "https://static1.squarespace.com/static/5ee7adf2d2607b6317b264a2/t/62ab401edfde60588e59c993/1655390238934/World-Class+Long-Distance+Running+Performances+Are+Best+Predicted+by+Volume+of+Easy+Runs+and+Deliberate+Practice+of+Short-Interval+and+Tempo+Runs.pdf",
+    "openAccess": true,
+    "domain": "physio",
+    "type": "Article scientifique",
+    "evidence": "B",
+    "metric": "Distance totale (r ≥ 0,75) · Easy runs (r ≥ 0,68) · Tempo (r ≥ 0,50)",
+    "summary": "Étude rétrospective analysant les 7 premières années d’entraînement systématique de 85 coureurs de fond élites et de niveau mondial (dont le détenteur du record du monde du 10 km route). Les régressions hiérarchiques montrent que le volume cumulé d’endurance fondamentale (easy runs, r ≥ 0,68), les tempo runs (r ≥ 0,50) et les intervalles courts (r ≥ 0,53) sont les meilleurs prédicteurs de la performance, bien devant les intervalles longs (r ≥ 0,22).",
+    "takeaways": [
+      "La distance totale cumulée sur plusieurs années explique plus de 57 % de la variance de performance (R² ≥ 0,57) : la régularité pluriannuelle prime.",
+      "L’endurance fondamentale (easy runs) est le socle n°1 des performances de haut niveau, même si elle n’est pas considérée comme de la « pratique délibérée » éprouvante.",
+      "L’importance des tempo runs augmente au fil de la carrière (spécialisation progressive vers les allures spécifiques de course)."
+    ],
+    "limits": "Étude corrélationnelle et rétrospective (carnets et questionnaires sur 7 ans) auprès de coureurs masculins élites : ne démontre pas une causalité isolée comme un essai randomisé.",
+    "tags": [
+      "easy runs",
+      "tempo runs",
+      "volume",
+      "pratique délibérée",
+      "élite",
+      "PDF"
+    ]
+  },
+  {
     "id": "pmc-pmc4555089",
     "title": "Running economy: measurement, norms, and determining factors",
     "authors": "Barnes KR, Kilding AE.",
