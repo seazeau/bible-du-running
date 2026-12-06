@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LA BIBLE DU RUNNING — Revue Scientifique</title>
+  <title>RunPassion Lab — La science de la course à pied</title>
+  <meta name="description" content="RunPassion Lab : 386+ études scientifiques complètes Open Access, thèses françaises et calculateurs terrain pour rendre la science du running accessible." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    
     :root {
       --background: #f9f7f3;
       --content: #f2efe9;
@@ -61,157 +61,68 @@
       overflow-x: hidden;
     }
 
-    .font-serif-display {
-      font-family: 'Didot', 'Bodoni MT', 'Playfair Display', 'Iowan Old Style', Georgia, serif;
-    }
-    .font-serif-body {
-      font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-    }
+    .font-serif-display { font-family: 'Didot', 'Bodoni MT', 'Playfair Display', 'Iowan Old Style', Georgia, serif; }
+    .font-serif-body { font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; }
     .font-mono-ed {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Domain accents */
-    .dom-physio { --accent-dom: var(--chart-1); }
-    .dom-biomeca { --accent-dom: var(--chart-2); }
-    .dom-blessures { --accent-dom: var(--chart-3); }
-    .dom-nutrition { --accent-dom: var(--chart-4); }
-    .dom-psycho { --accent-dom: var(--chart-5); }
-
-    /* Photo overlay tokens (high contrast over photography) */
     .on-photo { color: #f6f4f0; }
-    .on-photo-dim { color: rgba(246, 244, 240, 0.72); }
+    .on-photo-dim { color: rgba(246, 244, 240, 0.76); }
     .on-photo-line { border-color: rgba(246, 244, 240, 0.22); }
     .cover-vignette {
       background:
-        linear-gradient(180deg, rgba(8, 10, 14, 0.62) 0%, rgba(8, 10, 14, 0.14) 32%, rgba(8, 10, 14, 0.28) 60%, rgba(8, 10, 14, 0.88) 100%),
-        linear-gradient(95deg, rgba(8, 10, 14, 0.76) 0%, rgba(8, 10, 14, 0.35) 52%, rgba(8, 10, 14, 0.08) 100%);
+        linear-gradient(180deg, rgba(8, 10, 14, 0.45) 0%, rgba(8, 10, 14, 0.16) 40%, rgba(8, 10, 14, 0.86) 100%),
+        linear-gradient(95deg, rgba(8, 10, 14, 0.78) 0%, rgba(8, 10, 14, 0.36) 54%, rgba(8, 10, 14, 0.08) 100%);
     }
     .panel-vignette {
-      background: linear-gradient(180deg, rgba(8, 10, 14, 0.28) 0%, rgba(8, 10, 14, 0.08) 38%, rgba(8, 10, 14, 0.88) 100%);
+      background: linear-gradient(180deg, rgba(8, 10, 14, 0.25) 0%, rgba(8, 10, 14, 0.08) 40%, rgba(8, 10, 14, 0.88) 100%);
     }
 
-    /* Subtle analog film grain over hero */
-    .film-grain {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
-      background-size: 3px 3px;
-      mix-blend-mode: overlay;
-      opacity: 0.45;
+    .sticky-ed {
+      background: color-mix(in srgb, var(--background) 92%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
-    /* Infinite Editorial Marquee */
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marquee 34s linear infinite;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-
-    /* Interactive 5-Panel Expanding Photo Accordion (Desktop) */
-    .accordion-gallery {
-      display: flex;
-      gap: 6px;
-      height: 410px;
-    }
+    /* Expanding 5-Panel Photo Accordion */
+    .accordion-gallery { display: flex; gap: 6px; height: 370px; }
     .accordion-panel {
       position: relative;
       flex: 1 1 0%;
       overflow: hidden;
       cursor: pointer;
-      transition: flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .accordion-panel img {
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .accordion-gallery:hover .accordion-panel {
-      flex-grow: 0.75;
-    }
-    .accordion-gallery .accordion-panel:hover,
-    .accordion-gallery .accordion-panel[aria-selected="true"] {
-      flex-grow: 2.35;
-    }
-    .accordion-panel:hover img {
-      transform: scale(1.06);
-    }
-    .accordion-desc {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: max-height 0.45s ease, opacity 0.4s ease;
-    }
-    .accordion-panel:hover .accordion-desc,
-    .accordion-panel[aria-selected="true"] .accordion-desc {
-      max-height: 90px;
-      opacity: 1;
-    }
+    .accordion-panel img { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .accordion-gallery:hover .accordion-panel { flex-grow: 0.78; }
+    .accordion-gallery .accordion-panel:hover { flex-grow: 2.3; }
+    .accordion-panel:hover img { transform: scale(1.06); }
+    .accordion-desc { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.35s ease; }
+    .accordion-panel:hover .accordion-desc { max-height: 80px; opacity: 1; }
     @media (max-width: 900px) {
-      .accordion-gallery {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        height: auto;
-        gap: 8px;
-      }
-      .accordion-panel {
-        height: 210px;
-        flex: none !important;
-      }
-      .accordion-panel:last-child {
-        grid-column: span 2 / span 2;
-      }
+      .accordion-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; gap: 8px; }
+      .accordion-panel { height: 190px; flex: none !important; }
+      .accordion-panel:last-child { grid-column: span 2 / span 2; }
       .accordion-desc { max-height: 80px; opacity: 1; }
     }
 
-    /* Magazine Hover Physics */
-    .ed-article {
-      transition: border-color 0.25s ease, background-color 0.25s ease;
-    }
-    .ed-article .ed-photo {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .ed-article:hover .ed-photo {
-      transform: scale(1.05);
-    }
-    .ed-article:hover .ed-headline {
-      color: var(--primary);
-    }
-    .ed-headline {
-      transition: color 0.2s ease;
-    }
+    .ed-article { transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .ed-article .ed-photo { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ed-article:hover .ed-photo { transform: scale(1.05); }
+    .ed-article:hover .ed-headline { color: var(--primary); }
+    .ed-headline { transition: color 0.2s ease; }
 
-    /* Sticky glass nav */
-    .sticky-ed {
-      background: color-mix(in srgb, var(--background) 90%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    /* Drop cap */
     .drop-cap::first-letter {
       font-family: 'Didot', 'Bodoni MT', 'Iowan Old Style', Georgia, serif;
-      float: left;
-      font-size: 3.6rem;
-      line-height: 0.82;
-      padding-right: 0.65rem;
-      padding-top: 0.25rem;
-      font-weight: 700;
-      color: var(--foreground);
+      float: left; font-size: 3.4rem; line-height: 0.84;
+      padding-right: 0.6rem; padding-top: 0.22rem; font-weight: 700; color: var(--foreground);
     }
 
-    /* Drawer animation */
-    .drawer-backdrop {
-      opacity: 0;
-      transition: opacity 0.24s ease;
-    }
+    .drawer-backdrop { opacity: 0; transition: opacity 0.24s ease; }
     .drawer-backdrop.open { opacity: 1; }
-    .drawer-panel {
-      transform: translateX(100%);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .drawer-panel { transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
     .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
 
     .ev-A { color: var(--success); }
@@ -220,165 +131,258 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
 
   <!-- ========================================================= -->
-  <!-- FULL-BLEED CINEMATIC MAGAZINE COVER                       -->
+  <!-- PERSISTENT TOP NAVIGATION — RUNPASSION LAB                -->
   <!-- ========================================================= -->
-  <header class="relative w-full min-h-[500px] sm:min-h-[580px] flex flex-col justify-between overflow-hidden border-b border-[var(--border)]">
-    <img id="hero-bg-img" src="./assets/hero.jpg" alt="Coureur sur une route côtière au lever du soleil"
-      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.03] will-change-transform" />
-    <div class="cover-vignette absolute inset-0"></div>
-    <div class="film-grain absolute inset-0 pointer-events-none"></div>
+  <nav class="sticky top-0 z-30 sticky-ed border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <button id="brand-home" type="button" class="flex items-baseline gap-1.5 cursor-pointer shrink-0 group">
+        <span class="font-mono-ed text-sm sm:text-base font-bold uppercase tracking-[0.2em] text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+          RunPassion
+        </span>
+        <span class="font-serif-display italic text-base sm:text-lg text-[var(--primary)]">Lab</span>
+      </button>
 
-    <!-- Top Magazine Masthead Bar -->
-    <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-10 pt-5 pb-4 border-b on-photo-line flex items-center justify-between gap-4">
-      <div class="flex items-center gap-4 font-mono-ed text-[11px] uppercase tracking-[0.22em] on-photo-dim">
-        <span>ISSUE №01</span>
-        <span class="hidden sm:inline">/</span>
-        <span class="hidden sm:inline">ÉDITION 2026</span>
-      </div>
-
-      <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] on-photo hidden md:block">
-        ARCHIVES SCIENTIFIQUES DE LA COURSE À PIED
-      </div>
-
-      <div class="flex items-center gap-3 font-mono-ed text-[11px] uppercase tracking-[0.16em]">
-        <button id="btn-random" type="button" class="on-photo-dim hover:text-white cursor-pointer transition-colors">
-          Aléatoire ↻
+      <!-- 4 Main Spaces (Desktop) -->
+      <div class="hidden md:flex items-center gap-6 font-mono-ed text-[11px] uppercase tracking-[0.18em]" role="tablist">
+        <button type="button" data-space="home" class="space-tab py-4 border-b-2 cursor-pointer transition-colors">
+          À la une
         </button>
-        <span class="on-photo-dim opacity-40">|</span>
-        <button id="btn-open-add" type="button" class="on-photo font-semibold hover:opacity-80 cursor-pointer transition-opacity">
+        <button type="button" data-space="library" class="space-tab py-4 border-b-2 cursor-pointer transition-colors flex items-center gap-1.5">
+          <span>Bibliothèque</span>
+          <span id="nav-lib-count" class="px-1.5 py-0.5 text-[10px] bg-[var(--secondary)] text-[var(--foreground)]">386</span>
+        </button>
+        <button type="button" data-space="questions" class="space-tab py-4 border-b-2 cursor-pointer transition-colors">
+          Questions &amp; Mythes
+        </button>
+        <button type="button" data-space="labo" class="space-tab py-4 border-b-2 cursor-pointer transition-colors">
+          Le Labo
+        </button>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5 shrink-0 font-mono-ed text-[11px] uppercase tracking-wider">
+        <button id="btn-quick-search" type="button" title="Rechercher (touche /)"
+          class="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+        </button>
+        <button id="btn-random" type="button" title="Ouvrir une étude au hasard"
+          class="hidden sm:inline-flex px-2.5 py-1.5 border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--foreground)] cursor-pointer">
+          Surprise ↻
+        </button>
+        <button id="btn-open-add" type="button"
+          class="px-3 py-1.5 bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 cursor-pointer">
           + Soumettre
         </button>
-        <span class="hidden sm:inline on-photo-dim opacity-40">|</span>
-        <button id="btn-export" type="button" class="hidden sm:inline on-photo-dim hover:text-white cursor-pointer transition-colors">
-          Export
-        </button>
-        <label for="input-import" class="hidden sm:inline on-photo-dim hover:text-white cursor-pointer transition-colors">
-          Import
-        </label>
-        <input id="input-import" type="file" accept="application/json" class="hidden" />
       </div>
     </div>
 
-    <!-- Giant Editorial Masthead & Cover Story -->
-    <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-10 py-10 sm:py-14 space-y-6">
-      <div class="space-y-2">
-        <div class="font-mono-ed text-[11px] uppercase tracking-[0.28em] on-photo-dim flex flex-wrap items-center gap-3">
-          <span id="cover-count-label">30 PUBLICATIONS VÉRIFIÉES</span>
+    <!-- Mobile 4-Tab Bar -->
+    <div class="md:hidden border-t border-[var(--border)] flex items-center overflow-x-auto no-scrollbar px-4 gap-5 font-mono-ed text-[11px] uppercase tracking-[0.14em]">
+      <button type="button" data-space="home" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">À la une</button>
+      <button type="button" data-space="library" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">Bibliothèque (<span id="nav-lib-count-m">386</span>)</button>
+      <button type="button" data-space="questions" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">Questions</button>
+      <button type="button" data-space="labo" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">Le Labo</button>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- SPACE 1 : À LA UNE (MAGAZINE COVER + DOSSIERS + RECENT)   -->
+  <!-- ========================================================= -->
+  <div id="space-home" class="space-panel">
+    <!-- Hero Cover -->
+    <section class="relative w-full min-h-[440px] sm:min-h-[520px] flex flex-col justify-end overflow-hidden border-b border-[var(--border)]">
+      <img src="./assets/hero.jpg" alt="Coureur sur une route côtière au lever du soleil"
+        class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="cover-vignette absolute inset-0"></div>
+
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-5">
+        <div class="font-mono-ed text-[11px] uppercase tracking-[0.26em] on-photo-dim flex flex-wrap items-center gap-3">
+          <span id="hero-count-label">386 ÉTUDES COMPLÈTES VÉRIFIÉES</span>
           <span>·</span>
-          <span>PUBMED · NATURE · BJSM · THESES.FR</span>
+          <span>OPEN ACCESS · PUBMED · HAL THÈSES</span>
         </div>
-        <h1 class="font-serif-display text-5xl sm:text-7xl lg:text-[5.5rem] font-normal on-photo leading-[0.94] tracking-[-0.02em] max-w-4xl">
-          La Bible<br/><span class="italic font-light">du Running</span>
+        <h1 class="font-serif-display text-4xl sm:text-6xl lg:text-7xl on-photo leading-[0.98] max-w-3xl">
+          La science du running,<br/><span class="italic font-light">accessible et intégrale.</span>
         </h1>
-      </div>
-
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-2">
-        <p class="font-serif-body text-sm sm:text-base on-photo-dim max-w-md leading-relaxed">
-          Du laboratoire au bitume et aux crêtes alpines : les études fondatrices, méta-analyses et thèses qui redéfinissent l’entraînement, la foulée et la longévité.
+        <p class="font-serif-body text-sm sm:text-base on-photo-dim max-w-xl leading-relaxed">
+          RunPassion Lab réunit les vraies études scientifiques, méta-analyses et thèses françaises en texte intégral — traduites en repères concrets pour courir plus vite et durer.
         </p>
-
-        <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <button id="btn-cover-read" type="button"
-            class="px-6 py-3 text-xs font-mono-ed uppercase tracking-[0.18em] bg-[#f6f4f0] text-[#0e1014] font-semibold hover:bg-white cursor-pointer transition-colors">
-            Lire la Une · Jones 2024 →
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button id="btn-hero-library" type="button"
+            class="px-6 py-3 font-mono-ed text-xs uppercase tracking-[0.18em] bg-[#f6f4f0] text-[#111317] font-semibold hover:bg-white cursor-pointer">
+            Explorer la bibliothèque →
           </button>
-          <a href="#sommaire"
-            class="px-5 py-3 text-xs font-mono-ed uppercase tracking-[0.18em] on-photo border on-photo-line hover:bg-white/10 no-underline transition-colors">
-            Sommaire ↓
-          </a>
+          <button id="btn-hero-questions" type="button"
+            class="px-5 py-3 font-mono-ed text-xs uppercase tracking-[0.18em] on-photo border on-photo-line hover:bg-white/10 cursor-pointer">
+            Questions de coureurs
+          </button>
+          <button id="btn-hero-labo" type="button"
+            class="px-5 py-3 font-mono-ed text-xs uppercase tracking-[0.18em] on-photo border on-photo-line hover:bg-white/10 cursor-pointer">
+            Le Labo interactif
+          </button>
         </div>
-      </div>
-    </div>
-
-    <!-- Live Scientific Ticker Marquee at Cover Foot -->
-    <div class="relative z-10 border-t on-photo-line bg-black/45 backdrop-blur-sm py-2.5 overflow-hidden">
-      <div class="marquee-track font-mono-ed text-[11px] uppercase tracking-[0.2em] on-photo-dim gap-8">
-        <span>01 · SEILER 80/20 POLARISÉ</span><span>✦</span>
-        <span>02 · HOOGKAMER -4% VAPORFLY</span><span>✦</span>
-        <span>03 · LAUERSEN -68% BLESSURES</span><span>✦</span>
-        <span>04 · JONES 2024 LA 4E DIMENSION</span><span>✦</span>
-        <span>05 · JEUKENDRUP 90G/H GLUCIDES</span><span>✦</span>
-        <span>06 · MILLET UTMB 166 KM</span><span>✦</span>
-        <span>07 · CIO 2023 CONSENSUS REDs</span><span>✦</span>
-        <span>08 · DOUBLE SEUIL NORVÉGIEN</span><span>✦</span>
-        <span>01 · SEILER 80/20 POLARISÉ</span><span>✦</span>
-        <span>02 · HOOGKAMER -4% VAPORFLY</span><span>✦</span>
-        <span>03 · LAUERSEN -68% BLESSURES</span><span>✦</span>
-        <span>04 · JONES 2024 LA 4E DIMENSION</span><span>✦</span>
-        <span>05 · JEUKENDRUP 90G/H GLUCIDES</span><span>✦</span>
-        <span>06 · MILLET UTMB 166 KM</span><span>✦</span>
-        <span>07 · CIO 2023 CONSENSUS REDs</span><span>✦</span>
-        <span>08 · DOUBLE SEUIL NORVÉGIEN</span><span>✦</span>
-      </div>
-    </div>
-  </header>
-
-  <div class="max-w-7xl mx-auto px-5 sm:px-10 py-10 sm:py-14 space-y-14">
-
-    <!-- ========================================================= -->
-    <!-- EDITORIAL DATA STRIP — 4 CLICKABLE LANDMARK NUMBERS       -->
-    <!-- ========================================================= -->
-    <section aria-label="Chiffres clés de la science du running" class="border-y border-[var(--border)]">
-      <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
-        <button type="button" data-jump="hoogkamer-2018" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1.5">
-          <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Hoogkamer · 2018</div>
-          <div class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">-4%</div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-snug">Coût énergétique moyen avec plaque carbone &amp; mousse PEBA</div>
-        </button>
-
-        <button type="button" data-jump="lauersen-2014" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1.5">
-          <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Lauersen · Méta-analyse</div>
-          <div class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">-68%</div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-snug">Réduction des blessures grâce au renforcement musculaire</div>
-        </button>
-
-        <button type="button" data-jump="seiler-2010" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1.5">
-          <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Seiler · 2010</div>
-          <div class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">80/20</div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-snug">Répartition polarisée basse vs haute intensité chez les élites</div>
-        </button>
-
-        <button type="button" data-jump="jeukendrup-2014" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1.5">
-          <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Jeukendrup · 2014</div>
-          <div class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">90<span class="text-2xl">g/h</span></div>
-          <div class="text-xs text-[var(--muted-foreground)] leading-snug">Apport glucidique multi-transporteurs sur marathon &amp; ultra</div>
-        </button>
       </div>
     </section>
 
-
-    <!-- ========================================================= -->
-    <!-- QUESTIONS DE COUREURS · LA SCIENCE SANS JARGON            -->
-    <!-- ========================================================= -->
-    <section id="questions" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div>
-          <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">La Science Sans Jargon</div>
-          <h2 class="font-serif-display text-3xl sm:text-4xl text-[var(--foreground)] tracking-tight">
-            Ce que tout coureur <span class="italic">se demande</span>
-          </h2>
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 space-y-14">
+      <!-- 4 Key Numbers Strip -->
+      <section class="border-y border-[var(--border)]">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
+          <button type="button" data-jump="hoogkamer-2018" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1">
+            <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Hoogkamer · 2018</div>
+            <div class="font-serif-display text-4xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">-4%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Coût énergétique moyen avec plaque carbone &amp; mousse PEBA</div>
+          </button>
+          <button type="button" data-jump="lauersen-2014" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1">
+            <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Lauersen · Méta-analyse</div>
+            <div class="font-serif-display text-4xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">-68%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Réduction des blessures par le renforcement musculaire</div>
+          </button>
+          <button type="button" data-jump="seiler-2010" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1">
+            <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Seiler · 2010</div>
+            <div class="font-serif-display text-4xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">80/20</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Distribution polarisée basse vs haute intensité</div>
+          </button>
+          <button type="button" data-jump="jeukendrup-2014" class="group text-left py-6 px-4 sm:px-6 hover:bg-[var(--card)] transition-colors cursor-pointer space-y-1">
+            <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">Jeukendrup · 2014</div>
+            <div class="font-serif-display text-4xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">90<span class="text-2xl">g/h</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">Oxydation glucidique multi-transporteurs en marathon</div>
+          </button>
         </div>
-        <span class="font-mono-ed text-[11px] uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-          Cliquez pour lire l’étude originale →
-        </span>
+      </section>
+
+      <!-- 5 Photographic Dossiers -->
+      <section class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">05 Grands Dossiers</div>
+            <h2 class="font-serif-display text-3xl sm:text-4xl text-[var(--foreground)]">Explorer par <span class="italic">thématique</span></h2>
+          </div>
+          <span class="font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Cliquez sur un dossier pour ouvrir ses études →</span>
+        </div>
+        <div id="accordion-gallery" class="accordion-gallery"></div>
+      </section>
+
+      <!-- Latest Studies Preview (Top 6 Most Recent) -->
+      <section class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Mises à jour automatiques</div>
+            <h2 class="font-serif-display text-3xl text-[var(--foreground)]">Dernières études <span class="italic">ajoutées</span></h2>
+          </div>
+          <button id="btn-see-all-recent" type="button" class="font-mono-ed text-xs uppercase tracking-[0.16em] text-[var(--primary)] hover:underline cursor-pointer">
+            Voir toute la bibliothèque →
+          </button>
+        </div>
+        <div id="home-recent-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SPACE 2 : BIBLIOTHÈQUE (RECHERCHE + 386 ÉTUDES COMPLÈTES) -->
+  <!-- ========================================================= -->
+  <div id="space-library" class="space-panel hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 space-y-6">
+      <!-- Library Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+        <div>
+          <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">Archives Scientifiques</div>
+          <h1 class="font-serif-display text-3xl sm:text-4xl text-[var(--foreground)]">La Bibliothèque <span class="italic">Intégrale</span></h1>
+        </div>
+        <div class="flex items-center gap-4 font-mono-ed text-xs text-[var(--muted-foreground)]">
+          <span id="lib-progress-stat">0/386 LUES · 0 FAVORIS</span>
+          <button id="btn-export" type="button" class="text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer uppercase">Export</button>
+          <label for="input-import" class="text-[var(--foreground)] hover:text-[var(--primary)] cursor-pointer uppercase">Import</label>
+          <input id="input-import" type="file" accept="application/json" class="hidden" />
+        </div>
+      </div>
+
+      <!-- Sticky Search & Filters Panel -->
+      <section class="sticky top-14 z-20 sticky-ed py-4 -mx-5 px-5 sm:-mx-8 sm:px-8 border-b border-[var(--border)] space-y-3.5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-2xl">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input id="search-input" type="search"
+              placeholder="Rechercher par mots-clés FR/EN (ex : double seuil, chaussures carbone, tendinite achille, Seiler)..."
+              class="w-full pl-7 pr-2 py-2 text-sm bg-transparent border-b border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--foreground)]" />
+          </div>
+
+          <div class="flex items-center justify-between md:justify-end gap-5">
+            <div class="flex items-center gap-4 font-mono-ed text-[11px] uppercase tracking-[0.18em]">
+              <button type="button" data-view="magazine" class="view-btn pb-1 border-b-2 cursor-pointer">Magazine</button>
+              <button type="button" data-view="table" class="view-btn pb-1 border-b-2 cursor-pointer">Index</button>
+              <button type="button" data-view="timeline" class="view-btn pb-1 border-b-2 cursor-pointer">Chronologie</button>
+            </div>
+            <span id="results-count" class="font-mono-ed text-xs text-[var(--muted-foreground)] uppercase">386 ARTICLES</span>
+          </div>
+        </div>
+
+        <!-- Domain Pills -->
+        <div id="domain-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar font-mono-ed text-[11px]"></div>
+
+        <!-- Popular Keywords -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] shrink-0">Mots-clés :</span>
+          <div id="popular-keywords" class="flex items-center gap-1.5"></div>
+        </div>
+
+        <!-- Format + Status + Active Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 font-mono-ed text-[11px]">
+          <div id="type-chips" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div id="status-chips" class="flex flex-wrap items-center gap-1.5"></div>
+            <div id="active-tag-wrap" class="hidden items-center gap-1.5 px-2.5 py-1 bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+              <span>#<strong id="active-tag-label"></strong></span>
+              <button id="btn-clear-tag" type="button" class="cursor-pointer font-bold">&times;</button>
+            </div>
+            <button id="btn-reset-filters" type="button" class="hidden px-2.5 py-1 text-[var(--primary)] hover:underline uppercase cursor-pointer">
+              Réinitialiser ×
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Feed -->
+      <main id="main-content" class="space-y-10" aria-live="polite"></main>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden py-16 text-center border border-[var(--border)] bg-[var(--card)] space-y-3">
+        <p class="font-serif-display text-2xl text-[var(--foreground)]">Aucune publication ne correspond</p>
+        <p class="text-xs text-[var(--muted-foreground)]">Essayez un autre mot-clé ou réinitialisez les filtres actifs.</p>
+        <button id="btn-empty-reset" type="button"
+          class="mt-2 px-5 py-2 font-mono-ed text-xs uppercase tracking-[0.16em] bg-[var(--foreground)] text-[var(--background)] cursor-pointer">
+          Tout afficher
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SPACE 3 : QUESTIONS & MYTHES (LA SCIENCE SANS JARGON)     -->
+  <!-- ========================================================= -->
+  <div id="space-questions" class="space-panel hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">La Science Sans Jargon</div>
+        <h1 class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] leading-tight">
+          Ce que tout coureur <span class="italic">se demande</span>
+        </h1>
+        <p class="font-serif-body text-sm sm:text-base text-[var(--muted-foreground)]">
+          Des réponses directes aux grands débats du running — et chaque carte ouvre la vraie étude scientifique originale.
+        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]">
@@ -388,12 +392,8 @@
               <span class="text-[var(--error)] font-semibold">Mythe démonté</span>
               <span class="text-[var(--muted-foreground)]">Lauersen · 2014</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors leading-snug">
-              « S’étirer avant ou après courir évite-t-il les blessures ? »
-            </h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">
-              <strong class="text-[var(--foreground)]">Non (0 % d’effet préventif).</strong> Sur 26 610 sportifs analysés, seul le renforcement musculaire divise massivement les blessures (<strong class="text-[var(--foreground)]">-68 %</strong>).
-            </p>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« S’étirer avant ou après courir évite-t-il les blessures ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Non (0 % d’effet préventif).</strong> Sur 26 610 sportifs, seul le renforcement musculaire réduit massivement les blessures (<strong class="text-[var(--foreground)]">-68 %</strong>).</p>
           </div>
           <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir la méta-analyse →</span>
         </button>
@@ -404,14 +404,22 @@
               <span class="text-[var(--success)] font-semibold">Confirmé</span>
               <span class="text-[var(--muted-foreground)]">Seiler · 2010</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors leading-snug">
-              « Pourquoi courir lentement fait-il progresser plus vite ? »
-            </h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Les meilleurs coureurs réalisent <strong class="text-[var(--foreground)]">80 % de leurs séances à basse intensité</strong> : assez doux pour accumuler du volume sans épuiser le système nerveux.
-            </p>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Pourquoi courir lentement fait-il progresser plus vite ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">Les meilleurs coureurs réalisent <strong class="text-[var(--foreground)]">80 % de leurs séances à basse intensité</strong> pour cumuler du volume sans épuisement nerveux.</p>
           </div>
           <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Seiler →</span>
+        </button>
+
+        <button type="button" data-jump="bakken-2022-norwegian-model" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
+              <span class="text-[var(--primary)] font-semibold">Méthode Norvégienne</span>
+              <span class="text-[var(--muted-foreground)]">Bakken · 2022</span>
+            </div>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Comment fonctionne vraiment le double seuil des Ingebrigtsen ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">Deux séances contrôlées entre <strong class="text-[var(--foreground)]">2,3 et 3,0 mmol/L</strong> le même jour pour doubler le volume au seuil sans surcharger le tonus musculaire.</p>
+          </div>
+          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Lire Marius Bakken →</span>
         </button>
 
         <button type="button" data-jump="hoogkamer-2018" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
@@ -420,12 +428,8 @@
               <span class="text-[var(--success)] font-semibold">Prouvé en labo</span>
               <span class="text-[var(--muted-foreground)]">Hoogkamer · 2018</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors leading-snug">
-              « Les chaussures carbone font-elles vraiment gagner des minutes ? »
-            </h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">
-              <strong class="text-[var(--foreground)]">Oui : -4 % de coût énergétique</strong> en moyenne grâce à la synergie mousse PEBA + plaque carbone — soit ~2 à 3 % de vitesse en plus sur marathon.
-            </p>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Les chaussures carbone font-elles vraiment gagner des minutes ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui : -4 % de coût énergétique</strong> en moyenne grâce au duo mousse PEBA + plaque carbone (~2 à 3 % de vitesse en plus sur marathon).</p>
           </div>
           <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Vaporfly →</span>
         </button>
@@ -436,12 +440,8 @@
               <span class="text-[var(--warning)] font-semibold">Nuancé</span>
               <span class="text-[var(--muted-foreground)]">Silbernagel · 2007</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors leading-snug">
-              « Tendinite d’Achille : dois-je arrêter complètement de courir ? »
-            </h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">
-              <strong class="text-[var(--foreground)]">Pas forcément.</strong> Le repos total affaiblit le tendon : continuer une charge dosée (douleur ≤ 5/10 sans hausse le lendemain) guérit aussi bien.
-            </p>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Tendinite d’Achille : dois-je arrêter complètement de courir ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Pas forcément.</strong> Continuer une charge dosée (douleur ≤ 5/10 sans hausse le lendemain) guérit aussi bien que le repos complet.</p>
           </div>
           <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’essai clinique →</span>
         </button>
@@ -449,17 +449,25 @@
         <button type="button" data-jump="jones-2024" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--primary)] font-semibold">Nouvelle frontière</span>
+              <span class="text-[var(--primary)] font-semibold">4e Dimension</span>
               <span class="text-[var(--muted-foreground)]">Jones · 2024</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors leading-snug">
-              « Pourquoi deux coureurs de même niveau explosent différemment au 32e km ? »
-            </h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">
-              C’est la <strong class="text-[var(--foreground)]">4e dimension : la durabilité</strong> — la capacité à résister à la dérive physiologique après 2 h d’effort.
-            </p>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Pourquoi deux coureurs de même niveau explosent différemment au 32e km ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">C’est la <strong class="text-[var(--foreground)]">durabilité (résilience physiologique)</strong> : la capacité à limiter la dérive du seuil et de l’économie après 2 h d’effort.</p>
           </div>
           <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’article Jones →</span>
+        </button>
+
+        <button type="button" data-jump="heiderscheit-2011" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
+              <span class="text-[var(--success)] font-semibold">Confirmé</span>
+              <span class="text-[var(--muted-foreground)]">Heiderscheit · 2011</span>
+            </div>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Augmenter sa cadence protège-t-il vraiment les genoux ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui, dès +5 % de cadence</strong> : réduction significative de l’absorption d’énergie mécanique au genou sans dégrader le coût énergétique.</p>
+          </div>
+          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude biomécanique →</span>
         </button>
 
         <button type="button" data-jump="marcora-2009" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
@@ -468,97 +476,105 @@
               <span class="text-[var(--success)] font-semibold">Prouvé</span>
               <span class="text-[var(--muted-foreground)]">Marcora · 2009</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors leading-snug">
-              « Une grosse journée de bureau ruine-t-elle vraiment ma séance du soir ? »
-            </h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">
-              <strong class="text-[var(--foreground)]">Oui (-15 % d’endurance).</strong> La fatigue mentale ne change pas le cœur ni les muscles, mais fait grimper la perception de l’effort (RPE).
-            </p>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Une grosse journée de bureau ruine-t-elle vraiment ma séance du soir ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui (-15 % d’endurance).</strong> La fatigue mentale fait grimper la perception de l’effort (RPE) à fréquence cardiaque identique.</p>
           </div>
           <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Marcora →</span>
         </button>
-      </div>
-    </section>
 
-    <!-- ========================================================= -->
-    <!-- LE LABO INTERACTIF · 3 SIMULATEURS BASÉS SUR LA SCIENCE   -->
-    <!-- ========================================================= -->
-    <section id="labo" class="space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[var(--border)] pb-3">
-        <div>
-          <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">Le Labo Interactif</div>
-          <h2 class="font-serif-display text-3xl sm:text-4xl text-[var(--foreground)] tracking-tight">
-            Appliquer la science <span class="italic">à ta pratique</span>
-          </h2>
-        </div>
-        <span class="font-mono-ed text-[11px] uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-          Chaque formule est liée à son étude source
-        </span>
+        <button type="button" data-jump="mountjoy-2023" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
+              <span class="text-[var(--error)] font-semibold">Santé · CIO</span>
+              <span class="text-[var(--muted-foreground)]">Mountjoy · 2023</span>
+            </div>
+            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Manger moins pour être plus léger fait-il courir plus vite ? »</h3>
+            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Danger majeur (REDs).</strong> Le déficit énergétique chronique provoque fractures de fatigue, chute hormonale et stagnation — chez les femmes comme chez les hommes.</p>
+          </div>
+          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir le consensus CIO →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SPACE 4 : LE LABO (4 CALCULATEURS SCIENTIFIQUES)          -->
+  <!-- ========================================================= -->
+  <div id="space-labo" class="space-panel hidden">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">Le Labo RunPassion</div>
+        <h1 class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] leading-tight">
+          Appliquer la science <span class="italic">à ton entraînement</span>
+        </h1>
+        <p class="font-serif-body text-sm sm:text-base text-[var(--muted-foreground)]">
+          Quatre outils interactifs calibrés directement sur les publications scientifiques de la bibliothèque.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 border border-[var(--border)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)] bg-[var(--card)]">
-        <!-- 1. Répartition 80/20 Seiler -->
-        <div class="p-6 space-y-4 flex flex-col justify-between">
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-[var(--border)] divide-y md:divide-y-0 bg-[var(--card)]">
+        <!-- 1. Semaine 80/20 -->
+        <div class="p-7 border-b md:border-r border-[var(--border)] space-y-5 flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
               <span>01 · Modèle Polarisé</span>
               <button type="button" data-jump="seiler-2010" class="text-[var(--primary)] hover:underline cursor-pointer">Seiler 2010 ↗</button>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)]">Ta semaine 80/20</h3>
-            <label class="block space-y-1.5">
+            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Ta semaine 80/20</h2>
+            <label class="block space-y-2">
               <div class="flex justify-between text-xs">
                 <span class="text-[var(--muted-foreground)]">Volume hebdomadaire</span>
                 <span id="lab-vol-val" class="font-mono-ed font-semibold text-[var(--foreground)]">50 km / sem</span>
               </div>
-              <input id="lab-vol-range" type="range" min="15" max="140" step="5" value="50" class="w-full accent-[var(--primary)] cursor-pointer" />
+              <input id="lab-vol-range" type="range" min="15" max="150" step="5" value="50" class="w-full accent-[var(--primary)] cursor-pointer" />
             </label>
           </div>
-          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--border)]">
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-[var(--border)]">
             <div>
               <div class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">Facile (Z1–Z2)</div>
-              <div id="lab-vol-easy" class="font-serif-display text-3xl text-[var(--foreground)]">40 km</div>
+              <div id="lab-vol-easy" class="font-serif-display text-4xl text-[var(--foreground)]">40 km</div>
             </div>
             <div>
               <div class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">Intense (Seuil/VMA)</div>
-              <div id="lab-vol-hard" class="font-serif-display text-3xl text-[var(--primary)]">10 km</div>
+              <div id="lab-vol-hard" class="font-serif-display text-4xl text-[var(--primary)]">10 km</div>
             </div>
           </div>
         </div>
 
         <!-- 2. Glucides Jeukendrup -->
-        <div class="p-6 space-y-4 flex flex-col justify-between">
+        <div class="p-7 border-b border-[var(--border)] space-y-5 flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
               <span>02 · Ravitaillement</span>
               <button type="button" data-jump="jeukendrup-2014" class="text-[var(--primary)] hover:underline cursor-pointer">Jeukendrup 2014 ↗</button>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)]">Dose de glucides / heure</h3>
-            <label class="block space-y-1.5">
+            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Dose de glucides / heure</h2>
+            <label class="block space-y-2">
               <div class="flex justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">Durée de l’effort</span>
+                <span class="text-[var(--muted-foreground)]">Durée de la course</span>
                 <span id="lab-dur-val" class="font-mono-ed font-semibold text-[var(--foreground)]">3 h 00</span>
               </div>
               <input id="lab-dur-range" type="range" min="45" max="360" step="15" value="180" class="w-full accent-[var(--primary)] cursor-pointer" />
             </label>
           </div>
-          <div class="pt-3 border-t border-[var(--border)] space-y-1">
+          <div class="pt-4 border-t border-[var(--border)] space-y-1.5">
             <div class="flex items-baseline justify-between">
-              <span id="lab-cho-dose" class="font-serif-display text-3xl text-[var(--primary)]">60–90 g/h</span>
+              <span id="lab-cho-dose" class="font-serif-display text-4xl text-[var(--primary)]">60–90 g/h</span>
               <span id="lab-cho-type" class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">Glucose + Fructose</span>
             </div>
-            <p id="lab-cho-tip" class="text-xs text-[var(--muted-foreground)]">Entraîne ton intestin sur sorties longues (ratio 2:1 ou 1:0,8).</p>
+            <p id="lab-cho-tip" class="text-xs text-[var(--muted-foreground)]"></p>
           </div>
         </div>
 
-        <!-- 3. Gain Super-Shoes Hoogkamer -->
-        <div class="p-6 space-y-4 flex flex-col justify-between">
+        <!-- 3. Gain Super-Shoes -->
+        <div class="p-7 md:border-r border-[var(--border)] space-y-5 flex flex-col justify-between">
           <div class="space-y-3">
             <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
               <span>03 · Plaques Carbone</span>
               <button type="button" data-jump="hoogkamer-2018" class="text-[var(--primary)] hover:underline cursor-pointer">Hoogkamer 2018 ↗</button>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)]">Gain estimé sur marathon</h3>
-            <label class="block space-y-1.5">
+            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Gain estimé sur marathon</h2>
+            <label class="block space-y-2">
               <div class="flex justify-between text-xs">
                 <span class="text-[var(--muted-foreground)]">Chrono marathon actuel</span>
                 <span id="lab-mar-val" class="font-mono-ed font-semibold text-[var(--foreground)]">3 h 30</span>
@@ -566,157 +582,73 @@
               <input id="lab-mar-range" type="range" min="135" max="300" step="5" value="210" class="w-full accent-[var(--primary)] cursor-pointer" />
             </label>
           </div>
-          <div class="pt-3 border-t border-[var(--border)] space-y-1">
+          <div class="pt-4 border-t border-[var(--border)] space-y-1.5">
             <div class="flex items-baseline justify-between">
-              <span id="lab-mar-gain" class="font-serif-display text-3xl text-[var(--foreground)]">-4 à -6 min</span>
-              <span id="lab-mar-new" class="font-mono-ed text-xs font-semibold text-[var(--primary)]">≈ 3 h 25</span>
+              <span id="lab-mar-gain" class="font-serif-display text-4xl text-[var(--foreground)]">-4 à -6 min</span>
+              <span id="lab-mar-new" class="font-mono-ed text-sm font-semibold text-[var(--primary)]">≈ 3 h 25</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">Estimation prudente (2 à 3 % de vitesse pour -4 % de coût métabolique).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Estimation prudente (2 à 3 % de gain de vitesse pour -4 % de coût métabolique).</p>
+          </div>
+        </div>
+
+        <!-- 4. Cadence Cible Heiderscheit -->
+        <div class="p-7 space-y-5 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+              <span>04 · Biomécanique &amp; Genou</span>
+              <button type="button" data-jump="heiderscheit-2011" class="text-[var(--primary)] hover:underline cursor-pointer">Heiderscheit 2011 ↗</button>
+            </div>
+            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Cadence anti-choc (+5 % à +10 %)</h2>
+            <label class="block space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-[var(--muted-foreground)]">Ta cadence spontanée actuelle</span>
+                <span id="lab-cad-val" class="font-mono-ed font-semibold text-[var(--foreground)]">164 pas / min</span>
+              </div>
+              <input id="lab-cad-range" type="range" min="145" max="190" step="2" value="164" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </label>
+          </div>
+          <div class="pt-4 border-t border-[var(--border)] space-y-1.5">
+            <div class="flex items-baseline justify-between">
+              <span id="lab-cad-target" class="font-serif-display text-4xl text-[var(--primary)]">172–180</span>
+              <span class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">pas / min cible</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">+5 % suffit à réduire significativement la charge mécanique au genou sans dégrader l’économie.</p>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- INTERACTIVE 5-PANEL EXPANDING PHOTOGRAPHIC ACCORDION      -->
-    <!-- ========================================================= -->
-    <section id="sommaire" class="space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div class="space-y-1">
-          <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Sommaire · 05 Chapitres</div>
-          <h2 class="font-serif-display text-3xl sm:text-4xl text-[var(--foreground)] tracking-tight">
-            Explorer par <span class="italic">Dossier</span>
-          </h2>
-        </div>
-        <div class="flex items-center gap-4 font-mono-ed text-xs">
-          <span id="reading-progress-inline" class="text-[var(--muted-foreground)]">0/30 LUES · 0 FAVORIS</span>
-          <button id="btn-all-chapters" type="button" class="text-[var(--primary)] hover:underline uppercase tracking-wider cursor-pointer">
-            Tout voir
-          </button>
-        </div>
-      </div>
-
-      <div id="accordion-gallery" class="accordion-gallery" role="tablist"></div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- MINIMALIST EDITORIAL SEARCH & FILTER BAR                  -->
-    <!-- ========================================================= -->
-    <section class="sticky top-0 z-20 sticky-ed py-4 -mx-5 px-5 sm:-mx-10 sm:px-10 border-y border-[var(--border)] space-y-3.5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <!-- Underlined Minimalist Search -->
-        <div class="relative flex-1 max-w-xl">
-          <svg aria-hidden="true" class="w-4 h-4 text-[var(--muted-foreground)] absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
-          </svg>
-          <input id="search-input" type="search"
-            placeholder="Rechercher par mots-clés FR/EN (ex : chaussures carbone, tendinite achille, renforcement, Seiler)..."
-            class="w-full pl-7 pr-2 py-1.5 text-sm bg-transparent border-b border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--foreground)] transition-colors" />
-        </div>
-
-        <!-- View Mode Tabs (Text-only Editorial Style) -->
-        <div class="flex items-center justify-between md:justify-end gap-5">
-          <div class="flex items-center gap-4 font-mono-ed text-[11px] uppercase tracking-[0.18em]" role="group" aria-label="Mode d'affichage">
-            <button type="button" data-view="magazine" class="view-btn pb-1 border-b-2 cursor-pointer transition-colors">Magazine</button>
-            <button type="button" data-view="table" class="view-btn pb-1 border-b-2 cursor-pointer transition-colors">Index</button>
-            <button type="button" data-view="timeline" class="view-btn pb-1 border-b-2 cursor-pointer transition-colors">Chronologie</button>
-          </div>
-          <button id="btn-toggle-filters" type="button" class="sm:hidden font-mono-ed text-[11px] uppercase tracking-wider text-[var(--primary)]">
-            Filtres +
-          </button>
-        </div>
-      </div>
-
-      <!-- Clean Chip Filters -->
-      <div id="filters-panel" class="hidden sm:flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div class="flex flex-wrap items-center gap-2 font-mono-ed text-[11px]">
-          <span class="uppercase tracking-wider text-[var(--muted-foreground)] mr-1">Format :</span>
-          <div id="type-chips" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 font-mono-ed text-[11px]">
-          <div id="status-chips" class="flex flex-wrap items-center gap-1.5"></div>
-
-          <div id="active-domain-wrap" class="hidden items-center gap-1.5 px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)]">
-            <span>Dossier : <strong id="active-domain-label"></strong></span>
-            <button id="btn-clear-domain" type="button" class="cursor-pointer font-bold">&times;</button>
-          </div>
-
-          <div id="active-tag-wrap" class="hidden items-center gap-1.5 px-2.5 py-1 bg-[var(--secondary)] text-[var(--secondary-foreground)]">
-            <span>#<strong id="active-tag-label"></strong></span>
-            <button id="btn-clear-tag" type="button" class="cursor-pointer font-bold">&times;</button>
-          </div>
-
-          <button id="btn-reset-filters" type="button" class="hidden text-[var(--primary)] hover:underline uppercase tracking-wider cursor-pointer">
-            Reset
-          </button>
-
-          <span id="results-count" class="text-[var(--muted-foreground)] uppercase tracking-wider">30 ARTICLES</span>
-        </div>
-      </div>
-
-      <!-- Popular Searchable Keywords Strip -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
-        <span class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] shrink-0">Mots-clés :</span>
-        <div id="popular-keywords" class="flex items-center gap-1.5"></div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- ASYMMETRIC MAGAZINE FEED / INDEX / TIMELINE               -->
-    <!-- ========================================================= -->
-    <main id="main-content" class="space-y-12" aria-live="polite"></main>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden py-20 text-center border border-[var(--border)] bg-[var(--card)] space-y-3">
-      <p class="font-serif-display text-2xl text-[var(--foreground)]">Aucune publication ne correspond</p>
-      <p class="text-xs text-[var(--muted-foreground)]">Élargissez votre recherche ou réinitialisez les filtres.</p>
-      <button id="btn-empty-reset" type="button"
-        class="mt-2 px-5 py-2 font-mono-ed text-xs uppercase tracking-[0.16em] bg-[var(--foreground)] text-[var(--background)] cursor-pointer">
-        Afficher toute la revue
-      </button>
     </div>
-
-    <!-- Magazine Colophon -->
-    <footer class="pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
-      <div class="font-serif-body italic">
-        La Bible du Running — Compendium scientifique indépendant. Vos notes, favoris et ajouts sont sauvegardés localement.
-      </div>
-      <div class="flex items-center gap-4 font-mono-ed text-[11px] uppercase tracking-[0.18em]">
-        <button id="btn-export-mobile" type="button" class="sm:hidden text-[var(--primary)] cursor-pointer">Export JSON</button>
-        <span>ISSUE №01 · 2026</span>
-      </div>
-    </footer>
   </div>
 
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-5 sm:px-8 py-8 mt-8 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+    <div class="font-serif-body italic">
+      RunPassion Lab — Bibliothèque scientifique ouverte sur la course à pied. Favoris, notes et ajouts sauvegardés localement.
+    </div>
+    <span class="font-mono-ed text-[11px] uppercase tracking-[0.18em]">AUTO-ALIMENTÉ · EUROPE PMC &amp; HAL</span>
+  </footer>
+
   <!-- ========================================================= -->
-  <!-- EDITORIAL ARTICLE READER DRAWER (WITH PROGRESS BAR)       -->
+  <!-- FULL-TEXT EDITORIAL ARTICLE READER DRAWER                 -->
   <!-- ========================================================= -->
   <div id="detail-drawer" class="drawer-backdrop fixed inset-0 z-50 hidden justify-end bg-black/65 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div id="drawer-panel-box" class="drawer-panel bg-[var(--card)] border-l border-[var(--border)] w-full max-w-3xl h-full flex flex-col shadow-2xl relative transition-[max-width] duration-300">
-      <!-- Reading Progress Bar -->
       <div class="h-[3px] w-full bg-[var(--border)] shrink-0">
         <div id="reader-progress" class="h-full bg-[var(--primary)] transition-all duration-100" style="width: 0%"></div>
       </div>
 
-      <!-- Scrollable Article -->
       <div id="drawer-scroll" class="overflow-y-auto flex-1">
-        <!-- Full-Bleed Header Photo -->
-        <div class="relative h-60 sm:h-72 w-full overflow-hidden">
+        <div class="relative h-56 sm:h-68 w-full overflow-hidden">
           <img id="drawer-photo" src="" alt="" class="w-full h-full object-cover object-center" />
           <div class="panel-vignette absolute inset-0"></div>
 
-          <div class="absolute top-4 left-5 right-5 flex items-center justify-between">
+          <div class="absolute top-4 left-5 right-5 flex items-center justify-between gap-2">
             <span id="drawer-dossier-tag" class="font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/55 backdrop-blur-sm px-3 py-1 border on-photo-line"></span>
             <div class="flex items-center gap-2">
-              <button id="btn-expand-drawer" type="button" title="Mode lecture plein écran"
-                class="px-3 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo font-mono-ed text-[10px] uppercase tracking-wider hover:bg-black/80 cursor-pointer">
+              <button id="btn-expand-drawer" type="button" class="px-3 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo font-mono-ed text-[10px] uppercase tracking-wider hover:bg-black/80 cursor-pointer">
                 ⤢ Plein écran
               </button>
-              <button id="btn-close-detail" type="button" aria-label="Fermer l'article"
-                class="w-9 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo flex items-center justify-center text-lg hover:bg-black/80 cursor-pointer">
-                &times;
-              </button>
+              <button id="btn-close-detail" type="button" aria-label="Fermer"
+                class="w-9 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo flex items-center justify-center text-lg hover:bg-black/80 cursor-pointer">&times;</button>
             </div>
           </div>
 
@@ -726,9 +658,7 @@
           </div>
         </div>
 
-        <!-- Editorial Copy -->
         <div class="px-6 sm:px-10 py-8 space-y-8">
-          <!-- Byline + Evidence -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[var(--border)]">
             <div class="space-y-0.5">
               <div id="drawer-authors" class="text-sm font-semibold text-[var(--foreground)]"></div>
@@ -737,19 +667,18 @@
             <span id="drawer-ev-label" class="font-mono-ed text-xs uppercase tracking-wider font-semibold shrink-0"></span>
           </div>
 
-          <!-- Giant Editorial Pull-Quote -->
           <blockquote id="drawer-metric-box" class="py-4 border-y border-[var(--border)] space-y-1.5">
             <div class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Chiffre &amp; enseignement majeur</div>
             <div id="drawer-metric" class="font-serif-display italic text-2xl sm:text-3xl text-[var(--foreground)] leading-snug"></div>
           </blockquote>
 
-          <!-- Takeaways (at the top, right above the full study) -->
+          <!-- Points clés EN HAUT -->
           <div id="drawer-takeaways-wrap" class="space-y-3">
             <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">Points clés de l’étude</h3>
             <ol id="drawer-takeaways" class="divide-y divide-[var(--border)] border-y border-[var(--border)]"></ol>
           </div>
 
-          <!-- Full-Text Official Study Banner (if PDF / Open Access available) -->
+          <!-- Accès Libre PDF -->
           <div id="drawer-oa-bar" class="hidden p-4 bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
             <div class="space-y-0.5">
               <div class="font-mono-ed text-[10px] uppercase tracking-[0.22em] text-[var(--primary)] font-semibold">Accès Libre · Étude Complète</div>
@@ -761,12 +690,10 @@
             </a>
           </div>
 
-          <!-- Live Full-Text Loader Status -->
           <div id="drawer-loading-ft" class="hidden py-4 px-4 border border-[var(--border)] bg-[var(--content)] font-mono-ed text-xs text-[var(--muted-foreground)]">
             Chargement du texte intégral officiel depuis Europe PMC…
           </div>
 
-          <!-- Real Full-Text Official Sections (Europe PMC / HAL) -->
           <div id="drawer-fulltext-wrap" class="hidden space-y-6">
             <div id="drawer-toc-wrap" class="hidden p-4 bg-[var(--content)] border border-[var(--border)] space-y-2">
               <div class="flex items-center justify-between">
@@ -778,41 +705,33 @@
             <div id="drawer-fulltext-sections" class="space-y-7"></div>
           </div>
 
-          <!-- Summary with Drop Cap (for references without embedded XML full text) -->
           <div id="drawer-summary-wrap" class="space-y-3">
             <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Abstract / Présentation</h3>
             <p id="drawer-summary" class="drop-cap font-serif-body text-[15px] sm:text-base text-[var(--foreground)] leading-[1.75]"></p>
           </div>
 
-          <!-- Critical Reading (shown only when present) -->
           <div id="drawer-limits-wrap" class="bg-[var(--content)] border-l-2 border-[var(--primary)] p-5 space-y-1.5">
             <h3 class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Limites &amp; nuances</h3>
             <p id="drawer-limits" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed"></p>
           </div>
 
-          <!-- Tags -->
           <div id="drawer-tags" class="flex flex-wrap gap-2"></div>
 
-          <!-- Personal Notes -->
           <div class="space-y-2 pt-4 border-t border-[var(--border)]">
             <div class="flex items-center justify-between">
-              <label for="drawer-note" class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
-                Carnet de lecture personnel
-              </label>
+              <label for="drawer-note" class="font-mono-ed text-[10px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Carnet de lecture personnel</label>
               <span id="note-saved-status" class="font-mono-ed text-[11px] text-[var(--success)] opacity-0 transition-opacity">SAUVEGARDÉ ✓</span>
             </div>
-            <textarea id="drawer-note" rows="3"
-              placeholder="Notez vos réflexions, idées de séances ou connexions avec d’autres études..."
+            <textarea id="drawer-note" rows="3" placeholder="Notez vos réflexions ou idées d'entraînement..."
               class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--foreground)] resize-y"></textarea>
           </div>
 
-          <!-- Prev / Next Article Navigation -->
           <div class="grid grid-cols-2 gap-3 pt-4 border-t border-[var(--border)]">
-            <button id="drawer-prev" type="button" class="text-left p-3.5 border border-[var(--border)] hover:border-[var(--foreground)] transition-colors cursor-pointer space-y-1">
+            <button id="drawer-prev" type="button" class="text-left p-3.5 border border-[var(--border)] hover:border-[var(--foreground)] cursor-pointer space-y-1">
               <div class="font-mono-ed text-[10px] uppercase tracking-widest text-[var(--muted-foreground)]">← Précédent</div>
               <div id="drawer-prev-title" class="font-serif-body text-xs font-semibold text-[var(--foreground)] line-clamp-2"></div>
             </button>
-            <button id="drawer-next" type="button" class="text-right p-3.5 border border-[var(--border)] hover:border-[var(--foreground)] transition-colors cursor-pointer space-y-1">
+            <button id="drawer-next" type="button" class="text-right p-3.5 border border-[var(--border)] hover:border-[var(--foreground)] cursor-pointer space-y-1">
               <div class="font-mono-ed text-[10px] uppercase tracking-widest text-[var(--muted-foreground)]">Suivant →</div>
               <div id="drawer-next-title" class="font-serif-body text-xs font-semibold text-[var(--foreground)] line-clamp-2"></div>
             </button>
@@ -820,7 +739,6 @@
         </div>
       </div>
 
-      <!-- Sticky Footer Bar -->
       <div class="px-5 sm:px-8 py-3.5 border-t border-[var(--border)] bg-[var(--content)] flex flex-wrap items-center justify-between gap-2 shrink-0 font-mono-ed text-[11px] uppercase tracking-wider">
         <div class="flex flex-wrap items-center gap-2">
           <button id="drawer-btn-fav" type="button" class="px-3 py-1.5 border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--foreground)] cursor-pointer">Favori</button>
@@ -830,21 +748,15 @@
           <button id="drawer-btn-delete" type="button" class="hidden px-2.5 py-1.5 border border-[var(--border)] text-[var(--error)] cursor-pointer">Suppr.</button>
         </div>
         <div class="flex items-center gap-2">
-          <a id="drawer-pdf-btn" href="#" target="_blank" rel="noopener noreferrer"
-            class="hidden px-3.5 py-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 no-underline">
-            PDF ↗
-          </a>
-          <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer"
-            class="px-4 py-1.5 bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 no-underline">
-            Étude originale ↗
-          </a>
+          <a id="drawer-pdf-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 no-underline">PDF ↗</a>
+          <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 no-underline">Étude originale ↗</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- ADD REFERENCE MODAL                                       -->
+  <!-- ADD REFERENCE MODAL (WITH DOI / PUBMED AUTO-FILL)         -->
   <!-- ========================================================= -->
   <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
     <div class="bg-[var(--card)] border border-[var(--border)] w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
@@ -853,39 +765,30 @@
           <div class="font-mono-ed text-[10px] uppercase tracking-[0.22em] text-[var(--muted-foreground)]">Contribution</div>
           <h2 id="add-modal-title" class="font-serif-display text-xl text-[var(--foreground)]">Ajouter une publication</h2>
         </div>
-        <button id="btn-close-add" type="button" aria-label="Fermer"
-          class="w-8 h-8 flex items-center justify-center text-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">&times;</button>
+        <button id="btn-close-add" type="button" class="w-8 h-8 flex items-center justify-center text-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">&times;</button>
       </div>
       <form id="add-form" class="px-6 py-5 overflow-y-auto space-y-3.5 text-xs">
         <div class="p-3.5 bg-[var(--content)] border border-[var(--border)] space-y-2">
-          <label for="auto-doi-input" class="block font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">
-            Import express par DOI ou lien PubMed
-          </label>
+          <label for="auto-doi-input" class="block font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)] font-semibold">Import express par DOI ou lien PubMed</label>
           <div class="flex gap-2">
-            <input id="auto-doi-input" type="text" placeholder="Ex : 10.1007/s40279-017-0811-2 ou https://pubmed.ncbi.nlm.nih.gov/29143929/"
+            <input id="auto-doi-input" type="text" placeholder="Ex : 10.1007/s40279-017-0811-2 ou URL PubMed"
               class="flex-1 px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
-            <button id="btn-autofill-doi" type="button"
-              class="px-3.5 py-2 font-mono-ed text-[10px] uppercase tracking-wider bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 cursor-pointer shrink-0">
-              Auto-remplir
-            </button>
+            <button id="btn-autofill-doi" type="button" class="px-3.5 py-2 font-mono-ed text-[10px] uppercase tracking-wider bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 cursor-pointer shrink-0">Auto-remplir</button>
           </div>
-          <p id="autofill-status" class="text-[11px] text-[var(--muted-foreground)]">Interroge gratuitement les APIs Crossref et PubMed.</p>
+          <p id="autofill-status" class="text-[11px] text-[var(--muted-foreground)]">Interroge gratuitement Crossref et PubMed.</p>
         </div>
         <div>
           <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Titre *</label>
-          <input name="title" required type="text" placeholder="Titre complet de l’étude, thèse ou livre"
-            class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
+          <input name="title" required type="text" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
             <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Auteur(s) *</label>
-            <input name="authors" required type="text" placeholder="Ex : Dupont J, Martin L"
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
+            <input name="authors" required type="text" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
           <div>
             <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Année *</label>
-            <input name="year" required type="number" min="1950" max="2035" value="2025"
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
+            <input name="year" required type="number" min="1950" max="2035" value="2025" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -921,63 +824,43 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Revue / Université *</label>
-            <input name="journal" required type="text" placeholder="Ex : Sports Medicine"
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
+            <input name="journal" required type="text" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
           <div>
             <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">DOI / Identifiant</label>
-            <input name="doi" type="text" placeholder="Ex : 10.1007/..."
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
+            <input name="doi" type="text" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">URL directe</label>
-            <input name="url" type="url" placeholder="https://pubmed.ncbi.nlm.nih.gov/..."
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
+            <input name="url" type="url" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
           <div>
             <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Chiffre / Repère clé</label>
-            <input name="metric" type="text" placeholder="Ex : +3,5 % économie de course"
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
+            <input name="metric" type="text" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
           </div>
         </div>
         <div>
-          <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Synthèse scientifique *</label>
-          <textarea name="summary" required rows="3" placeholder="Résumé clair du protocole et des résultats..."
-            class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]"></textarea>
+          <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Abstract / Synthèse *</label>
+          <textarea name="summary" required rows="3" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
         </div>
         <div>
-          <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Applications terrain (1 par ligne)</label>
-          <textarea name="takeaways" rows="2" placeholder="Application 1&#10;Application 2"
-            class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]"></textarea>
+          <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Points clés (1 par ligne)</label>
+          <textarea name="takeaways" rows="2" class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Limites</label>
-            <input name="limits" type="text" placeholder="Nuances méthodologiques"
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
-          </div>
-          <div>
-            <label class="block font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Mots-clés (virgules)</label>
-            <input name="tags" type="text" placeholder="VO2max, marathon, seuil"
-              class="w-full px-3 py-2 bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--foreground)]" />
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-3">
-          <button id="btn-cancel-add" type="button" class="px-4 py-2 font-mono-ed text-[11px] uppercase tracking-wider border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Annuler</button>
-          <button type="submit" class="px-5 py-2 font-mono-ed text-[11px] uppercase tracking-wider bg-[var(--foreground)] text-[var(--background)] font-semibold cursor-pointer">Publier</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btn-cancel-add" type="button" class="px-4 py-2 font-mono-ed text-[11px] uppercase border border-[var(--border)] text-[var(--foreground)] cursor-pointer">Annuler</button>
+          <button type="submit" class="px-5 py-2 font-mono-ed text-[11px] uppercase bg-[var(--foreground)] text-[var(--background)] font-semibold cursor-pointer">Publier</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 font-mono-ed text-xs uppercase tracking-wider bg-[var(--foreground)] text-[var(--background)] shadow-2xl"></div>
 
   <script>
     const IMAGES = {
-      hero: './assets/hero.jpg',
       physio: './assets/physio.jpg',
       biomeca: './assets/biomeca.jpg',
       blessures: './assets/blessures.jpg',
@@ -986,29 +869,24 @@
     };
 
     const CHAPTERS = [
-      { key: 'physio', num: '01', title: 'Physiologie & Entraînement', short: 'Physiologie', sub: 'VO2max, polarisation 80/20, double seuil, altitude & durabilité.', cls: 'dom-physio', img: IMAGES.physio },
-      { key: 'biomeca', num: '02', title: 'Biomécanique & Matériel', short: 'Biomécanique', sub: 'Foulée, cadence, économie de course & plaques carbone.', cls: 'dom-biomeca', img: IMAGES.biomeca },
-      { key: 'blessures', num: '03', title: 'Blessures & Force', short: 'Blessures & Force', sub: 'Prévention, charge, tendinopathies & musculation lourde.', cls: 'dom-blessures', img: IMAGES.blessures },
-      { key: 'nutrition', num: '04', title: 'Nutrition & Récupération', short: 'Nutrition', sub: 'Glucides, hydratation, chaleur, sommeil & consensus REDs.', cls: 'dom-nutrition', img: IMAGES.nutrition },
-      { key: 'psycho', num: '05', title: 'Trail, Mental & Profils', short: 'Trail & Mental', sub: 'Ultra-trail, fatigue mentale, athlètes masters & thèses.', cls: 'dom-psycho', img: IMAGES.psycho }
+      { key: 'physio', num: '01', title: 'Physiologie & Entraînement', short: 'Physiologie', sub: 'VO2max, 80/20, double seuil, altitude & durabilité.', img: IMAGES.physio },
+      { key: 'biomeca', num: '02', title: 'Biomécanique & Matériel', short: 'Biomécanique', sub: 'Foulée, cadence, économie & plaques carbone.', img: IMAGES.biomeca },
+      { key: 'blessures', num: '03', title: 'Blessures & Force', short: 'Blessures', sub: 'Prévention, charge, tendons & musculation.', img: IMAGES.blessures },
+      { key: 'nutrition', num: '04', title: 'Nutrition & Récupération', short: 'Nutrition', sub: 'Glucides, hydratation, chaleur, sommeil & REDs.', img: IMAGES.nutrition },
+      { key: 'psycho', num: '05', title: 'Trail, Mental & Profils', short: 'Trail & Mental', sub: 'Ultra-trail, fatigue mentale, femmes & masters.', img: IMAGES.psycho }
     ];
     const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map(c => [c.key, c]));
 
     let INITIAL_REFS = [];
-
     const STORAGE_KEY = 'bible_du_running_state_v1';
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) return JSON.parse(raw); } catch {}
       return { favs: [], read: [], notes: {}, customRefs: [] };
     }
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
 
     let state = loadState();
+    let activeSpace = 'home';
     let filters = { domain: 'all', search: '', type: 'all', status: 'all', tag: null, view: 'magazine' };
     let activeRefId = null;
     let currentFilteredList = [];
@@ -1017,6 +895,10 @@
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
+    function normalizeStr(str) {
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+    function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1027,115 +909,22 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
-    // Subtle hero parallax
-    window.addEventListener('scroll', () => {
-      const img = document.getElementById('hero-bg-img');
-      if (!img) return;
-      const y = Math.min(window.scrollY, 600);
-      img.style.transform = `scale(1.04) translateY(${y * 0.14}px)`;
-    }, { passive: true });
-
-    // Expanding 5-Panel Photo Accordion
-    function renderAccordion() {
-      const all = getAllRefs();
-      const counts = { physio: 0, biomeca: 0, blessures: 0, nutrition: 0, psycho: 0 };
-      all.forEach(r => { if (counts[r.domain] !== undefined) counts[r.domain]++; });
-
-      const container = document.getElementById('accordion-gallery');
-      container.innerHTML = CHAPTERS.map(ch => {
-        const active = filters.domain === ch.key;
-        return `
-          <button type="button" role="tab" aria-selected="${active}" data-domain="${ch.key}"
-            class="accordion-panel text-left border border-[var(--border)]">
-            <img src="${ch.img}" alt="${escapeHtml(ch.title)}" class="absolute inset-0 w-full h-full object-cover object-center" />
-            <div class="panel-vignette absolute inset-0"></div>
-            <div class="relative z-10 h-full p-5 flex flex-col justify-between">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono-ed text-[11px] uppercase tracking-[0.2em] on-photo bg-black/45 backdrop-blur-sm px-2 py-0.5">
-                  № ${ch.num}
-                </span>
-                <span class="font-mono-ed text-[11px] on-photo-dim">
-                  ${String(counts[ch.key]).padStart(2, '0')}
-                </span>
-              </div>
-              <div class="space-y-1.5">
-                <h3 class="font-serif-display text-xl sm:text-2xl on-photo leading-tight">
-                  ${escapeHtml(ch.title)}
-                </h3>
-                <p class="accordion-desc text-xs on-photo-dim leading-snug">
-                  ${escapeHtml(ch.sub)}
-                </p>
-              </div>
-            </div>
-          </button>`;
-      }).join('');
-
-      container.querySelectorAll('button[data-domain]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          filters.domain = (filters.domain === btn.dataset.domain) ? 'all' : btn.dataset.domain;
-          renderAll();
-        });
+    // Space Navigation
+    function switchSpace(spaceName, scrollTop = true) {
+      activeSpace = spaceName;
+      document.querySelectorAll('.space-panel').forEach(p => p.classList.toggle('hidden', p.id !== `space-${spaceName}`));
+      document.querySelectorAll('.space-tab').forEach(btn => {
+        const on = btn.dataset.space === spaceName;
+        btn.classList.toggle('border-[var(--primary)]', on);
+        btn.classList.toggle('text-[var(--foreground)]', on);
+        btn.classList.toggle('font-semibold', on);
+        btn.classList.toggle('border-transparent', !on);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !on);
       });
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Minimalist Filter Chips
-    const TYPE_OPTIONS = [
-      { v: 'all', l: 'Tous' },
-      { v: 'Méta-analyse / Revue', l: 'Méta-analyses' },
-      { v: 'Article scientifique', l: 'Études' },
-      { v: 'Consensus', l: 'Consensus' },
-      { v: 'Thèse de doctorat', l: 'Thèses' },
-      { v: 'Livre de référence', l: 'Livres' }
-    ];
-    const STATUS_OPTIONS = [
-      { v: 'all', l: 'Tout' },
-      { v: 'fav', l: '★ Favoris' },
-      { v: 'unread', l: 'À lire' },
-      { v: 'read', l: '✓ Lues' },
-      { v: 'fulltext', l: 'PDF / Intégral' }
-    ];
-
-    function renderChips() {
-      const tWrap = document.getElementById('type-chips');
-      tWrap.innerHTML = TYPE_OPTIONS.map(o => {
-        const on = filters.type === o.v;
-        return `<button type="button" data-type="${o.v}"
-          class="px-2.5 py-1 border cursor-pointer transition-colors ${on ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
-          ${o.l}
-        </button>`;
-      }).join('');
-      tWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.type = b.dataset.type; renderAll(); }));
-
-      const sWrap = document.getElementById('status-chips');
-      sWrap.innerHTML = STATUS_OPTIONS.map(o => {
-        const on = filters.status === o.v;
-        return `<button type="button" data-status="${o.v}"
-          class="px-2.5 py-1 border cursor-pointer transition-colors ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
-          ${o.l}
-        </button>`;
-      }).join('');
-      sWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.status = b.dataset.status; renderAll(); }));
-    }
-
-    function renderStats() {
-      const all = getAllRefs();
-      const total = all.length;
-      const favCount = state.favs.filter(id => all.some(r => r.id === id)).length;
-      const readCount = state.read.filter(id => all.some(r => r.id === id)).length;
-      document.getElementById('cover-count-label').textContent = `${total} PUBLICATIONS VÉRIFIÉES`;
-      document.getElementById('reading-progress-inline').textContent = `${readCount}/${total} LUES · ${favCount} FAVORI${favCount > 1 ? 'S' : ''}`;
-    }
-
-    function renderViewButtons() {
-      document.querySelectorAll('.view-btn').forEach(btn => {
-        const on = btn.dataset.view === filters.view;
-        btn.className = on
-          ? 'view-btn pb-1 border-b-2 border-[var(--foreground)] text-[var(--foreground)] font-semibold cursor-pointer'
-          : 'view-btn pb-1 border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer';
-      });
-    }
-
-    // Expressions exactes (prioritaires pour éviter les faux positifs type "double-blind" ou "these" en anglais)
+    // Precision Bilingual Search Engine
     const PHRASE_PATTERNS = {
       'double seuil': [/\bdouble[\s-]threshold\b/i, /\bdouble seuil\b/i, /\bnorwegian (model|method|double)\b/i, /\blactate-guided\b/i, /\bmarius bakken\b/i, /\bingebrigtsen\b/i],
       'chaussures carbone': [/\bcarbon[\s-]?(fiber|fibre|plate)\b/i, /\bvaporfly\b/i, /\balphafly\b/i, /\badvanced footwear technology\b/i, /\bsuper[\s-]?shoes?\b/i, /\blongitudinal bending stiffness\b/i, /\bchaussures? carbone\b/i],
@@ -1145,7 +934,6 @@
       'entrainement polarise': [/\bpolariz(ed|e)\b/i, /\bpolarise\b/i, /\bpyramidal\b/i, /\b80\/20\b/i, /\btraining intensity distribution\b/i]
     };
 
-    // Synonymes mot-à-mot avec frontières de mots (\b) — évite "iron" dans "environment" ou "these" anglais
     const WORD_PATTERNS = {
       chaussure: [/\bshoes?\b/i, /\bfootwear\b/i, /\bvaporfly\b/i, /\balphafly\b/i, /\bmidsole\b/i, /\bchaussures?\b/i],
       chaussures: [/\bshoes?\b/i, /\bfootwear\b/i, /\bvaporfly\b/i, /\balphafly\b/i, /\bmidsole\b/i, /\bchaussures?\b/i],
@@ -1153,14 +941,11 @@
       blessure: [/\binjur(y|ies)\b/i, /\brunning-related\b/i, /\bblessures?\b/i],
       blessures: [/\binjur(y|ies)\b/i, /\brunning-related\b/i, /\bblessures?\b/i],
       tendinite: [/\btendinopath/i, /\btendon\b/i, /\btendinite\b/i],
-      tendinopathie: [/\btendinopath/i, /\btendon\b/i],
       achille: [/\bachilles?\b/i],
       genou: [/\bknee\b/i, /\bpatellofemoral\b/i, /\biliotibial\b/i, /\bgenou\b/i],
       tibia: [/\btibial\b/i, /\bshin\b/i, /\bmtss\b/i, /\btibia\b/i],
-      periostite: [/\bmedial tibial stress\b/i, /\bmtss\b/i, /\bshin splints?\b/i],
       renforcement: [/\bstrength training\b/i, /\bresistance training\b/i, /\bplyometric/i, /\brenforcement\b/i, /\bmusculation\b/i],
       musculation: [/\bstrength training\b/i, /\bresistance training\b/i, /\bplyometric/i, /\bmusculation\b/i],
-      pliometrie: [/\bplyometric/i, /\bpliometrie\b/i],
       economie: [/\brunning economy\b/i, /\beconomy\b/i, /\benergetic cost\b/i, /\beconomie\b/i],
       polarise: [/\bpolariz(ed|e)\b/i, /\bpolarise\b/i, /\bpyramidal\b/i, /\b80\/20\b/i, /\btraining intensity distribution\b/i],
       seuil: [/\bthreshold\b/i, /\btempo\b/i, /\blactate\b/i, /\bseuil\b/i],
@@ -1174,15 +959,11 @@
       sommeil: [/\bsleep\b/i, /\bsommeil\b/i],
       cafeine: [/\bcaffeine\b/i, /\bcafeine\b/i],
       fer: [/\biron\b/i, /\bferritin/i],
-      femme: [/\bfemale\b/i, /\bwomen\b/i, /\bmenstrual\b/i, /\bpostpartum\b/i, /\bpregnan/i, /\bfemmes?\b/i],
       femmes: [/\bfemale\b/i, /\bwomen\b/i, /\bmenstrual\b/i, /\bpostpartum\b/i, /\bpregnan/i, /\bfemmes?\b/i],
       mental: [/\bmental\b/i, /\bpsycholog/i, /\bpsychobiolog/i, /\bmotivation\b/i, /\bself-talk\b/i],
       descente: [/\bdownhill\b/i, /\beccentric\b/i, /\bexcentrique\b/i, /\bdescente\b/i],
-      these: [/\bthese de doctorat\b/i, /\bthese francaise\b/i, /\btheses\.fr\b/i, /\bhal\/tel\b/i],
-      theses: [/\bthese de doctorat\b/i, /\bthese francaise\b/i, /\btheses\.fr\b/i, /\bhal\/tel\b/i],
       altitude: [/\baltitude\b/i, /\bhypoxi/i, /\blhtl\b/i],
-      ultra: [/\bultra-?marathon/i, /\bultra-?trail/i, /\bultra-?endurance/i, /\butmb\b/i],
-      trail: [/\btrail running\b/i, /\bultra-?trail\b/i, /\bmountain running\b/i, /\bskyrunning\b/i]
+      trail: [/\btrail running\b/i, /\bultra-?trail\b/i, /\bultra-?marathon\b/i, /\bmountain running\b/i, /\bskyrunning\b/i]
     };
 
     const POPULAR_KEYWORDS = [
@@ -1201,28 +982,30 @@
       { label: 'Thèses FR', typeFilter: 'Thèse de doctorat' }
     ];
 
-    function normalizeStr(str) {
-      return String(str || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function escapeRegex(s) {
-      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }
+    const TYPE_OPTIONS = [
+      { v: 'all', l: 'Tous formats' },
+      { v: 'Méta-analyse / Revue', l: 'Méta-analyses' },
+      { v: 'Article scientifique', l: 'Études' },
+      { v: 'Consensus', l: 'Consensus' },
+      { v: 'Thèse de doctorat', l: 'Thèses' },
+      { v: 'Livre de référence', l: 'Livres' }
+    ];
+    const STATUS_OPTIONS = [
+      { v: 'all', l: 'Tout' },
+      { v: 'fulltext', l: 'PDF / Intégral' },
+      { v: 'fav', l: '★ Favoris' },
+      { v: 'read', l: '✓ Lues' }
+    ];
 
     function scoreQueryMatch(ref, rawQuery) {
       const qNorm = normalizeStr(rawQuery).trim();
       if (!qNorm) return 1;
-
       const titleNorm = normalizeStr(ref.title);
       const metaNorm = normalizeStr([ref.authors, String(ref.year), ref.journal, ref.doi || '', ref.pmcid || '', ref.type || ''].join(' '));
       const tagsNorm = normalizeStr([(ref.tags || []).join(' '), ref.metric || ''].join(' '));
       const bodyNorm = normalizeStr([ref.summary || '', (ref.takeaways || []).join(' '), ref.limits || '', state.notes[ref.id] || ''].join(' '));
       const fullHay = `${titleNorm} ${metaNorm} ${tagsNorm} ${bodyNorm}`;
 
-      // 1. Exact phrase concept match (e.g. "double seuil", "chaussures carbone")
       const phraseRegexes = PHRASE_PATTERNS[qNorm];
       if (phraseRegexes) {
         let score = 0;
@@ -1233,7 +1016,6 @@
         return score;
       }
 
-      // 2. Multi-word AND matching with word boundaries & FR<->EN synonyms
       const tokens = qNorm.split(/\s+/).filter(Boolean);
       let totalScore = 0;
       for (const tok of tokens) {
@@ -1247,39 +1029,6 @@
       return totalScore;
     }
 
-    function renderPopularKeywords() {
-      const wrap = document.getElementById('popular-keywords');
-      if (!wrap) return;
-      const currentQ = normalizeStr(filters.search.trim());
-      wrap.innerHTML = POPULAR_KEYWORDS.map((k, idx) => {
-        const active = k.typeFilter
-          ? filters.type === k.typeFilter
-          : (currentQ && currentQ === normalizeStr(k.query));
-        return `<button type="button" data-kw-idx="${idx}"
-          class="shrink-0 px-2.5 py-1 font-mono-ed text-[11px] border cursor-pointer transition-colors whitespace-nowrap ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--foreground)]'}">
-          #${escapeHtml(k.label)}
-        </button>`;
-      }).join('');
-      wrap.querySelectorAll('button[data-kw-idx]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const k = POPULAR_KEYWORDS[Number(btn.dataset.kwIdx)];
-          // Reset domain so keyword search always searches across the whole Bible
-          filters.domain = 'all';
-          if (k.typeFilter) {
-            filters.type = (filters.type === k.typeFilter) ? 'all' : k.typeFilter;
-            filters.search = '';
-            document.getElementById('search-input').value = '';
-          } else {
-            const next = normalizeStr(filters.search.trim()) === normalizeStr(k.query) ? '' : k.query;
-            filters.search = next;
-            filters.type = 'all';
-            document.getElementById('search-input').value = next;
-          }
-          renderAll();
-        });
-      });
-    }
-
     function getFilteredRefs() {
       const hasSearch = Boolean(filters.search.trim());
       const scored = [];
@@ -1288,7 +1037,6 @@
         if (filters.type !== 'all' && r.type !== filters.type) continue;
         if (filters.status === 'fav' && !state.favs.includes(r.id)) continue;
         if (filters.status === 'read' && !state.read.includes(r.id)) continue;
-        if (filters.status === 'unread' && state.read.includes(r.id)) continue;
         if (filters.status === 'fulltext' && !(r.pdfUrl || (r.fullTextSections && r.fullTextSections.length))) continue;
         if (filters.tag && !(r.tags || []).some(t => normalizeStr(t) === normalizeStr(filters.tag))) continue;
         const score = hasSearch ? scoreQueryMatch(r, filters.search) : 1;
@@ -1302,281 +1050,286 @@
       return scored.map(x => x.ref);
     }
 
-    function renderMain() {
-      const list = getFilteredRefs();
-      currentFilteredList = list;
-      const container = document.getElementById('main-content');
-      const empty = document.getElementById('empty-state');
+    // Home renders
+    function renderHome() {
+      const all = getAllRefs();
+      const counts = { physio: 0, biomeca: 0, blessures: 0, nutrition: 0, psycho: 0 };
+      all.forEach(r => { if (counts[r.domain] !== undefined) counts[r.domain]++; });
 
-      document.getElementById('results-count').textContent =
-        `${list.length} ARTICLE${list.length > 1 ? 'S' : ''}`;
+      const acc = document.getElementById('accordion-gallery');
+      acc.innerHTML = CHAPTERS.map(ch => `
+        <button type="button" data-home-domain="${ch.key}" class="accordion-panel text-left border border-[var(--border)]">
+          <img src="${ch.img}" alt="${escapeHtml(ch.title)}" class="absolute inset-0 w-full h-full object-cover object-center" />
+          <div class="panel-vignette absolute inset-0"></div>
+          <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-ed text-[11px] uppercase tracking-[0.2em] on-photo bg-black/45 px-2 py-0.5">№ ${ch.num}</span>
+              <span class="font-mono-ed text-[11px] on-photo-dim">${String(counts[ch.key]).padStart(2, '0')} études</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="font-serif-display text-xl sm:text-2xl on-photo leading-tight">${escapeHtml(ch.title)}</h3>
+              <p class="accordion-desc text-xs on-photo-dim leading-snug">${escapeHtml(ch.sub)}</p>
+            </div>
+          </div>
+        </button>`).join('');
+      acc.querySelectorAll('button[data-home-domain]').forEach(b => {
+        b.addEventListener('click', () => {
+          filters.domain = b.dataset.homeDomain;
+          filters.search = '';
+          document.getElementById('search-input').value = '';
+          switchSpace('library');
+          renderLibraryControls();
+          renderLibraryFeed();
+        });
+      });
 
-      const hasFilters = filters.domain !== 'all' || filters.search || filters.type !== 'all' || filters.status !== 'all' || filters.tag;
-      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasFilters);
-
-      const domWrap = document.getElementById('active-domain-wrap');
-      if (domWrap) {
-        if (filters.domain !== 'all' && CHAPTER_MAP[filters.domain]) {
-          domWrap.classList.remove('hidden');
-          domWrap.classList.add('inline-flex');
-          document.getElementById('active-domain-label').textContent = CHAPTER_MAP[filters.domain].short;
-        } else {
-          domWrap.classList.add('hidden');
-          domWrap.classList.remove('inline-flex');
-        }
-      }
-
-      const tagWrap = document.getElementById('active-tag-wrap');
-      if (filters.tag) {
-        tagWrap.classList.remove('hidden');
-        tagWrap.classList.add('inline-flex');
-        document.getElementById('active-tag-label').textContent = filters.tag;
-      } else {
-        tagWrap.classList.add('hidden');
-        tagWrap.classList.remove('inline-flex');
-      }
-
-      if (!list.length) {
-        container.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-      empty.classList.add('hidden');
-
-      if (filters.view === 'magazine') renderMagazineLayout(container, list);
-      else if (filters.view === 'table') renderIndexTable(container, list);
-      else renderTimeline(container, list);
+      const recent = [...all].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)).slice(0, 6);
+      const grid = document.getElementById('home-recent-grid');
+      grid.innerHTML = recent.map((r, i) => {
+        const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
+        return `
+          <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 flex flex-col justify-between gap-4 cursor-pointer">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
+                <span>${ch.short}</span>
+                <span>${r.year} · <strong class="ev-${r.evidence}">${r.evidence}</strong></span>
+              </div>
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(r.title)}</h3>
+              <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(r.authors)}</p>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] line-clamp-3">${escapeHtml(r.summary)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-wider">
+              <span class="text-[var(--primary)] font-semibold">${r.pdfUrl ? 'PDF · Texte intégral' : r.type}</span>
+              <span class="text-[var(--foreground)]">Lire →</span>
+            </div>
+          </article>`;
+      }).join('');
+      bindItemEvents(grid);
     }
 
-    // Asymmetric Print-to-Digital Magazine Layout
-    function renderMagazineLayout(container, list) {
-      let html = '';
+    function renderStats() {
+      const all = getAllRefs();
+      const total = all.length;
+      const favCount = state.favs.filter(id => all.some(r => r.id === id)).length;
+      const readCount = state.read.filter(id => all.some(r => r.id === id)).length;
+      document.getElementById('nav-lib-count').textContent = total;
+      document.getElementById('nav-lib-count-m').textContent = total;
+      document.getElementById('hero-count-label').textContent = `${total} ÉTUDES COMPLÈTES VÉRIFIÉES`;
+      document.getElementById('lib-progress-stat').textContent = `${readCount}/${total} LUES · ${favCount} FAVORI${favCount > 1 ? 'S' : ''}`;
+    }
 
-      // 1. GRAND FEATURE SPREAD (First Article)
-      const lead = list[0];
-      const leadCh = CHAPTER_MAP[lead.domain] || CHAPTERS[0];
-      html += `
-        <article data-id="${escapeHtml(lead.id)}" class="ed-article grid grid-cols-1 lg:grid-cols-12 border border-[var(--border)] bg-[var(--card)] cursor-pointer">
-          <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] overflow-hidden">
-            <img src="${leadCh.img}" alt="${escapeHtml(lead.title)}" class="ed-photo absolute inset-0 w-full h-full object-cover object-center" />
-            <div class="panel-vignette absolute inset-0"></div>
-            <div class="absolute top-5 left-5 font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/55 backdrop-blur-sm px-3 py-1">
-              Grand Format · Dossier ${leadCh.num}
-            </div>
-            ${lead.metric ? `
-              <div class="absolute bottom-5 left-5 right-5">
-                <div class="font-serif-display italic text-xl sm:text-2xl on-photo">${escapeHtml(lead.metric)}</div>
-              </div>` : ''}
-          </div>
-          <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between font-mono-ed text-[11px] uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-                <span>${leadCh.short} · ${lead.year}</span>
-                <span class="ev-${lead.evidence} font-semibold">Preuve ${lead.evidence}</span>
-              </div>
-              <h2 class="ed-headline font-serif-display text-2xl sm:text-4xl text-[var(--foreground)] leading-[1.08]">
-                ${escapeHtml(lead.title)}
-              </h2>
-              <p class="font-mono-ed text-xs text-[var(--muted-foreground)]">${escapeHtml(lead.authors)}</p>
-              <p class="font-serif-body text-sm text-[var(--muted-foreground)] leading-relaxed line-clamp-3">
-                ${escapeHtml(lead.summary)}
-              </p>
-            </div>
-            <div class="pt-5 border-t border-[var(--border)] flex items-center justify-between">
-              ${renderActionPills(lead)}
-              <span class="font-mono-ed text-[11px] uppercase tracking-[0.18em] text-[var(--foreground)] font-semibold">Lire →</span>
-            </div>
-          </div>
-        </article>`;
+    function renderLibraryControls() {
+      const all = getAllRefs();
+      const counts = { all: all.length, physio: 0, biomeca: 0, blessures: 0, nutrition: 0, psycho: 0 };
+      all.forEach(r => { if (counts[r.domain] !== undefined) counts[r.domain]++; });
 
-      // 2. DUO PHOTO-ESSAY SPREAD (Next 2 Articles — Asymmetric 7/5 Split)
-      const duo = list.slice(1, 3);
-      if (duo.length) {
-        html += `<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">`;
-        duo.forEach((r, idx) => {
-          const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
-          const colSpan = idx === 0 ? 'lg:col-span-7' : 'lg:col-span-5';
-          html += `
-            <article data-id="${escapeHtml(r.id)}" class="ed-article ${colSpan} border border-[var(--border)] bg-[var(--card)] flex flex-col justify-between cursor-pointer">
-              <div>
-                <div class="relative h-56 sm:h-64 overflow-hidden">
-                  <img src="${ch.img}" alt="${escapeHtml(r.title)}" class="ed-photo w-full h-full object-cover object-center" />
-                  <div class="panel-vignette absolute inset-0"></div>
-                  <div class="absolute top-4 left-4 font-mono-ed text-[10px] uppercase tracking-[0.2em] on-photo bg-black/50 px-2.5 py-0.5">
-                    № 0${idx + 2} · ${ch.short}
-                  </div>
-                  <div class="absolute bottom-4 left-4 right-4 font-serif-display italic text-lg on-photo">
-                    ${escapeHtml(r.metric || r.type)}
-                  </div>
-                </div>
-                <div class="p-6 sm:p-7 space-y-2.5">
-                  <div class="flex items-center justify-between font-mono-ed text-[11px] text-[var(--muted-foreground)]">
-                    <span>${escapeHtml(r.authors)}</span>
-                    <span>${r.year} · <strong class="ev-${r.evidence}">Niv. ${r.evidence}</strong></span>
-                  </div>
-                  <h3 class="ed-headline font-serif-display text-2xl text-[var(--foreground)] leading-snug line-clamp-2">
-                    ${escapeHtml(r.title)}
-                  </h3>
-                  <p class="font-serif-body text-xs sm:text-sm text-[var(--muted-foreground)] line-clamp-3 leading-relaxed">
-                    ${escapeHtml(r.summary)}
-                  </p>
-                </div>
-              </div>
-              <div class="px-6 sm:px-7 py-4 border-t border-[var(--border)] flex items-center justify-between">
-                ${renderActionPills(r)}
-                <span class="font-mono-ed text-[11px] uppercase tracking-wider text-[var(--foreground)]">Ouvrir →</span>
-              </div>
-            </article>`;
-        });
-        html += `</div>`;
-      }
+      const domWrap = document.getElementById('domain-pills');
+      const domItems = [{ key: 'all', short: 'Tous les dossiers' }, ...CHAPTERS];
+      domWrap.innerHTML = domItems.map(d => {
+        const on = filters.domain === d.key;
+        return `<button type="button" data-dom="${d.key}"
+          class="shrink-0 px-3 py-1.5 border cursor-pointer transition-colors whitespace-nowrap ${on ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+          ${d.short} <span class="opacity-65 ml-1">${counts[d.key]}</span>
+        </button>`;
+      }).join('');
+      domWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        filters.domain = b.dataset.dom;
+        renderLibraryControls();
+        renderLibraryFeed();
+      }));
 
-      // 3. SWISS EDITORIAL MONOGRAPH GRID (Remaining Articles)
-      const rest = list.slice(3);
-      if (rest.length) {
-        html += `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
-              <span class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
-                Monographies &amp; Études indexées
-              </span>
-              <span class="font-mono-ed text-[11px] text-[var(--muted-foreground)]">№ 04 — ${String(list.length).padStart(2, '0')}</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]">
-              ${rest.map((r, i) => {
-                const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
-                const num = String(i + 4).padStart(2, '0');
-                const withMiniPhoto = (i % 4 === 0);
-                return `
-                  <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 flex flex-col justify-between gap-5 cursor-pointer">
-                    <div class="space-y-3.5">
-                      <div class="flex items-center justify-between font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
-                        <span>№ ${num} · ${ch.short}</span>
-                        <span>${r.year} · <strong class="ev-${r.evidence}">${r.evidence}</strong></span>
-                      </div>
+      const kwWrap = document.getElementById('popular-keywords');
+      const currentQ = normalizeStr(filters.search.trim());
+      kwWrap.innerHTML = POPULAR_KEYWORDS.map((k, idx) => {
+        const active = k.typeFilter ? filters.type === k.typeFilter : (currentQ && currentQ === normalizeStr(k.query));
+        return `<button type="button" data-kw-idx="${idx}"
+          class="shrink-0 px-2.5 py-1 font-mono-ed text-[11px] border cursor-pointer transition-colors whitespace-nowrap ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+          #${escapeHtml(k.label)}
+        </button>`;
+      }).join('');
+      kwWrap.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        const k = POPULAR_KEYWORDS[Number(btn.dataset.kwIdx)];
+        filters.domain = 'all';
+        if (k.typeFilter) {
+          filters.type = (filters.type === k.typeFilter) ? 'all' : k.typeFilter;
+          filters.search = '';
+          document.getElementById('search-input').value = '';
+        } else {
+          const next = normalizeStr(filters.search.trim()) === normalizeStr(k.query) ? '' : k.query;
+          filters.search = next;
+          filters.type = 'all';
+          document.getElementById('search-input').value = next;
+        }
+        renderLibraryControls();
+        renderLibraryFeed();
+      }));
 
-                      ${withMiniPhoto ? `
-                        <div class="relative h-32 w-full overflow-hidden">
-                          <img src="${ch.img}" alt="${escapeHtml(ch.title)}" class="ed-photo w-full h-full object-cover object-center" />
-                        </div>` : ''}
+      const tWrap = document.getElementById('type-chips');
+      tWrap.innerHTML = TYPE_OPTIONS.map(o => {
+        const on = filters.type === o.v;
+        return `<button type="button" data-type="${o.v}"
+          class="px-2.5 py-1 border cursor-pointer ${on ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${o.l}</button>`;
+      }).join('');
+      tWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.type = b.dataset.type; renderLibraryControls(); renderLibraryFeed(); }));
 
-                      <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug line-clamp-2">
-                        ${escapeHtml(r.title)}
-                      </h3>
-                      <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)] truncate">
-                        ${escapeHtml(r.authors)} · ${escapeHtml(r.type)}
-                      </p>
-                      <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-3">
-                        ${escapeHtml(r.summary)}
-                      </p>
+      const sWrap = document.getElementById('status-chips');
+      sWrap.innerHTML = STATUS_OPTIONS.map(o => {
+        const on = filters.status === o.v;
+        return `<button type="button" data-status="${o.v}"
+          class="px-2.5 py-1 border cursor-pointer ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${o.l}</button>`;
+      }).join('');
+      sWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.status = b.dataset.status; renderLibraryControls(); renderLibraryFeed(); }));
 
-                      ${r.metric ? `
-                        <div class="pt-2 border-t border-[var(--card-border)] font-serif-display italic text-sm text-[var(--foreground)]">
-                          “${escapeHtml(r.metric)}”
-                        </div>` : ''}
-                    </div>
-
-                    <div class="pt-3 flex items-center justify-between">
-                      ${renderActionPills(r)}
-                      <span class="font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Lire →</span>
-                    </div>
-                  </article>`;
-              }).join('')}
-            </div>
-          </div>`;
-      }
-
-      container.innerHTML = html;
-      bindItemEvents(container);
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        const on = btn.dataset.view === filters.view;
+        btn.className = on
+          ? 'view-btn pb-1 border-b-2 border-[var(--foreground)] text-[var(--foreground)] font-semibold cursor-pointer'
+          : 'view-btn pb-1 border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer';
+      });
     }
 
     function renderActionPills(r) {
       const isFav = state.favs.includes(r.id);
       const isRead = state.read.includes(r.id);
-      const hasNote = Boolean(state.notes[r.id] && state.notes[r.id].trim());
       return `
-        <div class="flex items-center gap-2 font-mono-ed text-[11px]">
+        <div class="flex items-center gap-1.5 font-mono-ed text-[10px]">
           <button type="button" data-action="fav" data-id="${escapeHtml(r.id)}"
-            class="px-2 py-0.5 border cursor-pointer transition-colors ${isFav ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
-            ${isFav ? '★' : '☆'}
-          </button>
+            class="px-2 py-0.5 border cursor-pointer ${isFav ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${isFav ? '★' : '☆'}</button>
           <button type="button" data-action="read" data-id="${escapeHtml(r.id)}"
-            class="px-2 py-0.5 border cursor-pointer transition-colors ${isRead ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
-            ${isRead ? '✓ LU' : 'À LIRE'}
-          </button>
-          ${r.pdfUrl ? '<span class="px-1.5 py-0.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">PDF</span>' : ''}${hasNote ? '<span class="text-[var(--primary)]">NOTE</span>' : ''}
+            class="px-2 py-0.5 border cursor-pointer ${isRead ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${isRead ? '✓ LU' : 'À LIRE'}</button>
+          ${r.pdfUrl ? '<span class="px-1.5 py-0.5 bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">PDF</span>' : ''}
         </div>`;
     }
 
-    function renderIndexTable(container, list) {
-      const sorted = [...list].sort((a, b) => b.year - a.year);
-      container.innerHTML = `
-        <div class="border border-[var(--border)] bg-[var(--card)] overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[700px]">
-            <thead>
-              <tr class="border-b border-[var(--border)] bg-[var(--content)] font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-                <th class="py-3.5 px-4 w-16">Année</th>
-                <th class="py-3.5 px-4">Publication</th>
-                <th class="py-3.5 px-4 w-36">Dossier</th>
-                <th class="py-3.5 px-4 w-20 text-center">Preuve</th>
-                <th class="py-3.5 px-4 w-56">Enseignement</th>
-                <th class="py-3.5 px-4 w-28 text-right">Statut</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[var(--border)]">
-              ${sorted.map(r => {
-                const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
-                return `
-                  <tr data-id="${escapeHtml(r.id)}" class="hover:bg-[var(--content)] transition-colors cursor-pointer">
-                    <td class="py-4 px-4 font-mono-ed text-xs text-[var(--muted-foreground)] align-top">${r.year}</td>
-                    <td class="py-4 px-4 align-top">
-                      <div class="font-serif-display text-base text-[var(--foreground)] leading-snug">${escapeHtml(r.title)}</div>
-                      <div class="font-mono-ed text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(r.authors)} · ${escapeHtml(r.type)}</div>
-                    </td>
-                    <td class="py-4 px-4 font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] align-top">${ch.short}</td>
-                    <td class="py-4 px-4 text-center font-mono-ed text-xs font-bold ev-${r.evidence} align-top">${r.evidence}</td>
-                    <td class="py-4 px-4 font-serif-body italic text-xs text-[var(--foreground)] align-top">${escapeHtml(r.metric || '—')}</td>
-                    <td class="py-4 px-4 text-right align-top">${renderActionPills(r)}</td>
-                  </tr>`;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>`;
-      bindItemEvents(container);
-    }
+    function renderLibraryFeed() {
+      const list = getFilteredRefs();
+      currentFilteredList = list;
+      const container = document.getElementById('main-content');
+      const empty = document.getElementById('empty-state');
 
-    function renderTimeline(container, list) {
-      const byYear = {};
-      list.forEach(r => { (byYear[r.year] = byYear[r.year] || []).push(r); });
-      const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+      document.getElementById('results-count').textContent = `${list.length} ARTICLE${list.length > 1 ? 'S' : ''}`;
+      const hasFilters = filters.domain !== 'all' || filters.search || filters.type !== 'all' || filters.status !== 'all' || filters.tag;
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasFilters);
 
-      container.innerHTML = `
-        <div class="space-y-10">
-          ${years.map(year => `
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 border-t border-[var(--border)] pt-6">
-              <div class="md:col-span-2">
-                <div class="font-serif-display text-4xl text-[var(--foreground)] leading-none">${year}</div>
-                <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] mt-1">
-                  ${byYear[year].length} étude${byYear[year].length > 1 ? 's' : ''}
+      const tagWrap = document.getElementById('active-tag-wrap');
+      if (filters.tag) {
+        tagWrap.classList.remove('hidden'); tagWrap.classList.add('inline-flex');
+        document.getElementById('active-tag-label').textContent = filters.tag;
+      } else {
+        tagWrap.classList.add('hidden'); tagWrap.classList.remove('inline-flex');
+      }
+
+      if (!list.length) { container.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+
+      if (filters.view === 'magazine') {
+        const lead = list[0];
+        const rest = list.slice(1);
+        const leadCh = CHAPTER_MAP[lead.domain] || CHAPTERS[0];
+        let html = `
+          <article data-id="${escapeHtml(lead.id)}" class="ed-article grid grid-cols-1 lg:grid-cols-12 border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+            <div class="lg:col-span-6 relative min-h-[240px] sm:min-h-[320px] overflow-hidden">
+              <img src="${leadCh.img}" alt="${escapeHtml(lead.title)}" class="ed-photo absolute inset-0 w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <div class="absolute top-4 left-4 font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/55 px-3 py-1">À la une · ${leadCh.short}</div>
+              ${lead.metric ? `<div class="absolute bottom-4 left-4 right-4 font-serif-display italic text-xl on-photo">${escapeHtml(lead.metric)}</div>` : ''}
+            </div>
+            <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
+                  <span>${leadCh.title} · ${lead.year}</span>
+                  <span class="ev-${lead.evidence} font-semibold">Preuve ${lead.evidence}</span>
                 </div>
+                <h2 class="ed-headline font-serif-display text-2xl sm:text-3xl text-[var(--foreground)] leading-tight">${escapeHtml(lead.title)}</h2>
+                <p class="font-mono-ed text-xs text-[var(--muted-foreground)]">${escapeHtml(lead.authors)}</p>
+                <p class="font-serif-body text-sm text-[var(--muted-foreground)] line-clamp-3">${escapeHtml(lead.summary)}</p>
               </div>
-              <div class="md:col-span-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                ${byYear[year].map(r => {
+              <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between">
+                ${renderActionPills(lead)}
+                <span class="font-mono-ed text-[11px] uppercase tracking-wider text-[var(--foreground)] font-semibold">Lire l’étude →</span>
+              </div>
+            </div>
+          </article>`;
+
+        if (rest.length) {
+          html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]">${rest.map((r, i) => {
+            const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
+            return `
+              <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 flex flex-col justify-between gap-4 cursor-pointer">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
+                    <span>${ch.short}</span>
+                    <span>${r.year} · <strong class="ev-${r.evidence}">${r.evidence}</strong></span>
+                  </div>
+                  <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(r.title)}</h3>
+                  <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(r.authors)} · ${escapeHtml(r.type)}</p>
+                  <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-3">${escapeHtml(r.summary)}</p>
+                </div>
+                <div class="pt-3 border-t border-[var(--card-border)] flex items-center justify-between">
+                  ${renderActionPills(r)}
+                  <span class="font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Lire →</span>
+                </div>
+              </article>`;
+          }).join('')}</div>`;
+        }
+        container.innerHTML = html;
+      } else if (filters.view === 'table') {
+        container.innerHTML = `
+          <div class="border border-[var(--border)] bg-[var(--card)] overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[700px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] bg-[var(--content)] font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+                  <th class="py-3.5 px-4 w-16">Année</th>
+                  <th class="py-3.5 px-4">Publication</th>
+                  <th class="py-3.5 px-4 w-36">Dossier</th>
+                  <th class="py-3.5 px-4 w-20 text-center">Preuve</th>
+                  <th class="py-3.5 px-4 w-32 text-right">Statut</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                ${list.map(r => {
                   const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
                   return `
-                    <article data-id="${escapeHtml(r.id)}" class="ed-article border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-5 space-y-2 cursor-pointer">
-                      <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">
-                        <span>${ch.short} · ${escapeHtml(r.type)}</span>
-                        <span class="ev-${r.evidence} font-bold">Niv. ${r.evidence}</span>
-                      </div>
-                      <h3 class="ed-headline font-serif-display text-lg text-[var(--foreground)] leading-snug">${escapeHtml(r.title)}</h3>
-                      <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)]">${escapeHtml(r.authors)}</p>
-                      ${r.metric ? `<div class="font-serif-display italic text-sm text-[var(--foreground)] pt-1">“${escapeHtml(r.metric)}”</div>` : ''}
-                    </article>`;
+                    <tr data-id="${escapeHtml(r.id)}" class="hover:bg-[var(--content)] cursor-pointer">
+                      <td class="py-3.5 px-4 font-mono-ed text-xs text-[var(--muted-foreground)] align-top">${r.year}</td>
+                      <td class="py-3.5 px-4 align-top">
+                        <div class="font-serif-display text-base text-[var(--foreground)] leading-snug">${escapeHtml(r.title)}</div>
+                        <div class="font-mono-ed text-[11px] text-[var(--muted-foreground)] mt-0.5">${escapeHtml(r.authors)} · ${escapeHtml(r.type)}</div>
+                      </td>
+                      <td class="py-3.5 px-4 font-mono-ed text-[11px] uppercase text-[var(--muted-foreground)] align-top">${ch.short}</td>
+                      <td class="py-3.5 px-4 text-center font-mono-ed text-xs font-bold ev-${r.evidence} align-top">${r.evidence}</td>
+                      <td class="py-3.5 px-4 text-right align-top">${renderActionPills(r)}</td>
+                    </tr>`;
                 }).join('')}
-              </div>
-            </div>`).join('')}
-        </div>`;
+              </tbody>
+            </table>
+          </div>`;
+      } else {
+        const byYear = {};
+        list.forEach(r => { (byYear[r.year] = byYear[r.year] || []).push(r); });
+        const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+        container.innerHTML = `<div class="space-y-10">${years.map(year => `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 border-t border-[var(--border)] pt-6">
+            <div class="md:col-span-2">
+              <div class="font-serif-display text-4xl text-[var(--foreground)] leading-none">${year}</div>
+              <div class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] mt-1">${byYear[year].length} étude${byYear[year].length > 1 ? 's' : ''}</div>
+            </div>
+            <div class="md:col-span-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${byYear[year].map(r => {
+                const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
+                return `
+                  <article data-id="${escapeHtml(r.id)}" class="ed-article border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-5 space-y-2 cursor-pointer">
+                    <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase text-[var(--muted-foreground)]">
+                      <span>${ch.short} · ${escapeHtml(r.type)}</span>
+                      <span class="ev-${r.evidence} font-bold">Niv. ${r.evidence}</span>
+                    </div>
+                    <h3 class="ed-headline font-serif-display text-lg text-[var(--foreground)] leading-snug">${escapeHtml(r.title)}</h3>
+                    <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)]">${escapeHtml(r.authors)}</p>
+                  </article>`;
+              }).join('')}
+            </div>
+          </div>`).join('')}</div>`;
+      }
       bindItemEvents(container);
     }
 
@@ -1587,9 +1340,8 @@
           const btn = e.target.closest('button[data-action]');
           if (btn) {
             e.stopPropagation();
-            const id = btn.dataset.id;
-            if (btn.dataset.action === 'fav') toggleFav(id);
-            if (btn.dataset.action === 'read') toggleRead(id);
+            if (btn.dataset.action === 'fav') toggleFav(btn.dataset.id);
+            if (btn.dataset.action === 'read') toggleRead(btn.dataset.id);
             return;
           }
           openDrawer(el.dataset.id);
@@ -1600,456 +1352,17 @@
     function toggleFav(id) {
       const i = state.favs.indexOf(id);
       if (i >= 0) state.favs.splice(i, 1); else state.favs.push(id);
-      saveState(); renderStats(); renderMain();
+      saveState(); renderStats(); renderLibraryFeed();
       if (activeRefId === id) updateDrawerButtons();
     }
     function toggleRead(id) {
       const i = state.read.indexOf(id);
       if (i >= 0) state.read.splice(i, 1); else state.read.push(id);
-      saveState(); renderStats(); renderMain();
+      saveState(); renderStats(); renderLibraryFeed();
       if (activeRefId === id) updateDrawerButtons();
     }
 
-    // Editorial Reader Drawer
-    function openDrawer(id) {
-      const all = currentFilteredList.length ? currentFilteredList : getAllRefs();
-      const idx = all.findIndex(r => r.id === id);
-      const ref = (idx >= 0 ? all[idx] : getAllRefs().find(r => r.id === id));
-      if (!ref) return;
-      activeRefId = ref.id;
-      const ch = CHAPTER_MAP[ref.domain] || CHAPTERS[0];
-
-      document.getElementById('drawer-photo').src = ch.img;
-      document.getElementById('drawer-photo').alt = ch.title;
-      document.getElementById('drawer-dossier-tag').textContent = `Dossier ${ch.num} · ${ch.title}`;
-      document.getElementById('drawer-submeta').textContent = `${ref.type} · ${ref.year}`;
-      document.getElementById('drawer-title').textContent = ref.title;
-      document.getElementById('drawer-authors').textContent = ref.authors;
-      document.getElementById('drawer-journal').textContent = `${ref.journal}${ref.doi ? ' · ' + ref.doi : ''}`;
-
-      const evEl = document.getElementById('drawer-ev-label');
-      evEl.textContent = `PREUVE · NIVEAU ${ref.evidence}`;
-      evEl.className = `font-mono-ed text-xs uppercase tracking-wider font-semibold ev-${ref.evidence}`;
-
-      const mBox = document.getElementById('drawer-metric-box');
-      if (ref.metric) {
-        mBox.classList.remove('hidden');
-        document.getElementById('drawer-metric').textContent = `“${ref.metric}”`;
-      } else {
-        mBox.classList.add('hidden');
-      }
-
-      const oaBar = document.getElementById('drawer-oa-bar');
-      const pdfTop = document.getElementById('drawer-pdf-top');
-      const pdfBtn = document.getElementById('drawer-pdf-btn');
-      if (ref.pdfUrl) {
-        oaBar.classList.remove('hidden');
-        pdfTop.href = ref.pdfUrl;
-        pdfBtn.href = ref.pdfUrl;
-        pdfBtn.classList.remove('hidden');
-      } else {
-        oaBar.classList.add('hidden');
-        pdfBtn.classList.add('hidden');
-      }
-
-      const ftWrap = document.getElementById('drawer-fulltext-wrap');
-      const ftContainer = document.getElementById('drawer-fulltext-sections');
-      const tocWrap = document.getElementById('drawer-toc-wrap');
-      const tocEl = document.getElementById('drawer-toc');
-      const wcEl = document.getElementById('drawer-word-count');
-      const sumWrap = document.getElementById('drawer-summary-wrap');
-      const loadFtEl = document.getElementById('drawer-loading-ft');
-
-      function renderSectionsUI(sections, pdfUrlOverride) {
-        if (pdfUrlOverride) {
-          oaBar.classList.remove('hidden');
-          pdfTop.href = pdfUrlOverride;
-          pdfBtn.href = pdfUrlOverride;
-          pdfBtn.classList.remove('hidden');
-        }
-        ftWrap.classList.remove('hidden');
-        sumWrap.classList.add('hidden');
-        const totalWords = sections.reduce((acc, s) => acc + String(s.content || '').split(/\s+/).filter(Boolean).length, 0);
-        if (sections.length > 1) {
-          tocWrap.classList.remove('hidden');
-          wcEl.textContent = `≈ ${totalWords.toLocaleString('fr-FR')} mots · ${sections.length} sections`;
-          tocEl.innerHTML = sections.map((sec, i) => `
-            <a href="#ft-sec-${i}" class="px-2.5 py-1 border border-[var(--border)] bg-[var(--card)] font-mono-ed text-[10px] text-[var(--foreground)] hover:border-[var(--primary)] no-underline">
-              ${escapeHtml(sec.heading)}
-            </a>`).join('');
-        } else {
-          tocWrap.classList.add('hidden');
-        }
-        ftContainer.innerHTML = sections.map((sec, sIdx) => {
-          const paras = String(sec.content || '').split(/\n\n+/).map((p, pIdx) =>
-            `<p class="${sIdx === 0 && pIdx === 0 ? 'drop-cap ' : ''}font-serif-body text-[15px] sm:text-base text-[var(--foreground)] leading-[1.85]">${escapeHtml(p)}</p>`
-          ).join('');
-          return `
-            <section id="ft-sec-${sIdx}" class="space-y-3 pb-6 border-b border-[var(--card-border)] scroll-mt-4">
-              <h3 class="font-mono-ed text-xs uppercase tracking-[0.22em] text-[var(--primary)] font-semibold">${escapeHtml(sec.heading)}</h3>
-              <div class="space-y-3.5">${paras}</div>
-            </section>`;
-        }).join('');
-      }
-
-      const cachedFt = window.__ftCache?.[ref.id];
-      if (ref.fullTextSections && ref.fullTextSections.length) {
-        loadFtEl.classList.add('hidden');
-        renderSectionsUI(ref.fullTextSections, ref.pdfUrl);
-      } else if (cachedFt) {
-        loadFtEl.classList.add('hidden');
-        renderSectionsUI(cachedFt.sections, cachedFt.pdfUrl);
-      } else {
-        ftWrap.classList.add('hidden');
-        sumWrap.classList.remove('hidden');
-        document.getElementById('drawer-summary').textContent = ref.summary;
-        loadFtEl.classList.add('hidden');
-        if (ref.pmcid || (ref.doi && ref.doi.startsWith('10.'))) {
-          loadFtEl.classList.remove('hidden');
-          loadLiveFullText(ref).then(result => {
-            if (activeRefId !== ref.id) return;
-            loadFtEl.classList.add('hidden');
-            if (result && result.sections && result.sections.length) {
-              window.__ftCache = window.__ftCache || {};
-              window.__ftCache[ref.id] = result;
-              renderSectionsUI(result.sections, result.pdfUrl);
-            }
-          });
-        }
-      }
-
-      const tkWrap = document.getElementById('drawer-takeaways-wrap');
-      if (ref.takeaways && ref.takeaways.length) {
-        tkWrap.classList.remove('hidden');
-        document.getElementById('drawer-takeaways').innerHTML = ref.takeaways.map((t, i) => `
-          <li class="py-3.5 flex items-start gap-4 text-sm text-[var(--foreground)]">
-            <span class="font-serif-display italic text-xl text-[var(--primary)] leading-none shrink-0">0${i + 1}</span>
-            <span class="font-serif-body leading-relaxed">${escapeHtml(t)}</span>
-          </li>`).join('');
-      } else {
-        tkWrap.classList.add('hidden');
-      }
-
-      const limWrap = document.getElementById('drawer-limits-wrap');
-      if (ref.limits && ref.limits.trim()) {
-        limWrap.classList.remove('hidden');
-        document.getElementById('drawer-limits').textContent = ref.limits;
-      } else {
-        limWrap.classList.add('hidden');
-      }
-
-      const tagsEl = document.getElementById('drawer-tags');
-      tagsEl.innerHTML = (ref.tags || []).map(tag => `
-        <button type="button" data-tag="${escapeHtml(tag)}"
-          class="px-2.5 py-1 border border-[var(--border)] font-mono-ed text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--foreground)] cursor-pointer">
-          #${escapeHtml(tag)}
-        </button>`).join('');
-      tagsEl.querySelectorAll('button[data-tag]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          filters.tag = btn.dataset.tag;
-          closeDrawer();
-          renderAll();
-        });
-      });
-
-      document.getElementById('drawer-note').value = state.notes[ref.id] || '';
-      document.getElementById('note-saved-status').style.opacity = '0';
-
-      // Prev / Next
-      const prevRef = all[(idx - 1 + all.length) % all.length];
-      const nextRef = all[(idx + 1) % all.length];
-      const prevBtn = document.getElementById('drawer-prev');
-      const nextBtn = document.getElementById('drawer-next');
-      document.getElementById('drawer-prev-title').textContent = prevRef ? prevRef.title : '';
-      document.getElementById('drawer-next-title').textContent = nextRef ? nextRef.title : '';
-      prevBtn.onclick = () => prevRef && openDrawer(prevRef.id);
-      nextBtn.onclick = () => nextRef && openDrawer(nextRef.id);
-
-      const linkEl = document.getElementById('drawer-link');
-      if (ref.url) { linkEl.href = ref.url; linkEl.classList.remove('hidden'); }
-      else linkEl.classList.add('hidden');
-
-      document.getElementById('drawer-btn-delete').classList.toggle('hidden', !ref.custom);
-      updateDrawerButtons();
-
-      const scrollEl = document.getElementById('drawer-scroll');
-      scrollEl.scrollTop = 0;
-      document.getElementById('reader-progress').style.width = '0%';
-
-      const drawer = document.getElementById('detail-drawer');
-      drawer.classList.remove('hidden');
-      drawer.classList.add('flex');
-      requestAnimationFrame(() => drawer.classList.add('open'));
-    }
-
-    document.getElementById('drawer-scroll').addEventListener('scroll', (e) => {
-      const el = e.target;
-      const max = el.scrollHeight - el.clientHeight;
-      const pct = max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0;
-      document.getElementById('reader-progress').style.width = `${pct}%`;
-    });
-
-    function updateDrawerButtons() {
-      if (!activeRefId) return;
-      document.getElementById('drawer-btn-fav').textContent = state.favs.includes(activeRefId) ? '★ Favori' : '☆ Favori';
-      document.getElementById('drawer-btn-read').textContent = state.read.includes(activeRefId) ? '✓ Lu' : 'Marquer lu';
-    }
-
-    function closeDrawer() {
-      const drawer = document.getElementById('detail-drawer');
-      drawer.classList.remove('open');
-      setTimeout(() => { drawer.classList.add('hidden'); drawer.classList.remove('flex'); activeRefId = null; }, 260);
-    }
-
-    function openAddModal() {
-      const m = document.getElementById('add-modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeAddModal() {
-      const m = document.getElementById('add-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-      document.getElementById('add-form').reset();
-    }
-
-    function copyText(text, msg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg));
-      else showToast(text);
-    }
-
-    function exportJson() {
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), version: 1, state, allReferences: getAllRefs() }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'bible-du-running-backup.json'; a.click();
-      URL.revokeObjectURL(url);
-      showToast('Sauvegarde JSON exportée');
-    }
-
-    function resetFilters() {
-      filters = { domain: 'all', search: '', type: 'all', status: 'all', tag: null, view: filters.view };
-      document.getElementById('search-input').value = '';
-      renderAll();
-    }
-
-    function renderAll() {
-      renderAccordion();
-      renderChips();
-      renderPopularKeywords();
-      renderStats();
-      renderViewButtons();
-      renderMain();
-    }
-
-
-    // Interactive Science Lab Calculators
-    function updateLabo() {
-      const vol = Number(document.getElementById('lab-vol-range').value);
-      document.getElementById('lab-vol-val').textContent = `${vol} km / sem`;
-      document.getElementById('lab-vol-easy').textContent = `${Math.round(vol * 0.8)} km`;
-      document.getElementById('lab-vol-hard').textContent = `${Math.round(vol * 0.2)} km`;
-
-      const mins = Number(document.getElementById('lab-dur-range').value);
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      document.getElementById('lab-dur-val').textContent = h > 0 ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`;
-      if (mins < 60) {
-        document.getElementById('lab-cho-dose').textContent = '0–15 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Rinçage buccal';
-        document.getElementById('lab-cho-tip').textContent = 'Les réserves de glycogène suffisent : eau ou simple rinçage glucidique.';
-      } else if (mins <= 120) {
-        document.getElementById('lab-cho-dose').textContent = '30–45 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Source simple';
-        document.getElementById('lab-cho-tip').textContent = '1 gel ou 500 ml de boisson isotonique par heure.';
-      } else if (mins <= 150) {
-        document.getElementById('lab-cho-dose').textContent = '60 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Glucose / Malto';
-        document.getElementById('lab-cho-tip').textContent = 'Proche du plafond d’absorption SGLT1 : fractionner toutes les 20–25 min.';
-      } else {
-        document.getElementById('lab-cho-dose').textContent = '60–90 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Glucose + Fructose';
-        document.getElementById('lab-cho-tip').textContent = 'Mix multi-transporteurs indispensable + gut training 4 à 6 semaines avant.';
-      }
-
-      const mar = Number(document.getElementById('lab-mar-range').value);
-      const mh = Math.floor(mar / 60), mm = mar % 60;
-      document.getElementById('lab-mar-val').textContent = `${mh} h ${String(mm).padStart(2, '0')}`;
-      const low = Math.round(mar * 0.02);
-      const high = Math.round(mar * 0.03);
-      const mid = Math.round(mar - (low + high) / 2);
-      document.getElementById('lab-mar-gain').textContent = `-${low} à -${high} min`;
-      document.getElementById('lab-mar-new').textContent = `≈ ${Math.floor(mid / 60)} h ${String(mid % 60).padStart(2, '0')}`;
-    }
-    ['lab-vol-range', 'lab-dur-range', 'lab-mar-range'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('input', updateLabo);
-    });
-    updateLabo();
-
-    // Bind global events
-    document.querySelectorAll('button[data-jump]').forEach(btn => {
-      btn.addEventListener('click', () => openDrawer(btn.dataset.jump));
-    });
-    document.getElementById('btn-cover-read').addEventListener('click', () => openDrawer('jones-2024'));
-    document.getElementById('btn-all-chapters').addEventListener('click', () => { filters.domain = 'all'; renderAll(); });
-    document.getElementById('btn-random').addEventListener('click', () => {
-      const all = getAllRefs();
-      openDrawer(all[Math.floor(Math.random() * all.length)].id);
-    });
-
-    document.querySelectorAll('.view-btn').forEach(btn => {
-      btn.addEventListener('click', () => { filters.view = btn.dataset.view; renderViewButtons(); renderMain(); });
-    });
-
-    document.getElementById('search-input').addEventListener('input', (e) => { filters.search = e.target.value; renderPopularKeywords(); renderMain(); });
-    document.getElementById('btn-clear-tag').addEventListener('click', () => { filters.tag = null; renderAll(); });
-    document.getElementById('btn-clear-domain').addEventListener('click', () => { filters.domain = 'all'; renderAll(); });
-    document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
-    document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
-    document.getElementById('btn-toggle-filters').addEventListener('click', () => {
-      const p = document.getElementById('filters-panel');
-      p.classList.toggle('hidden'); p.classList.toggle('flex');
-    });
-
-    document.getElementById('btn-close-detail').addEventListener('click', closeDrawer);
-    document.getElementById('detail-drawer').addEventListener('click', (e) => { if (e.target.id === 'detail-drawer') closeDrawer(); });
-    document.getElementById('drawer-btn-fav').addEventListener('click', () => activeRefId && toggleFav(activeRefId));
-    document.getElementById('drawer-btn-read').addEventListener('click', () => activeRefId && toggleRead(activeRefId));
-    document.getElementById('drawer-btn-cite').addEventListener('click', () => {
-      const r = getAllRefs().find(x => x.id === activeRefId);
-      if (r) copyText(`${r.authors} (${r.year}). ${r.title}. ${r.journal}.${r.doi ? ' https://doi.org/' + r.doi : ''}`, 'Citation APA copiée');
-    });
-    document.getElementById('drawer-btn-bibtex').addEventListener('click', () => {
-      const r = getAllRefs().find(x => x.id === activeRefId);
-      if (r) copyText(`@article{${r.id.replace(/[^a-zA-Z0-9]/g, '')},\n  author = {${r.authors}},\n  title = {${r.title}},\n  journal = {${r.journal}},\n  year = {${r.year}}${r.doi ? `,\n  doi = {${r.doi}}` : ''}\n}`, 'BibTeX copié');
-    });
-    document.getElementById('drawer-btn-delete').addEventListener('click', () => {
-      if (!activeRefId) return;
-      state.customRefs = (state.customRefs || []).filter(r => r.id !== activeRefId);
-      saveState(); closeDrawer(); renderAll(); showToast('Publication supprimée');
-    });
-
-    let noteTimer = null;
-    document.getElementById('drawer-note').addEventListener('input', (e) => {
-      if (!activeRefId) return;
-      state.notes[activeRefId] = e.target.value;
-      saveState();
-      const s = document.getElementById('note-saved-status');
-      s.style.opacity = '1';
-      clearTimeout(noteTimer);
-      noteTimer = setTimeout(() => { s.style.opacity = '0'; }, 1400);
-      renderMain();
-    });
-
-    document.getElementById('btn-open-add').addEventListener('click', openAddModal);
-    document.getElementById('btn-close-add').addEventListener('click', closeAddModal);
-    document.getElementById('btn-cancel-add').addEventListener('click', closeAddModal);
-    document.getElementById('add-modal').addEventListener('click', (e) => { if (e.target.id === 'add-modal') closeAddModal(); });
-    document.getElementById('add-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const newRef = {
-        id: 'custom-' + Date.now(), custom: true,
-        title: fd.get('title').trim(), authors: fd.get('authors').trim(),
-        year: Number(fd.get('year')) || new Date().getFullYear(),
-        domain: fd.get('domain'), type: fd.get('type'), evidence: fd.get('evidence'),
-        journal: fd.get('journal').trim(), doi: (fd.get('doi') || '').trim(),
-        url: (fd.get('url') || '').trim(), metric: (fd.get('metric') || '').trim(),
-        summary: fd.get('summary').trim(),
-        takeaways: (fd.get('takeaways') || '').split('\n').map(s => s.trim()).filter(Boolean),
-        limits: (fd.get('limits') || '').trim(),
-        tags: (fd.get('tags') || '').split(',').map(s => s.trim()).filter(Boolean)
-      };
-      state.customRefs = [newRef, ...(state.customRefs || [])];
-      saveState(); closeAddModal(); renderAll(); showToast('Publication ajoutée');
-    });
-
-    document.getElementById('btn-export').addEventListener('click', exportJson);
-    document.getElementById('btn-export-mobile').addEventListener('click', exportJson);
-    document.getElementById('input-import').addEventListener('change', (e) => {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (data && data.state) {
-            state = {
-              favs: Array.isArray(data.state.favs) ? data.state.favs : [],
-              read: Array.isArray(data.state.read) ? data.state.read : [],
-              notes: data.state.notes || {},
-              customRefs: Array.isArray(data.state.customRefs) ? data.state.customRefs : []
-            };
-            saveState(); renderAll(); showToast('Bibliothèque importée');
-          } else showToast('Format JSON non reconnu');
-        } catch { showToast('Erreur JSON'); }
-        e.target.value = '';
-      };
-      reader.readAsText(file);
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { if (activeRefId) closeDrawer(); closeAddModal(); }
-      else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-        e.preventDefault(); document.getElementById('search-input').focus();
-      }
-    });
-
-
-    // 1-Click Auto-Fill from DOI (Crossref) or PubMed URL/PMID (NCBI E-utilities)
-    document.getElementById('btn-autofill-doi').addEventListener('click', async () => {
-      const raw = document.getElementById('auto-doi-input').value.trim();
-      const statusEl = document.getElementById('autofill-status');
-      const form = document.getElementById('add-form');
-      if (!raw) { statusEl.textContent = 'Collez un DOI ou une URL PubMed.'; return; }
-
-      statusEl.textContent = 'Recherche des métadonnées scientifiques...';
-      try {
-        const pmidMatch = raw.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/i) || raw.match(/^(\d{6,9})$/);
-        if (pmidMatch) {
-          const pmid = pmidMatch[1];
-          const res = await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${pmid}&retmode=json`);
-          const data = await res.json();
-          const item = data?.result?.[pmid];
-          if (!item) throw new Error('PMID introuvable');
-          form.elements.title.value = (item.title || '').replace(/\.$/, '');
-          form.elements.authors.value = (item.authors || []).slice(0, 5).map(a => a.name).join(', ') + ((item.authors || []).length > 5 ? ' et al.' : '');
-          const y = String(item.pubdate || '').match(/(19|20)\d{2}/);
-          if (y) form.elements.year.value = y[0];
-          form.elements.journal.value = item.fulljournalname || item.source || '';
-          const doiObj = (item.articleids || []).find(x => x.idtype === 'doi');
-          form.elements.doi.value = doiObj ? doiObj.value : `PMID:${pmid}`;
-          form.elements.url.value = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
-          statusEl.textContent = 'Métadonnées PubMed importées avec succès !';
-          return;
-        }
-
-        const doiClean = raw.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim();
-        const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doiClean)}`);
-        if (!res.ok) throw new Error('DOI non trouvé sur Crossref');
-        const data = await res.json();
-        const w = data.message;
-        form.elements.title.value = Array.isArray(w.title) ? w.title[0] : (w.title || '');
-        const authors = (w.author || []).slice(0, 5).map(a => `${a.family || ''} ${(a.given || '').charAt(0)}`.trim()).join(', ');
-        form.elements.authors.value = authors + ((w.author || []).length > 5 ? ' et al.' : '');
-        const parts = w.published?.['date-parts']?.[0] || w.created?.['date-parts']?.[0];
-        if (parts && parts[0]) form.elements.year.value = parts[0];
-        form.elements.journal.value = Array.isArray(w['container-title']) ? w['container-title'][0] : (w['container-title'] || '');
-        form.elements.doi.value = w.DOI || doiClean;
-        form.elements.url.value = w.URL || `https://doi.org/${doiClean}`;
-        statusEl.textContent = 'Métadonnées Crossref importées avec succès !';
-      } catch (err) {
-        statusEl.textContent = 'Impossible de récupérer automatiquement cette référence (' + err.message + ').';
-      }
-    });
-
-
-    // Fullscreen toggle for comfortable full-study reading
-    document.getElementById('btn-expand-drawer').addEventListener('click', (e) => {
-      const box = document.getElementById('drawer-panel-box');
-      const isFull = box.classList.toggle('max-w-full');
-      box.classList.toggle('max-w-3xl', !isFull);
-      e.currentTarget.textContent = isFull ? '⤡ Réduire' : '⤢ Plein écran';
-    });
-
-    // Live on-demand Europe PMC Full-Text XML fetcher (zero truncation)
+    // Reader Drawer + Live Full-Text XML Fetcher
     async function loadLiveFullText(ref) {
       try {
         let pmcid = ref.pmcid || null;
@@ -2058,20 +1371,18 @@
           const q = encodeURIComponent(`DOI:"${ref.doi}"`);
           const searchRes = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${q}&resultType=core&format=json`);
           if (searchRes.ok) {
-            const searchJson = await searchRes.json();
-            hit = searchJson?.resultList?.result?.[0] || null;
+            hit = (await searchRes.json())?.resultList?.result?.[0] || null;
             pmcid = hit?.pmcid || null;
           }
         }
         const sections = [];
-        let pdfUrl = null;
+        let pdfUrl = ref.pdfUrl || null;
 
         if (pmcid) {
           pdfUrl = `https://europepmc.org/backend/ptpmcrender.fcgi?accid=${pmcid}&blobtype=pdf`;
           const xmlRes = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/${encodeURIComponent(pmcid)}/fullTextXML`);
           if (xmlRes.ok) {
-            const xmlText = await xmlRes.text();
-            const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+            const doc = new DOMParser().parseFromString(await xmlRes.text(), 'application/xml');
             const absNode = doc.querySelector('abstract');
             if (absNode) {
               const absParas = Array.from(absNode.querySelectorAll('p')).map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
@@ -2095,35 +1406,384 @@
             }
           }
         }
-
-        // Fallback: display complete verbatim official abstract if publisher blocks full-text XML
         if (!sections.length && hit && hit.abstractText) {
           const cleanAbs = hit.abstractText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
           if (cleanAbs.length > 60) {
-            sections.push({
-              heading: 'Abstract officiel complet (éditeur sous abonnement)',
-              content: cleanAbs + '\n\nNote : le texte intégral de cette revue est protégé par l’éditeur ; utilisez le bouton « Étude originale ↗ » ci-dessous pour y accéder.'
-            });
+            sections.push({ heading: 'Abstract officiel complet (revue sous abonnement)', content: cleanAbs });
           }
         }
-
         return sections.length ? { sections, pdfUrl } : null;
-      } catch {
-        return null;
+      } catch { return null; }
+    }
+
+    function openDrawer(id) {
+      const all = currentFilteredList.length ? currentFilteredList : getAllRefs();
+      const idx = all.findIndex(r => r.id === id);
+      const ref = idx >= 0 ? all[idx] : getAllRefs().find(r => r.id === id);
+      if (!ref) return;
+      activeRefId = ref.id;
+      const ch = CHAPTER_MAP[ref.domain] || CHAPTERS[0];
+
+      document.getElementById('drawer-photo').src = ch.img;
+      document.getElementById('drawer-dossier-tag').textContent = `Dossier ${ch.num} · ${ch.title}`;
+      document.getElementById('drawer-submeta').textContent = `${ref.type} · ${ref.year}`;
+      document.getElementById('drawer-title').textContent = ref.title;
+      document.getElementById('drawer-authors').textContent = ref.authors;
+      document.getElementById('drawer-journal').textContent = `${ref.journal}${ref.doi ? ' · ' + ref.doi : ''}`;
+
+      const evEl = document.getElementById('drawer-ev-label');
+      evEl.textContent = `PREUVE · NIVEAU ${ref.evidence}`;
+      evEl.className = `font-mono-ed text-xs uppercase tracking-wider font-semibold ev-${ref.evidence}`;
+
+      const mBox = document.getElementById('drawer-metric-box');
+      if (ref.metric) { mBox.classList.remove('hidden'); document.getElementById('drawer-metric').textContent = `“${ref.metric}”`; }
+      else mBox.classList.add('hidden');
+
+      const tkWrap = document.getElementById('drawer-takeaways-wrap');
+      if (ref.takeaways && ref.takeaways.length) {
+        tkWrap.classList.remove('hidden');
+        document.getElementById('drawer-takeaways').innerHTML = ref.takeaways.map((t, i) => `
+          <li class="py-3 flex items-start gap-4 text-sm text-[var(--foreground)]">
+            <span class="font-serif-display italic text-xl text-[var(--primary)] leading-none shrink-0">0${i + 1}</span>
+            <span class="font-serif-body leading-relaxed">${escapeHtml(t)}</span>
+          </li>`).join('');
+      } else tkWrap.classList.add('hidden');
+
+      const limWrap = document.getElementById('drawer-limits-wrap');
+      if (ref.limits && ref.limits.trim()) { limWrap.classList.remove('hidden'); document.getElementById('drawer-limits').textContent = ref.limits; }
+      else limWrap.classList.add('hidden');
+
+      const oaBar = document.getElementById('drawer-oa-bar');
+      const pdfTop = document.getElementById('drawer-pdf-top');
+      const pdfBtn = document.getElementById('drawer-pdf-btn');
+      if (ref.pdfUrl) {
+        oaBar.classList.remove('hidden'); pdfTop.href = ref.pdfUrl; pdfBtn.href = ref.pdfUrl; pdfBtn.classList.remove('hidden');
+      } else {
+        oaBar.classList.add('hidden'); pdfBtn.classList.add('hidden');
       }
+
+      const ftWrap = document.getElementById('drawer-fulltext-wrap');
+      const ftContainer = document.getElementById('drawer-fulltext-sections');
+      const tocWrap = document.getElementById('drawer-toc-wrap');
+      const tocEl = document.getElementById('drawer-toc');
+      const wcEl = document.getElementById('drawer-word-count');
+      const sumWrap = document.getElementById('drawer-summary-wrap');
+      const loadFtEl = document.getElementById('drawer-loading-ft');
+
+      function renderSectionsUI(sections, pdfOverride) {
+        if (pdfOverride) { oaBar.classList.remove('hidden'); pdfTop.href = pdfOverride; pdfBtn.href = pdfOverride; pdfBtn.classList.remove('hidden'); }
+        ftWrap.classList.remove('hidden');
+        sumWrap.classList.add('hidden');
+        const words = sections.reduce((acc, s) => acc + String(s.content || '').split(/\s+/).filter(Boolean).length, 0);
+        if (sections.length > 1) {
+          tocWrap.classList.remove('hidden');
+          wcEl.textContent = `≈ ${words.toLocaleString('fr-FR')} mots · ${sections.length} sections`;
+          tocEl.innerHTML = sections.map((sec, i) => `
+            <a href="#ft-sec-${i}" class="px-2.5 py-1 border border-[var(--border)] bg-[var(--card)] font-mono-ed text-[10px] text-[var(--foreground)] hover:border-[var(--primary)] no-underline">${escapeHtml(sec.heading)}</a>`).join('');
+        } else tocWrap.classList.add('hidden');
+        ftContainer.innerHTML = sections.map((sec, sIdx) => {
+          const paras = String(sec.content || '').split(/\n\n+/).map((p, pIdx) =>
+            `<p class="${sIdx === 0 && pIdx === 0 ? 'drop-cap ' : ''}font-serif-body text-[15px] sm:text-base text-[var(--foreground)] leading-[1.85]">${escapeHtml(p)}</p>`
+          ).join('');
+          return `<section id="ft-sec-${sIdx}" class="space-y-3 pb-6 border-b border-[var(--card-border)] scroll-mt-4">
+            <h3 class="font-mono-ed text-xs uppercase tracking-[0.22em] text-[var(--primary)] font-semibold">${escapeHtml(sec.heading)}</h3>
+            <div class="space-y-3.5">${paras}</div>
+          </section>`;
+        }).join('');
+      }
+
+      const cached = window.__ftCache?.[ref.id];
+      if (ref.fullTextSections && ref.fullTextSections.length) {
+        loadFtEl.classList.add('hidden');
+        renderSectionsUI(ref.fullTextSections, ref.pdfUrl);
+      } else if (cached) {
+        loadFtEl.classList.add('hidden');
+        renderSectionsUI(cached.sections, cached.pdfUrl);
+      } else {
+        ftWrap.classList.add('hidden');
+        sumWrap.classList.remove('hidden');
+        document.getElementById('drawer-summary').textContent = ref.summary;
+        loadFtEl.classList.add('hidden');
+        if (ref.pmcid || (ref.doi && ref.doi.startsWith('10.'))) {
+          loadFtEl.classList.remove('hidden');
+          loadLiveFullText(ref).then(res => {
+            if (activeRefId !== ref.id) return;
+            loadFtEl.classList.add('hidden');
+            if (res && res.sections && res.sections.length) {
+              window.__ftCache = window.__ftCache || {};
+              window.__ftCache[ref.id] = res;
+              renderSectionsUI(res.sections, res.pdfUrl);
+            }
+          });
+        }
+      }
+
+      const tagsEl = document.getElementById('drawer-tags');
+      tagsEl.innerHTML = (ref.tags || []).map(tag => `
+        <button type="button" data-tag="${escapeHtml(tag)}" class="px-2.5 py-1 border border-[var(--border)] font-mono-ed text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">#${escapeHtml(tag)}</button>`).join('');
+      tagsEl.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+        filters.tag = btn.dataset.tag; filters.domain = 'all';
+        closeDrawer(); switchSpace('library'); renderLibraryControls(); renderLibraryFeed();
+      }));
+
+      document.getElementById('drawer-note').value = state.notes[ref.id] || '';
+      document.getElementById('note-saved-status').style.opacity = '0';
+
+      const prevRef = all[(idx - 1 + all.length) % all.length];
+      const nextRef = all[(idx + 1) % all.length];
+      document.getElementById('drawer-prev-title').textContent = prevRef ? prevRef.title : '';
+      document.getElementById('drawer-next-title').textContent = nextRef ? nextRef.title : '';
+      document.getElementById('drawer-prev').onclick = () => prevRef && openDrawer(prevRef.id);
+      document.getElementById('drawer-next').onclick = () => nextRef && openDrawer(nextRef.id);
+
+      const linkEl = document.getElementById('drawer-link');
+      if (ref.url) { linkEl.href = ref.url; linkEl.classList.remove('hidden'); } else linkEl.classList.add('hidden');
+      document.getElementById('drawer-btn-delete').classList.toggle('hidden', !ref.custom);
+      updateDrawerButtons();
+
+      document.getElementById('drawer-scroll').scrollTop = 0;
+      document.getElementById('reader-progress').style.width = '0%';
+      const drawer = document.getElementById('detail-drawer');
+      drawer.classList.remove('hidden'); drawer.classList.add('flex');
+      requestAnimationFrame(() => drawer.classList.add('open'));
+    }
+
+    function updateDrawerButtons() {
+      if (!activeRefId) return;
+      document.getElementById('drawer-btn-fav').textContent = state.favs.includes(activeRefId) ? '★ Favori' : '☆ Favori';
+      document.getElementById('drawer-btn-read').textContent = state.read.includes(activeRefId) ? '✓ Lu' : 'Marquer lu';
+    }
+    function closeDrawer() {
+      const d = document.getElementById('detail-drawer');
+      d.classList.remove('open');
+      setTimeout(() => { d.classList.add('hidden'); d.classList.remove('flex'); activeRefId = null; }, 260);
+    }
+
+    // Labo Calculators
+    function updateLabo() {
+      const vol = Number(document.getElementById('lab-vol-range').value);
+      document.getElementById('lab-vol-val').textContent = `${vol} km / sem`;
+      document.getElementById('lab-vol-easy').textContent = `${Math.round(vol * 0.8)} km`;
+      document.getElementById('lab-vol-hard').textContent = `${Math.round(vol * 0.2)} km`;
+
+      const mins = Number(document.getElementById('lab-dur-range').value);
+      const h = Math.floor(mins / 60), m = mins % 60;
+      document.getElementById('lab-dur-val').textContent = h > 0 ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`;
+      if (mins < 60) {
+        document.getElementById('lab-cho-dose').textContent = '0–15 g/h';
+        document.getElementById('lab-cho-type').textContent = 'Rinçage buccal';
+        document.getElementById('lab-cho-tip').textContent = 'Les réserves de glycogène suffisent : eau ou simple rinçage glucidique.';
+      } else if (mins <= 120) {
+        document.getElementById('lab-cho-dose').textContent = '30–45 g/h';
+        document.getElementById('lab-cho-type').textContent = 'Source simple';
+        document.getElementById('lab-cho-tip').textContent = '1 gel ou 500 ml de boisson isotonique par heure.';
+      } else if (mins <= 150) {
+        document.getElementById('lab-cho-dose').textContent = '60 g/h';
+        document.getElementById('lab-cho-type').textContent = 'Glucose / Malto';
+        document.getElementById('lab-cho-tip').textContent = 'Plafond du transporteur SGLT1 : fractionner toutes les 20 min.';
+      } else {
+        document.getElementById('lab-cho-dose').textContent = '60–90 g/h';
+        document.getElementById('lab-cho-type').textContent = 'Glucose + Fructose';
+        document.getElementById('lab-cho-tip').textContent = 'Mix multi-transporteurs (2:1 ou 1:0,8) + gut training 4 à 6 semaines avant.';
+      }
+
+      const mar = Number(document.getElementById('lab-mar-range').value);
+      document.getElementById('lab-mar-val').textContent = `${Math.floor(mar / 60)} h ${String(mar % 60).padStart(2, '0')}`;
+      const low = Math.round(mar * 0.02), high = Math.round(mar * 0.03), mid = Math.round(mar - (low + high) / 2);
+      document.getElementById('lab-mar-gain').textContent = `-${low} à -${high} min`;
+      document.getElementById('lab-mar-new').textContent = `≈ ${Math.floor(mid / 60)} h ${String(mid % 60).padStart(2, '0')}`;
+
+      const cad = Number(document.getElementById('lab-cad-range').value);
+      document.getElementById('lab-cad-val').textContent = `${cad} pas / min`;
+      document.getElementById('lab-cad-target').textContent = `${Math.round(cad * 1.05)}–${Math.round(cad * 1.10)}`;
+    }
+    ['lab-vol-range', 'lab-dur-range', 'lab-mar-range', 'lab-cad-range'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateLabo);
+    });
+    updateLabo();
+
+    // Events
+    document.getElementById('brand-home').addEventListener('click', () => switchSpace('home'));
+    document.querySelectorAll('.space-tab').forEach(b => b.addEventListener('click', () => switchSpace(b.dataset.space)));
+    document.getElementById('btn-hero-library').addEventListener('click', () => switchSpace('library'));
+    document.getElementById('btn-hero-questions').addEventListener('click', () => switchSpace('questions'));
+    document.getElementById('btn-hero-labo').addEventListener('click', () => switchSpace('labo'));
+    document.getElementById('btn-see-all-recent').addEventListener('click', () => switchSpace('library'));
+    document.getElementById('btn-quick-search').addEventListener('click', () => {
+      switchSpace('library');
+      setTimeout(() => document.getElementById('search-input').focus(), 120);
+    });
+    document.getElementById('btn-random').addEventListener('click', () => {
+      const all = getAllRefs();
+      if (all.length) openDrawer(all[Math.floor(Math.random() * all.length)].id);
+    });
+    document.querySelectorAll('button[data-jump]').forEach(btn => btn.addEventListener('click', () => openDrawer(btn.dataset.jump)));
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      filters.search = e.target.value;
+      renderLibraryControls();
+      renderLibraryFeed();
+    });
+    document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
+      filters.view = btn.dataset.view;
+      renderLibraryControls();
+      renderLibraryFeed();
+    }));
+    function resetFilters() {
+      filters = { domain: 'all', search: '', type: 'all', status: 'all', tag: null, view: filters.view };
+      document.getElementById('search-input').value = '';
+      renderLibraryControls();
+      renderLibraryFeed();
+    }
+    document.getElementById('btn-clear-tag').addEventListener('click', () => { filters.tag = null; renderLibraryControls(); renderLibraryFeed(); });
+    document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
+    document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
+
+    // Drawer events
+    document.getElementById('btn-close-detail').addEventListener('click', closeDrawer);
+    document.getElementById('detail-drawer').addEventListener('click', (e) => { if (e.target.id === 'detail-drawer') closeDrawer(); });
+    document.getElementById('btn-expand-drawer').addEventListener('click', (e) => {
+      const box = document.getElementById('drawer-panel-box');
+      const isFull = box.classList.toggle('max-w-full');
+      box.classList.toggle('max-w-3xl', !isFull);
+      e.currentTarget.textContent = isFull ? '⤡ Réduire' : '⤢ Plein écran';
+    });
+    document.getElementById('drawer-scroll').addEventListener('scroll', (e) => {
+      const el = e.target, max = el.scrollHeight - el.clientHeight;
+      document.getElementById('reader-progress').style.width = `${max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0}%`;
+    });
+    document.getElementById('drawer-btn-fav').addEventListener('click', () => activeRefId && toggleFav(activeRefId));
+    document.getElementById('drawer-btn-read').addEventListener('click', () => activeRefId && toggleRead(activeRefId));
+    document.getElementById('drawer-btn-cite').addEventListener('click', () => {
+      const r = getAllRefs().find(x => x.id === activeRefId);
+      if (r) navigator.clipboard?.writeText(`${r.authors} (${r.year}). ${r.title}. ${r.journal}.${r.doi ? ' https://doi.org/' + r.doi : ''}`).then(() => showToast('Citation APA copiée'));
+    });
+    document.getElementById('drawer-btn-bibtex').addEventListener('click', () => {
+      const r = getAllRefs().find(x => x.id === activeRefId);
+      if (r) navigator.clipboard?.writeText(`@article{${r.id.replace(/[^a-zA-Z0-9]/g, '')},\n  author = {${r.authors}},\n  title = {${r.title}},\n  journal = {${r.journal}},\n  year = {${r.year}}${r.doi ? `,\n  doi = {${r.doi}}` : ''}\n}`).then(() => showToast('BibTeX copié'));
+    });
+    document.getElementById('drawer-btn-delete').addEventListener('click', () => {
+      if (!activeRefId) return;
+      state.customRefs = (state.customRefs || []).filter(r => r.id !== activeRefId);
+      saveState(); closeDrawer(); renderAll(); showToast('Publication supprimée');
+    });
+    let noteTimer = null;
+    document.getElementById('drawer-note').addEventListener('input', (e) => {
+      if (!activeRefId) return;
+      state.notes[activeRefId] = e.target.value; saveState();
+      const s = document.getElementById('note-saved-status'); s.style.opacity = '1';
+      clearTimeout(noteTimer); noteTimer = setTimeout(() => { s.style.opacity = '0'; }, 1400);
+    });
+
+    // Add Modal + DOI Auto-Fill
+    const addModal = document.getElementById('add-modal');
+    const closeAdd = () => { addModal.classList.add('hidden'); addModal.classList.remove('flex'); document.getElementById('add-form').reset(); };
+    document.getElementById('btn-open-add').addEventListener('click', () => { addModal.classList.remove('hidden'); addModal.classList.add('flex'); });
+    document.getElementById('btn-close-add').addEventListener('click', closeAdd);
+    document.getElementById('btn-cancel-add').addEventListener('click', closeAdd);
+    addModal.addEventListener('click', (e) => { if (e.target === addModal) closeAdd(); });
+
+    document.getElementById('btn-autofill-doi').addEventListener('click', async () => {
+      const raw = document.getElementById('auto-doi-input').value.trim();
+      const statusEl = document.getElementById('autofill-status');
+      const form = document.getElementById('add-form');
+      if (!raw) return;
+      statusEl.textContent = 'Recherche sur Crossref / PubMed...';
+      try {
+        const pmidMatch = raw.match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/i) || raw.match(/^(\d{6,9})$/);
+        if (pmidMatch) {
+          const pmid = pmidMatch[1];
+          const item = (await (await fetch(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${pmid}&retmode=json`)).json())?.result?.[pmid];
+          if (!item) throw new Error('PMID introuvable');
+          form.elements.title.value = (item.title || '').replace(/\.$/, '');
+          form.elements.authors.value = (item.authors || []).slice(0, 5).map(a => a.name).join(', ');
+          const y = String(item.pubdate || '').match(/(19|20)\d{2}/);
+          if (y) form.elements.year.value = y[0];
+          form.elements.journal.value = item.fulljournalname || item.source || '';
+          const doiObj = (item.articleids || []).find(x => x.idtype === 'doi');
+          form.elements.doi.value = doiObj ? doiObj.value : `PMID:${pmid}`;
+          form.elements.url.value = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+          statusEl.textContent = 'Métadonnées PubMed importées !';
+          return;
+        }
+        const doiClean = raw.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').trim();
+        const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doiClean)}`);
+        if (!res.ok) throw new Error('DOI non trouvé');
+        const w = (await res.json()).message;
+        form.elements.title.value = Array.isArray(w.title) ? w.title[0] : (w.title || '');
+        form.elements.authors.value = (w.author || []).slice(0, 5).map(a => `${a.family || ''} ${(a.given || '').charAt(0)}`.trim()).join(', ');
+        const parts = w.published?.['date-parts']?.[0] || w.created?.['date-parts']?.[0];
+        if (parts && parts[0]) form.elements.year.value = parts[0];
+        form.elements.journal.value = Array.isArray(w['container-title']) ? w['container-title'][0] : (w['container-title'] || '');
+        form.elements.doi.value = w.DOI || doiClean;
+        form.elements.url.value = w.URL || `https://doi.org/${doiClean}`;
+        statusEl.textContent = 'Métadonnées Crossref importées !';
+      } catch (err) {
+        statusEl.textContent = 'Erreur : ' + err.message;
+      }
+    });
+
+    document.getElementById('add-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const newRef = {
+        id: 'custom-' + Date.now(), custom: true,
+        title: fd.get('title').trim(), authors: fd.get('authors').trim(),
+        year: Number(fd.get('year')) || new Date().getFullYear(),
+        domain: fd.get('domain'), type: fd.get('type'), evidence: fd.get('evidence'),
+        journal: fd.get('journal').trim(), doi: (fd.get('doi') || '').trim(),
+        url: (fd.get('url') || '').trim(), metric: (fd.get('metric') || '').trim(),
+        summary: fd.get('summary').trim(),
+        takeaways: (fd.get('takeaways') || '').split('\n').map(s => s.trim()).filter(Boolean),
+        limits: '', tags: []
+      };
+      state.customRefs = [newRef, ...(state.customRefs || [])];
+      saveState(); closeAdd(); renderAll(); showToast('Publication ajoutée');
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), state, allReferences: getAllRefs() }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'runpassion-lab-backup.json'; a.click();
+      URL.revokeObjectURL(url); showToast('Sauvegarde exportée');
+    });
+    document.getElementById('input-import').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (d?.state) { state = d.state; saveState(); renderAll(); showToast('Import réussi'); }
+        } catch { showToast('Erreur JSON'); }
+        e.target.value = '';
+      };
+      r.readAsText(f);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { if (activeRefId) closeDrawer(); closeAdd(); }
+      else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault(); switchSpace('library'); setTimeout(() => document.getElementById('search-input').focus(), 80);
+      }
+    });
+
+    function renderAll() {
+      renderStats();
+      renderHome();
+      renderLibraryControls();
+      renderLibraryFeed();
     }
 
     async function bootstrap() {
+      switchSpace('home', false);
       try {
         const res = await fetch('./data/references.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        INITIAL_REFS = await res.json();
-      } catch (e) {
-        showToast('Lancez un serveur local (python3 -m http.server) pour charger data/references.json');
+        if (res.ok) INITIAL_REFS = await res.json();
+      } catch {
+        showToast('Impossible de charger data/references.json');
       }
       renderAll();
     }
-
     bootstrap();
   </script>
 </body>
