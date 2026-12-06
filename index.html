@@ -453,7 +453,7 @@
         <button type="button" data-jump="silbernagel-2007" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
           <div>
             <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
-              <img src="./assets/blessures.jpg" alt="Gestion de charge et tendon d’Achille" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <img src="./assets/rehab.jpg" alt="Gestion de charge et tendon d’Achille" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
               <div class="panel-vignette absolute inset-0"></div>
               <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#fbbf24] font-semibold">Nuancé</span>
               <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Silbernagel · 2007</span>
@@ -778,6 +778,7 @@
       physio: './assets/physio.jpg',
       biomeca: './assets/biomeca.jpg',
       blessures: './assets/blessures.jpg',
+      rehab: './assets/rehab.jpg',
       nutrition: './assets/nutrition.jpg',
       psycho: './assets/trail.jpg',
       track: './assets/track.jpg',
@@ -799,25 +800,35 @@
     const DOMAIN_IMAGE_POOLS = {
       physio: [IMAGES.physio, IMAGES.track, IMAGES.marathon],
       biomeca: [IMAGES.stride, IMAGES.biomeca, IMAGES.track],
-      blessures: [IMAGES.blessures, IMAGES.strength, IMAGES.stride],
+      blessures: [IMAGES.blessures, IMAGES.rehab, IMAGES.strength],
       nutrition: [IMAGES.nutrition, IMAGES.marathon, IMAGES.questions],
       psycho: [IMAGES.psycho, IMAGES.questions, IMAGES.marathon]
     };
 
     function pickRefImage(ref) {
       const text = ref._idx ? `${ref._idx.title} ${ref._idx.tags}` : normalizeStr(`${ref.title || ''} ${(ref.tags || []).join(' ')}`);
+      const hashPick = (pool) => {
+        let h = 0;
+        const s = String(ref.id || ref.title || '');
+        for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+        return pool[Math.abs(h) % pool.length];
+      };
+
+      // Domain-first coherence for Blessures & Force (never shoe close-ups)
+      if (ref.domain === 'blessures') {
+        if (/\b(strength|plyometric|resistance|eccentric|musculation|renforcement|heavy|isometric|force)\b/.test(text)) return IMAGES.strength;
+        if (/\b(achilles|tendon|tendinopath|calf|plantar|rehab|recovery|massage|pain|stretch|soleus|hamstring)\b/.test(text)) return IMAGES.rehab;
+        return hashPick(DOMAIN_IMAGE_POOLS.blessures);
+      }
+
       if (/\b(double.?threshold|double seuil|norwegian|bakken|interval|track|vma|lactate|tempo|sprint|speed)\b/.test(text)) return IMAGES.track;
+      if (/\b(strength|plyometric|resistance|eccentric|musculation|renforcement|heavy)\b/.test(text)) return IMAGES.strength;
+      if (/\b(injur|blessure|achilles|tendon|tendinopath|knee|genou|tibial|stress fracture|plantar)\b/.test(text)) return hashPick([IMAGES.blessures, IMAGES.rehab]);
       if (/\b(carbon|vaporfly|alphafly|shoe|footwear|midsole|barefoot|minimalist|stride|cadence|foot.?strike|gait)\b/.test(text)) return IMAGES.stride;
-      if (/\b(strength|plyometric|resistance|eccentric|musculation|renforcement|calf|heavy)\b/.test(text)) return IMAGES.strength;
       if (/\b(marathon|pacing|durability|durabilite|long.?distance|26\.2|42)\b/.test(text)) return IMAGES.marathon;
       if (/\b(trail|ultra|mountain|skyrunning|downhill|altitude|hypoxi)\b/.test(text)) return IMAGES.psycho;
       if (/\b(carb|glucid|hydrat|fluid|heat|caffeine|iron|ferritin|sleep|sommeil|reds|nutrition|diet|glycogen)\b/.test(text)) return IMAGES.nutrition;
-      if (/\b(injur|blessure|achilles|tendon|tendinopath|knee|genou|tibial|stress fracture|plantar)\b/.test(text)) return IMAGES.blessures;
-      const pool = DOMAIN_IMAGE_POOLS[ref.domain] || DOMAIN_IMAGE_POOLS.physio;
-      let hash = 0;
-      const s = String(ref.id || ref.title || '');
-      for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash + s.charCodeAt(i)) | 0;
-      return pool[Math.abs(hash) % pool.length];
+      return hashPick(DOMAIN_IMAGE_POOLS[ref.domain] || DOMAIN_IMAGE_POOLS.physio);
     }
 
     let INITIAL_REFS = [];
