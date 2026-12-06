@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Auto-alimentation 100 % autonome et STRICTEMENT FILTRÉE COURSE À PIED
+Auto-alimentation massive, équilibrée et STRICTEMENT FILTRÉE COURSE À PIED
 en vraies études complètes Open Access (Europe PMC) & thèses françaises PDF (HAL/TEL).
 
-Zéro IA, zéro clé API, zéro hors-sujet.
+Couvre 25 sous-thématiques clés du running (dont double seuil / méthode norvégienne,
+durabilité, chaussures carbone, blessures, nutrition/glucides, chaleur, sommeil, REDs,
+trail/ultra, psychologie, femmes, masters) avec équilibrage round-robin entre les 5 domaines.
 """
 
 from __future__ import annotations
@@ -21,37 +23,61 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 REFS_PATH = ROOT / "data" / "references.json"
-USER_AGENT = "LaBibleDuRunning/5.0 (StrictRunningOpenAccess; https://github.com/seazeau/bible-du-running)"
+USER_AGENT = "LaBibleDuRunning/6.0 (StrictRunningOpenAccess; https://github.com/seazeau/bible-du-running)"
 
-# Chaque requête exige explicitement un terme running/marathon/trail DANS LE TITRE
-EPMC_QUERIES = [
-    ("physio", '(TITLE:"running economy" OR TITLE:"polarized training" OR TITLE:"distance runners" OR TITLE:"endurance runners" OR TITLE:"marathon runners") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("physio", '(TITLE:"marathon" OR TITLE:"half-marathon" OR TITLE:"distance running") AND (TITLE:"training" OR TITLE:"VO2max" OR TITLE:"lactate" OR TITLE:"threshold" OR TITLE:"pacing" OR TITLE:"altitude") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("biomeca", '(TITLE:"running shoes" OR TITLE:"running footwear" OR TITLE:"running biomechanics" OR TITLE:"running cadence" OR TITLE:"barefoot running") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("biomeca", '(TITLE:"running" OR TITLE:"runners") AND (TITLE:"foot strike" OR TITLE:"step rate" OR TITLE:"stride" OR TITLE:"Vaporfly" OR TITLE:"carbon" OR TITLE:"midsole" OR TITLE:"stiffness") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("blessures", '(TITLE:"running-related injuries" OR TITLE:"running injuries" OR TITLE:"running injury" OR TITLE:"Achilles tendinopathy") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("blessures", '(TITLE:"runners" OR TITLE:"running") AND (TITLE:"strength training" OR TITLE:"plyometric" OR TITLE:"tibial stress" OR TITLE:"patellofemoral" OR TITLE:"iliotibial" OR TITLE:"plantar fasciitis" OR TITLE:"stress fracture") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("nutrition", '(TITLE:"marathon" OR TITLE:"runners" OR TITLE:"running" OR TITLE:"ultramarathon") AND (TITLE:"carbohydrate" OR TITLE:"hydration" OR TITLE:"fluid" OR TITLE:"hyponatremia" OR TITLE:"caffeine" OR TITLE:"nutrition" OR TITLE:"glycogen" OR TITLE:"iron") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("nutrition", '(TITLE:"marathon" OR TITLE:"runners" OR TITLE:"running") AND (TITLE:"heat" OR TITLE:"thermoregulation" OR TITLE:"cooling" OR TITLE:"sleep" OR TITLE:"recovery" OR TITLE:"energy deficiency") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("psycho", '(TITLE:"trail running" OR TITLE:"ultra-marathon" OR TITLE:"ultramarathon" OR TITLE:"ultra-trail" OR TITLE:"mountain running") AND OPEN_ACCESS:y AND HAS_FT:y'),
-    ("psycho", '(TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon") AND (TITLE:"mental fatigue" OR TITLE:"pacing" OR TITLE:"masters" OR TITLE:"female" OR TITLE:"menstrual" OR TITLE:"psychology" OR TITLE:"motivation") AND OPEN_ACCESS:y AND HAS_FT:y'),
+# 25 requêtes hyper-ciblées (5 par domaine), toutes exigeant un mot-clé running dans le TITRE ou contexte strict
+EPMC_QUERIES: list[tuple[str, str, str]] = [
+    # === 1. PHYSIOLOGIE & ENTRAÎNEMENT ===
+    ("physio", '(TITLE:"threshold" OR TITLE:"double threshold" OR TITLE:"Norwegian" OR TITLE:"lactate-guided" OR TITLE:"tempo") AND ("runners" OR "running" OR "endurance") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("physio", '(TITLE:"polarized" OR TITLE:"pyramidal" OR TITLE:"training intensity distribution" OR TITLE:"interval training") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon" OR TITLE:"endurance") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("physio", '(TITLE:"running economy" OR TITLE:"critical speed" OR TITLE:"physiological resilience" OR TITLE:"durability") AND ("runners" OR "running" OR "marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("physio", '(TITLE:"marathon" OR TITLE:"half-marathon" OR TITLE:"distance runners") AND (TITLE:"training" OR TITLE:"VO2max" OR TITLE:"tapering" OR TITLE:"altitude" OR TITLE:"hypoxia" OR TITLE:"periodization") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("physio", '(TITLE:"endurance running" OR TITLE:"distance running" OR TITLE:"marathon performance") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+
+    # === 2. BIOMÉCANIQUE & MATÉRIEL ===
+    ("biomeca", '(TITLE:"running shoes" OR TITLE:"running footwear" OR TITLE:"Vaporfly" OR TITLE:"Alphafly" OR TITLE:"advanced footwear technology") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("biomeca", '(TITLE:"running" OR TITLE:"runners") AND (TITLE:"carbon" OR TITLE:"bending stiffness" OR TITLE:"midsole" OR TITLE:"cushioning" OR TITLE:"shoe mass") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("biomeca", '(TITLE:"running" OR TITLE:"runners") AND (TITLE:"step rate" OR TITLE:"cadence" OR TITLE:"stride" OR TITLE:"foot strike" OR TITLE:"barefoot") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("biomeca", '(TITLE:"running biomechanics" OR TITLE:"running gait" OR TITLE:"running kinematics" OR TITLE:"downhill running" OR TITLE:"uphill running") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("biomeca", '(TITLE:"running" OR TITLE:"runners") AND (TITLE:"leg stiffness" OR TITLE:"ground reaction force" OR TITLE:"tibial" OR TITLE:"orthoses" OR TITLE:"insoles") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+
+    # === 3. BLESSURES & RENFORCEMENT ===
+    ("blessures", '(TITLE:"running-related injuries" OR TITLE:"running injuries" OR TITLE:"running injury") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("blessures", '(TITLE:"Achilles tendinopathy" OR TITLE:"patellofemoral" OR TITLE:"iliotibial band" OR TITLE:"plantar fasciitis" OR TITLE:"medial tibial stress") AND ("runners" OR "running") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("blessures", '(TITLE:"stress fracture" OR TITLE:"bone stress injury" OR TITLE:"hamstring" OR TITLE:"calf") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("blessures", '(TITLE:"strength training" OR TITLE:"resistance training" OR TITLE:"plyometric" OR TITLE:"heavy slow resistance") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("blessures", '(TITLE:"training load" OR TITLE:"workload" OR TITLE:"return to running" OR TITLE:"injury prevention") AND (TITLE:"runners" OR TITLE:"running") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+
+    # === 4. NUTRITION & RÉCUPÉRATION ===
+    ("nutrition", '(TITLE:"carbohydrate" OR TITLE:"carbohydrates" OR TITLE:"glycogen" OR TITLE:"hydrogel" OR TITLE:"gut" OR TITLE:"gastrointestinal") AND ("runners" OR "running" OR "marathon" OR "ultramarathon") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("nutrition", '(TITLE:"hydration" OR TITLE:"dehydration" OR TITLE:"fluid" OR TITLE:"hyponatremia" OR TITLE:"electrolyte" OR TITLE:"sodium") AND (TITLE:"marathon" OR TITLE:"runners" OR TITLE:"running" OR TITLE:"ultramarathon") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("nutrition", '(TITLE:"caffeine" OR TITLE:"nitrate" OR TITLE:"beetroot" OR TITLE:"bicarbonate" OR TITLE:"iron" OR TITLE:"ferritin" OR TITLE:"protein") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("nutrition", '(TITLE:"heat" OR TITLE:"thermoregulation" OR TITLE:"cooling" OR TITLE:"cold water immersion" OR TITLE:"cryotherapy") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("nutrition", '(TITLE:"sleep" OR TITLE:"recovery" OR TITLE:"relative energy deficiency" OR TITLE:"RED-S" OR TITLE:"REDs" OR TITLE:"energy availability") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon" OR TITLE:"endurance") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+
+    # === 5. TRAIL, MENTAL & PROFILS SPÉCIFIQUES ===
+    ("psycho", '(TITLE:"trail running" OR TITLE:"ultra-trail" OR TITLE:"mountain running" OR TITLE:"skyrunning") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("psycho", '(TITLE:"ultra-marathon" OR TITLE:"ultramarathon" OR TITLE:"ultra-endurance") AND (TITLE:"running" OR TITLE:"runners" OR TITLE:"fatigue" OR TITLE:"pacing" OR TITLE:"performance") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("psycho", '(TITLE:"mental fatigue" OR TITLE:"pacing" OR TITLE:"self-talk" OR TITLE:"perceived exertion" OR TITLE:"psychology" OR TITLE:"motivation") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
+    ("psycho", '(TITLE:"female runners" OR TITLE:"women runners" OR TITLE:"menstrual cycle" OR TITLE:"pregnancy" OR TITLE:"postpartum") AND ("runners" OR "running" OR "marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "P_PDATE_D desc"),
+    ("psycho", '(TITLE:"masters" OR TITLE:"master" OR TITLE:"aging" OR TITLE:"older runners" OR TITLE:"youth runners") AND (TITLE:"runners" OR TITLE:"running" OR TITLE:"marathon") AND OPEN_ACCESS:y AND HAS_FT:y', "CITED desc"),
 ]
 
-# Requêtes HAL ciblant uniquement le TITRE des thèses françaises
 HAL_THESIS_QUERIES = [
     ("psycho", 'title_t:("trail running" OR "ultra-trail" OR "ultra-marathon")'),
-    ("physio", 'title_t:("course à pied" OR "marathon" OR "coureurs")'),
+    ("physio", 'title_t:("course à pied" OR "marathon" OR "coureurs" OR "endurance")'),
     ("biomeca", 'title_t:("course à pied" AND ("biomécanique" OR "foulée" OR "chaussure" OR "rendement"))'),
     ("blessures", 'title_t:(("course à pied" OR "trail") AND ("blessure" OR "tendon" OR "fatigue" OR "excentrique"))'),
+    ("nutrition", 'title_t:(("course à pied" OR "marathon" OR "trail") AND ("nutrition" OR "hydratation" OR "chaleur" OR "sommeil"))'),
 ]
 
 STRICT_TITLE_RE = re.compile(
-    r"\b(running|runner|runners|marathon|marathons|half-marathon|ultramarathon|ultra-marathon|trail running|ultra-trail|course à pied|coureur|coureurs|achilles tendinopathy|distance running|running-related)\b",
+    r"\b(running|runner|runners|marathon|marathons|half-marathon|ultramarathon|ultra-marathon|ultra-endurance|trail running|ultra-trail|mountain running|course à pied|coureur|coureurs|achilles tendinopathy|distance running|running-related|vaporfly|alphafly|double threshold|lactate-guided|endurance athletes|endurance exercise|endurance performance)\b",
     re.I,
 )
 
 BLACKLIST_RE = re.compile(
-    r"\b(diabet|rheumatoid|parkinson|alzheimer|spinal cord|stroke|cancer|tumor|mice|mouse|rat|rats|rodent|zebrafish|knockout|tenomodulin|exoskeleton|soccer|football|basketball|rugby|tennis|swimming|soil|microbial|nanotube|carbon dioxide|carbon footprint|carbon neutrality|climate|tomato|hospital|neglected tropical|polycystic|osteoarthritis|vin|paysag|infraction|dépression|élastomère|walking cadence|robot-assisted|escherichia|battery|solar|catalyst|polymer|gene|protein expression|in vitro)\b",
+    r"\b(diabet|rheumatoid|parkinson|alzheimer|spinal cord|stroke|cancer|tumor|mice|mouse|rat|rats|rodent|zebrafish|knockout|tenomodulin|exoskeleton|soccer|football|basketball|rugby|tennis|swimming|cyclists only|soil|microbial|nanotube|carbon dioxide|carbon footprint|carbon neutrality|climate|tomato|hospital|neglected tropical|polycystic|osteoarthritis|vin|paysag|infraction|dépression|élastomère|walking cadence|robot-assisted|escherichia|battery|solar|catalyst|polymer|gene expression|in vitro|amputee|prosthe|wheelchair|equine|horse|dog|canine|avian|bird|fish)\b",
     re.I,
 )
 
@@ -61,7 +87,7 @@ def is_running_relevant(title: str, abstract: str = "") -> bool:
         return False
     if BLACKLIST_RE.search(title):
         return False
-    if re.search(r"\b(mice|mouse|rats|rodents|in vitro|knockout)\b", abstract[:600], re.I):
+    if re.search(r"\b(mice|mouse|rats|rodents|in vitro|knockout|equine|horses)\b", abstract[:600], re.I):
         return False
     return True
 
@@ -96,21 +122,21 @@ def infer_type_and_evidence(title: str) -> tuple[str, str]:
     t = title.lower()
     if "consensus" in t or "position stand" in t:
         return "Consensus", "A"
-    if "meta-analysis" in t or "systematic review" in t:
+    if "meta-analysis" in t or "systematic review" in t or "umbrella review" in t:
         return "Méta-analyse / Revue", "A"
     if "review" in t:
         return "Méta-analyse / Revue", "B"
     return "Article scientifique", "B"
 
 
-def fetch_europe_pmc(limit_per_query: int = 12) -> list[dict[str, Any]]:
-    results: list[dict[str, Any]] = []
-    for domain, query in EPMC_QUERIES:
+def fetch_europe_pmc_by_domain(limit_per_query: int = 16) -> dict[str, list[dict[str, Any]]]:
+    buckets: dict[str, list[dict[str, Any]]] = {d: [] for d in ("physio", "biomeca", "blessures", "nutrition", "psycho")}
+    for domain, query, sort_mode in EPMC_QUERIES:
         params = urllib.parse.urlencode({
             "query": query,
             "resultType": "core",
             "pageSize": str(limit_per_query),
-            "sort": "CITED desc",
+            "sort": sort_mode,
             "format": "json",
         })
         url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{params}"
@@ -136,7 +162,7 @@ def fetch_europe_pmc(limit_per_query: int = 12) -> list[dict[str, Any]]:
             citations = int(art.get("citedByCount") or 0)
             ref_type, evidence = infer_type_and_evidence(title)
 
-            results.append({
+            buckets[domain].append({
                 "id": f"pmc-{pmcid.lower()}",
                 "pmcid": pmcid,
                 "title": title,
@@ -156,12 +182,12 @@ def fetch_europe_pmc(limit_per_query: int = 12) -> list[dict[str, Any]]:
                 "limits": "",
                 "tags": ["open access", "texte intégral", "PDF", str(year)],
             })
-        time.sleep(0.2)
-    return results
+        time.sleep(0.15)
+    return buckets
 
 
-def fetch_hal_theses(limit_per_query: int = 5) -> list[dict[str, Any]]:
-    results: list[dict[str, Any]] = []
+def fetch_hal_theses_by_domain(limit_per_query: int = 8) -> dict[str, list[dict[str, Any]]]:
+    buckets: dict[str, list[dict[str, Any]]] = {d: [] for d in ("physio", "biomeca", "blessures", "nutrition", "psycho")}
     for domain, query in HAL_THESIS_QUERIES:
         params = urllib.parse.urlencode({
             "q": query,
@@ -196,7 +222,7 @@ def fetch_hal_theses(limit_per_query: int = 5) -> list[dict[str, Any]]:
             insts = doc.get("authorityInstitution_s") or []
             inst = insts[0] if isinstance(insts, list) and insts else "Université française"
 
-            results.append({
+            buckets[domain].append({
                 "id": f"hal-{slugify(hal_id)}",
                 "title": title,
                 "authors": authors or "Doctorant(e)",
@@ -215,14 +241,26 @@ def fetch_hal_theses(limit_per_query: int = 5) -> list[dict[str, Any]]:
                 "limits": "",
                 "tags": ["thèse française", "PDF intégral", "HAL", str(year)],
             })
-        time.sleep(0.2)
-    return results
+        time.sleep(0.15)
+    return buckets
+
+
+def interleave_buckets(buckets: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Entrelace les 5 domaines en round-robin pour une croissance parfaitement équilibrée."""
+    order = ["nutrition", "psycho", "physio", "biomeca", "blessures"]
+    out: list[dict[str, Any]] = []
+    max_len = max((len(buckets[k]) for k in order), default=0)
+    for i in range(max_len):
+        for k in order:
+            if i < len(buckets[k]):
+                out.append(buckets[k][i])
+    return out
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Auto-alimentation strictement filtrée course à pied")
-    parser.add_argument("--limit", type=int, default=12, help="Nombre max d'études par requête Europe PMC")
-    parser.add_argument("--max-new", type=int, default=80, help="Plafond de nouvelles études ajoutées")
+    parser = argparse.ArgumentParser(description="Auto-alimentation massive & équilibrée 100 % running")
+    parser.add_argument("--limit", type=int, default=16, help="Nombre max d'études par requête Europe PMC")
+    parser.add_argument("--max-new", type=int, default=300, help="Plafond de nouvelles études ajoutées")
     parser.add_argument("--auto-publish", action="store_true", help="Publier directement dans data/references.json")
     args = parser.parse_args()
 
@@ -231,7 +269,12 @@ def main() -> None:
     known_dois = {r.get("doi", "").lower() for r in existing_refs if r.get("doi")}
     known_titles = {r.get("title", "").lower().strip() for r in existing_refs}
 
-    candidates = fetch_europe_pmc(limit_per_query=args.limit) + fetch_hal_theses(limit_per_query=5)
+    epmc_buckets = fetch_europe_pmc_by_domain(limit_per_query=args.limit)
+    hal_buckets = fetch_hal_theses_by_domain(limit_per_query=8)
+    for k in epmc_buckets:
+        epmc_buckets[k].extend(hal_buckets[k])
+
+    candidates = interleave_buckets(epmc_buckets)
 
     added: list[dict[str, Any]] = []
     for item in candidates:
@@ -253,7 +296,7 @@ def main() -> None:
 
     updated = existing_refs + added
     save_json(REFS_PATH, updated)
-    print(f"Auto-alimentation 100 % running réussie : +{len(added)} étude(s) ajoutée(s) (total : {len(updated)}).")
+    print(f"Auto-alimentation équilibrée réussie : +{len(added)} étude(s) ajoutée(s) (total : {len(updated)}).")
 
 
 if __name__ == "__main__":
