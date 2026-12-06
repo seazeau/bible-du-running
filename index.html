@@ -610,7 +610,7 @@
             <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
           </svg>
           <input id="search-input" type="search"
-            placeholder="Rechercher une étude, un auteur, un DOI, une blessure... (touche /)"
+            placeholder="Rechercher par mots-clés FR/EN (ex : chaussures carbone, tendinite achille, renforcement, Seiler)..."
             class="w-full pl-7 pr-2 py-1.5 text-sm bg-transparent border-b border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--foreground)] transition-colors" />
         </div>
 
@@ -648,6 +648,12 @@
 
           <span id="results-count" class="text-[var(--muted-foreground)] uppercase tracking-wider">30 ARTICLES</span>
         </div>
+      </div>
+
+      <!-- Popular Searchable Keywords Strip -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+        <span class="font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)] shrink-0">Mots-clés :</span>
+        <div id="popular-keywords" class="flex items-center gap-1.5"></div>
       </div>
     </section>
 
@@ -1124,8 +1130,104 @@
       });
     }
 
+    const SYNONYMS = {
+      chaussure: ['shoe', 'shoes', 'footwear', 'vaporfly', 'midsole', 'chaussure'],
+      chaussures: ['shoe', 'shoes', 'footwear', 'vaporfly', 'midsole', 'chaussure'],
+      carbone: ['carbon', 'vaporfly', 'plate', 'stiffness', 'carbone'],
+      blessure: ['injury', 'injuries', 'running-related', 'blessure'],
+      blessures: ['injury', 'injuries', 'running-related', 'blessure'],
+      tendinite: ['tendinopathy', 'tendon', 'achilles', 'tendinite'],
+      tendinopathie: ['tendinopathy', 'tendon', 'achilles'],
+      achille: ['achilles', 'achille'],
+      genou: ['knee', 'patellofemoral', 'iliotibial', 'genou'],
+      tibia: ['tibial', 'shin', 'stress fracture', 'tibia'],
+      periostite: ['tibial stress', 'mtss', 'shin'],
+      renforcement: ['strength', 'resistance', 'plyometric', 'renforcement', 'musculation'],
+      musculation: ['strength', 'resistance', 'plyometric', 'musculation'],
+      pliometrie: ['plyometric', 'pliometrie'],
+      economie: ['economy', 'energetic cost', 'efficiency', 'economie'],
+      polarise: ['polarized', 'pyramidal', '80/20', 'polarise'],
+      seuil: ['threshold', 'tempo', 'lactate', 'seuil'],
+      foulee: ['stride', 'foot strike', 'gait', 'step', 'foulee'],
+      cadence: ['cadence', 'step rate', 'frequency'],
+      minimaliste: ['barefoot', 'minimalist', 'minimal', 'minimaliste'],
+      glucides: ['carbohydrate', 'carbohydrates', 'glycogen', 'glucide'],
+      hydratation: ['hydration', 'fluid', 'hyponatremia', 'sodium', 'hydratation'],
+      chaleur: ['heat', 'thermoregulation', 'cooling', 'chaleur'],
+      sommeil: ['sleep', 'recovery', 'sommeil'],
+      cafeine: ['caffeine', 'cafeine'],
+      femme: ['female', 'women', 'menstrual', 'femme'],
+      femmes: ['female', 'women', 'menstrual', 'femme'],
+      mental: ['mental', 'psychology', 'psychobiological', 'motivation'],
+      descente: ['downhill', 'eccentric', 'excentrique', 'descente'],
+      these: ['these', 'doctorat', 'hal', 'theses.fr'],
+      theses: ['these', 'doctorat', 'hal', 'theses.fr'],
+      altitude: ['altitude', 'hypoxia', 'hypoxie', 'lhtl'],
+      ultra: ['ultra', 'ultramarathon', 'ultra-marathon', 'ultra-trail', 'utmb'],
+      trail: ['trail', 'mountain', 'ultra-trail', 'utmb']
+    };
+
+    const POPULAR_KEYWORDS = [
+      { label: 'Économie de course', query: 'economie' },
+      { label: 'Polarisé / 80-20', query: 'polarise' },
+      { label: 'Chaussures carbone', query: 'chaussures carbone' },
+      { label: 'Tendinite d’Achille', query: 'achille' },
+      { label: 'Renforcement', query: 'renforcement' },
+      { label: 'Cadence / Foulée', query: 'cadence' },
+      { label: 'Marathon', query: 'marathon' },
+      { label: 'Ultra / Trail', query: 'trail' },
+      { label: 'Glucides', query: 'glucides' },
+      { label: 'Caféine', query: 'cafeine' },
+      { label: 'Blessures', query: 'blessures' },
+      { label: 'Thèses FR', query: 'these' }
+    ];
+
+    function normalizeStr(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function matchesQuery(ref, rawQuery) {
+      const tokens = normalizeStr(rawQuery).split(/\s+/).filter(Boolean);
+      if (!tokens.length) return true;
+      const hay = normalizeStr([
+        ref.title, ref.authors, String(ref.year), ref.journal, ref.doi || '', ref.pmcid || '',
+        ref.summary, ref.metric || '', ref.type || '', (ref.tags || []).join(' '),
+        (ref.takeaways || []).join(' '), ref.limits || '', state.notes[ref.id] || ''
+      ].join(' '));
+      return tokens.every(tok => {
+        if (hay.includes(tok)) return true;
+        const alts = SYNONYMS[tok];
+        return alts ? alts.some(a => hay.includes(normalizeStr(a))) : false;
+      });
+    }
+
+    function renderPopularKeywords() {
+      const wrap = document.getElementById('popular-keywords');
+      if (!wrap) return;
+      const currentQ = normalizeStr(filters.search.trim());
+      wrap.innerHTML = POPULAR_KEYWORDS.map(k => {
+        const active = currentQ === normalizeStr(k.query);
+        return `<button type="button" data-kw="${escapeHtml(k.query)}"
+          class="shrink-0 px-2.5 py-1 font-mono-ed text-[11px] border cursor-pointer transition-colors whitespace-nowrap ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--foreground)]'}">
+          #${escapeHtml(k.label)}
+        </button>`;
+      }).join('');
+      wrap.querySelectorAll('button[data-kw]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const kw = btn.dataset.kw;
+          const next = normalizeStr(filters.search.trim()) === normalizeStr(kw) ? '' : kw;
+          filters.search = next;
+          document.getElementById('search-input').value = next;
+          renderPopularKeywords();
+          renderMain();
+        });
+      });
+    }
+
     function getFilteredRefs() {
-      const q = filters.search.trim().toLowerCase();
       return getAllRefs().filter(r => {
         if (filters.domain !== 'all' && r.domain !== filters.domain) return false;
         if (filters.type !== 'all' && r.type !== filters.type) return false;
@@ -1133,15 +1235,8 @@
         if (filters.status === 'read' && !state.read.includes(r.id)) return false;
         if (filters.status === 'unread' && state.read.includes(r.id)) return false;
         if (filters.status === 'fulltext' && !(r.pdfUrl || (r.fullTextSections && r.fullTextSections.length))) return false;
-        if (filters.tag && !(r.tags || []).some(t => t.toLowerCase() === filters.tag.toLowerCase())) return false;
-        if (q) {
-          const hay = [
-            r.title, r.authors, String(r.year), r.journal, r.doi || '',
-            r.summary, r.metric || '', (r.tags || []).join(' '),
-            (r.takeaways || []).join(' '), state.notes[r.id] || ''
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (filters.tag && !(r.tags || []).some(t => normalizeStr(t) === normalizeStr(filters.tag))) return false;
+        if (filters.search.trim() && !matchesQuery(r, filters.search)) return false;
         return true;
       }).sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(a.title || '').localeCompare(String(b.title || '')));
     }
@@ -1665,6 +1760,7 @@
     function renderAll() {
       renderAccordion();
       renderChips();
+      renderPopularKeywords();
       renderStats();
       renderViewButtons();
       renderMain();
@@ -1730,7 +1826,7 @@
       btn.addEventListener('click', () => { filters.view = btn.dataset.view; renderViewButtons(); renderMain(); });
     });
 
-    document.getElementById('search-input').addEventListener('input', (e) => { filters.search = e.target.value; renderMain(); });
+    document.getElementById('search-input').addEventListener('input', (e) => { filters.search = e.target.value; renderPopularKeywords(); renderMain(); });
     document.getElementById('btn-clear-tag').addEventListener('click', () => { filters.tag = null; renderAll(); });
     document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
     document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
