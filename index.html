@@ -637,6 +637,11 @@
         <div class="flex flex-wrap items-center gap-3 font-mono-ed text-[11px]">
           <div id="status-chips" class="flex flex-wrap items-center gap-1.5"></div>
 
+          <div id="active-domain-wrap" class="hidden items-center gap-1.5 px-2.5 py-1 bg-[var(--primary)] text-[var(--primary-foreground)]">
+            <span>Dossier : <strong id="active-domain-label"></strong></span>
+            <button id="btn-clear-domain" type="button" class="cursor-pointer font-bold">&times;</button>
+          </div>
+
           <div id="active-tag-wrap" class="hidden items-center gap-1.5 px-2.5 py-1 bg-[var(--secondary)] text-[var(--secondary-foreground)]">
             <span>#<strong id="active-tag-label"></strong></span>
             <button id="btn-clear-tag" type="button" class="cursor-pointer font-bold">&times;</button>
@@ -1130,47 +1135,58 @@
       });
     }
 
-    const SYNONYMS = {
-      chaussure: ['shoe', 'shoes', 'footwear', 'vaporfly', 'midsole', 'chaussure'],
-      chaussures: ['shoe', 'shoes', 'footwear', 'vaporfly', 'midsole', 'chaussure'],
-      carbone: ['carbon', 'vaporfly', 'plate', 'stiffness', 'carbone'],
-      blessure: ['injury', 'injuries', 'running-related', 'blessure'],
-      blessures: ['injury', 'injuries', 'running-related', 'blessure'],
-      tendinite: ['tendinopathy', 'tendon', 'achilles', 'tendinite'],
-      tendinopathie: ['tendinopathy', 'tendon', 'achilles'],
-      achille: ['achilles', 'achille'],
-      genou: ['knee', 'patellofemoral', 'iliotibial', 'genou'],
-      tibia: ['tibial', 'shin', 'stress fracture', 'tibia'],
-      periostite: ['tibial stress', 'mtss', 'shin'],
-      renforcement: ['strength', 'resistance', 'plyometric', 'renforcement', 'musculation'],
-      musculation: ['strength', 'resistance', 'plyometric', 'musculation'],
-      pliometrie: ['plyometric', 'pliometrie'],
-      economie: ['economy', 'energetic cost', 'efficiency', 'economie'],
-      polarise: ['polarized', 'pyramidal', '80/20', 'polarise'],
-      seuil: ['threshold', 'tempo', 'lactate', 'seuil', 'norwegian'],
-      double: ['double', 'norwegian', 'lactate-guided', 'sub-threshold'],
-      norvegien: ['norwegian', 'double threshold', 'ingebrigtsen', 'bakken', 'lactate-guided'],
-      foulee: ['stride', 'foot strike', 'gait', 'step', 'foulee'],
-      cadence: ['cadence', 'step rate', 'frequency'],
-      minimaliste: ['barefoot', 'minimalist', 'minimal', 'minimaliste'],
-      glucides: ['carbohydrate', 'carbohydrates', 'glycogen', 'glucide'],
-      hydratation: ['hydration', 'fluid', 'hyponatremia', 'sodium', 'hydratation'],
-      chaleur: ['heat', 'thermoregulation', 'cooling', 'chaleur'],
-      sommeil: ['sleep', 'recovery', 'sommeil'],
-      cafeine: ['caffeine', 'cafeine'],
-      femme: ['female', 'women', 'menstrual', 'femme'],
-      femmes: ['female', 'women', 'menstrual', 'femme'],
-      mental: ['mental', 'psychology', 'psychobiological', 'motivation'],
-      descente: ['downhill', 'eccentric', 'excentrique', 'descente'],
-      these: ['these', 'doctorat', 'hal', 'theses.fr'],
-      theses: ['these', 'doctorat', 'hal', 'theses.fr'],
-      altitude: ['altitude', 'hypoxia', 'hypoxie', 'lhtl'],
-      ultra: ['ultra', 'ultramarathon', 'ultra-marathon', 'ultra-trail', 'utmb'],
-      trail: ['trail', 'mountain', 'ultra-trail', 'utmb']
+    // Expressions exactes (prioritaires pour éviter les faux positifs type "double-blind" ou "these" en anglais)
+    const PHRASE_PATTERNS = {
+      'double seuil': [/\bdouble[\s-]threshold\b/i, /\bdouble seuil\b/i, /\bnorwegian (model|method|double)\b/i, /\blactate-guided\b/i, /\bmarius bakken\b/i, /\bingebrigtsen\b/i],
+      'chaussures carbone': [/\bcarbon[\s-]?(fiber|fibre|plate)\b/i, /\bvaporfly\b/i, /\balphafly\b/i, /\badvanced footwear technology\b/i, /\bsuper[\s-]?shoes?\b/i, /\blongitudinal bending stiffness\b/i, /\bchaussures? carbone\b/i],
+      'economie de course': [/\brunning economy\b/i, /\beconomie de course\b/i, /\benergetic cost of running\b/i],
+      'tendinite achille': [/\bachilles\s+tendinopathy\b/i, /\bachilles\s+tendon\b/i, /\btendinopathie d.?achille\b/i, /\bachille\b/i],
+      'fracture de fatigue': [/\bstress fracture/i, /\bbone stress injur/i, /\bfracture de fatigue\b/i],
+      'entrainement polarise': [/\bpolariz(ed|e)\b/i, /\bpolarise\b/i, /\bpyramidal\b/i, /\b80\/20\b/i, /\btraining intensity distribution\b/i]
+    };
+
+    // Synonymes mot-à-mot avec frontières de mots (\b) — évite "iron" dans "environment" ou "these" anglais
+    const WORD_PATTERNS = {
+      chaussure: [/\bshoes?\b/i, /\bfootwear\b/i, /\bvaporfly\b/i, /\balphafly\b/i, /\bmidsole\b/i, /\bchaussures?\b/i],
+      chaussures: [/\bshoes?\b/i, /\bfootwear\b/i, /\bvaporfly\b/i, /\balphafly\b/i, /\bmidsole\b/i, /\bchaussures?\b/i],
+      carbone: [/\bcarbon[\s-]?(fiber|fibre|plate)\b/i, /\bvaporfly\b/i, /\balphafly\b/i, /\blongitudinal bending stiffness\b/i, /\bcarbone\b/i],
+      blessure: [/\binjur(y|ies)\b/i, /\brunning-related\b/i, /\bblessures?\b/i],
+      blessures: [/\binjur(y|ies)\b/i, /\brunning-related\b/i, /\bblessures?\b/i],
+      tendinite: [/\btendinopath/i, /\btendon\b/i, /\btendinite\b/i],
+      tendinopathie: [/\btendinopath/i, /\btendon\b/i],
+      achille: [/\bachilles?\b/i],
+      genou: [/\bknee\b/i, /\bpatellofemoral\b/i, /\biliotibial\b/i, /\bgenou\b/i],
+      tibia: [/\btibial\b/i, /\bshin\b/i, /\bmtss\b/i, /\btibia\b/i],
+      periostite: [/\bmedial tibial stress\b/i, /\bmtss\b/i, /\bshin splints?\b/i],
+      renforcement: [/\bstrength training\b/i, /\bresistance training\b/i, /\bplyometric/i, /\brenforcement\b/i, /\bmusculation\b/i],
+      musculation: [/\bstrength training\b/i, /\bresistance training\b/i, /\bplyometric/i, /\bmusculation\b/i],
+      pliometrie: [/\bplyometric/i, /\bpliometrie\b/i],
+      economie: [/\brunning economy\b/i, /\beconomy\b/i, /\benergetic cost\b/i, /\beconomie\b/i],
+      polarise: [/\bpolariz(ed|e)\b/i, /\bpolarise\b/i, /\bpyramidal\b/i, /\b80\/20\b/i, /\btraining intensity distribution\b/i],
+      seuil: [/\bthreshold\b/i, /\btempo\b/i, /\blactate\b/i, /\bseuil\b/i],
+      norvegien: [/\bnorwegian\b/i, /\bdouble[\s-]threshold\b/i, /\bingebrigtsen\b/i, /\bbakken\b/i],
+      foulee: [/\bstride\b/i, /\bfoot strike\b/i, /\bgait\b/i, /\bfoulee\b/i],
+      cadence: [/\bcadence\b/i, /\bstep rate\b/i, /\bstride frequency\b/i, /\bstep frequency\b/i],
+      minimaliste: [/\bbarefoot\b/i, /\bminimalist\b/i, /\bminimalisme\b/i],
+      glucides: [/\bcarbohydrate/i, /\bglycogen\b/i, /\bhydrogel\b/i, /\bglucides?\b/i],
+      hydratation: [/\bhydrat/i, /\bdehydrat/i, /\bfluid replacement\b/i, /\bhyponatrem/i, /\bsodium\b/i],
+      chaleur: [/\bheat\b/i, /\bthermoregulat/i, /\bcooling\b/i, /\bchaleur\b/i],
+      sommeil: [/\bsleep\b/i, /\bsommeil\b/i],
+      cafeine: [/\bcaffeine\b/i, /\bcafeine\b/i],
+      fer: [/\biron\b/i, /\bferritin/i],
+      femme: [/\bfemale\b/i, /\bwomen\b/i, /\bmenstrual\b/i, /\bpostpartum\b/i, /\bpregnan/i, /\bfemmes?\b/i],
+      femmes: [/\bfemale\b/i, /\bwomen\b/i, /\bmenstrual\b/i, /\bpostpartum\b/i, /\bpregnan/i, /\bfemmes?\b/i],
+      mental: [/\bmental\b/i, /\bpsycholog/i, /\bpsychobiolog/i, /\bmotivation\b/i, /\bself-talk\b/i],
+      descente: [/\bdownhill\b/i, /\beccentric\b/i, /\bexcentrique\b/i, /\bdescente\b/i],
+      these: [/\bthese de doctorat\b/i, /\bthese francaise\b/i, /\btheses\.fr\b/i, /\bhal\/tel\b/i],
+      theses: [/\bthese de doctorat\b/i, /\bthese francaise\b/i, /\btheses\.fr\b/i, /\bhal\/tel\b/i],
+      altitude: [/\baltitude\b/i, /\bhypoxi/i, /\blhtl\b/i],
+      ultra: [/\bultra-?marathon/i, /\bultra-?trail/i, /\bultra-?endurance/i, /\butmb\b/i],
+      trail: [/\btrail running\b/i, /\bultra-?trail\b/i, /\bmountain running\b/i, /\bskyrunning\b/i]
     };
 
     const POPULAR_KEYWORDS = [
-      { label: 'Économie de course', query: 'economie' },
+      { label: 'Économie de course', query: 'economie de course' },
       { label: 'Double seuil', query: 'double seuil' },
       { label: 'Polarisé / 80-20', query: 'polarise' },
       { label: 'Chaussures carbone', query: 'chaussures carbone' },
@@ -1182,7 +1198,7 @@
       { label: 'Glucides', query: 'glucides' },
       { label: 'Hydratation / Chaleur', query: 'hydratation' },
       { label: 'Femmes', query: 'femmes' },
-      { label: 'Thèses FR', query: 'these' }
+      { label: 'Thèses FR', typeFilter: 'Thèse de doctorat' }
     ];
 
     function normalizeStr(str) {
@@ -1192,56 +1208,98 @@
         .replace(/[\u0300-\u036f]/g, '');
     }
 
-    function matchesQuery(ref, rawQuery) {
-      const tokens = normalizeStr(rawQuery).split(/\s+/).filter(Boolean);
-      if (!tokens.length) return true;
-      const hay = normalizeStr([
-        ref.title, ref.authors, String(ref.year), ref.journal, ref.doi || '', ref.pmcid || '',
-        ref.summary, ref.metric || '', ref.type || '', (ref.tags || []).join(' '),
-        (ref.takeaways || []).join(' '), ref.limits || '', state.notes[ref.id] || ''
-      ].join(' '));
-      return tokens.every(tok => {
-        if (hay.includes(tok)) return true;
-        const alts = SYNONYMS[tok];
-        return alts ? alts.some(a => hay.includes(normalizeStr(a))) : false;
-      });
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function scoreQueryMatch(ref, rawQuery) {
+      const qNorm = normalizeStr(rawQuery).trim();
+      if (!qNorm) return 1;
+
+      const titleNorm = normalizeStr(ref.title);
+      const metaNorm = normalizeStr([ref.authors, String(ref.year), ref.journal, ref.doi || '', ref.pmcid || '', ref.type || ''].join(' '));
+      const tagsNorm = normalizeStr([(ref.tags || []).join(' '), ref.metric || ''].join(' '));
+      const bodyNorm = normalizeStr([ref.summary || '', (ref.takeaways || []).join(' '), ref.limits || '', state.notes[ref.id] || ''].join(' '));
+      const fullHay = `${titleNorm} ${metaNorm} ${tagsNorm} ${bodyNorm}`;
+
+      // 1. Exact phrase concept match (e.g. "double seuil", "chaussures carbone")
+      const phraseRegexes = PHRASE_PATTERNS[qNorm];
+      if (phraseRegexes) {
+        let score = 0;
+        if (phraseRegexes.some(rx => rx.test(titleNorm))) score += 100;
+        if (phraseRegexes.some(rx => rx.test(tagsNorm))) score += 40;
+        if (phraseRegexes.some(rx => rx.test(metaNorm))) score += 20;
+        if (phraseRegexes.some(rx => rx.test(bodyNorm))) score += 10;
+        return score;
+      }
+
+      // 2. Multi-word AND matching with word boundaries & FR<->EN synonyms
+      const tokens = qNorm.split(/\s+/).filter(Boolean);
+      let totalScore = 0;
+      for (const tok of tokens) {
+        const patterns = WORD_PATTERNS[tok] || [new RegExp(`\\b${escapeRegex(tok)}`, 'i')];
+        if (!patterns.some(rx => rx.test(fullHay))) return 0;
+        if (patterns.some(rx => rx.test(titleNorm))) totalScore += 100;
+        else if (patterns.some(rx => rx.test(tagsNorm))) totalScore += 40;
+        else if (patterns.some(rx => rx.test(metaNorm))) totalScore += 25;
+        else totalScore += 8;
+      }
+      return totalScore;
     }
 
     function renderPopularKeywords() {
       const wrap = document.getElementById('popular-keywords');
       if (!wrap) return;
       const currentQ = normalizeStr(filters.search.trim());
-      wrap.innerHTML = POPULAR_KEYWORDS.map(k => {
-        const active = currentQ === normalizeStr(k.query);
-        return `<button type="button" data-kw="${escapeHtml(k.query)}"
+      wrap.innerHTML = POPULAR_KEYWORDS.map((k, idx) => {
+        const active = k.typeFilter
+          ? filters.type === k.typeFilter
+          : (currentQ && currentQ === normalizeStr(k.query));
+        return `<button type="button" data-kw-idx="${idx}"
           class="shrink-0 px-2.5 py-1 font-mono-ed text-[11px] border cursor-pointer transition-colors whitespace-nowrap ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--foreground)]'}">
           #${escapeHtml(k.label)}
         </button>`;
       }).join('');
-      wrap.querySelectorAll('button[data-kw]').forEach(btn => {
+      wrap.querySelectorAll('button[data-kw-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const kw = btn.dataset.kw;
-          const next = normalizeStr(filters.search.trim()) === normalizeStr(kw) ? '' : kw;
-          filters.search = next;
-          document.getElementById('search-input').value = next;
-          renderPopularKeywords();
-          renderMain();
+          const k = POPULAR_KEYWORDS[Number(btn.dataset.kwIdx)];
+          // Reset domain so keyword search always searches across the whole Bible
+          filters.domain = 'all';
+          if (k.typeFilter) {
+            filters.type = (filters.type === k.typeFilter) ? 'all' : k.typeFilter;
+            filters.search = '';
+            document.getElementById('search-input').value = '';
+          } else {
+            const next = normalizeStr(filters.search.trim()) === normalizeStr(k.query) ? '' : k.query;
+            filters.search = next;
+            filters.type = 'all';
+            document.getElementById('search-input').value = next;
+          }
+          renderAll();
         });
       });
     }
 
     function getFilteredRefs() {
-      return getAllRefs().filter(r => {
-        if (filters.domain !== 'all' && r.domain !== filters.domain) return false;
-        if (filters.type !== 'all' && r.type !== filters.type) return false;
-        if (filters.status === 'fav' && !state.favs.includes(r.id)) return false;
-        if (filters.status === 'read' && !state.read.includes(r.id)) return false;
-        if (filters.status === 'unread' && state.read.includes(r.id)) return false;
-        if (filters.status === 'fulltext' && !(r.pdfUrl || (r.fullTextSections && r.fullTextSections.length))) return false;
-        if (filters.tag && !(r.tags || []).some(t => normalizeStr(t) === normalizeStr(filters.tag))) return false;
-        if (filters.search.trim() && !matchesQuery(r, filters.search)) return false;
-        return true;
-      }).sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || String(a.title || '').localeCompare(String(b.title || '')));
+      const hasSearch = Boolean(filters.search.trim());
+      const scored = [];
+      for (const r of getAllRefs()) {
+        if (filters.domain !== 'all' && r.domain !== filters.domain) continue;
+        if (filters.type !== 'all' && r.type !== filters.type) continue;
+        if (filters.status === 'fav' && !state.favs.includes(r.id)) continue;
+        if (filters.status === 'read' && !state.read.includes(r.id)) continue;
+        if (filters.status === 'unread' && state.read.includes(r.id)) continue;
+        if (filters.status === 'fulltext' && !(r.pdfUrl || (r.fullTextSections && r.fullTextSections.length))) continue;
+        if (filters.tag && !(r.tags || []).some(t => normalizeStr(t) === normalizeStr(filters.tag))) continue;
+        const score = hasSearch ? scoreQueryMatch(r, filters.search) : 1;
+        if (score <= 0) continue;
+        scored.push({ ref: r, score });
+      }
+      scored.sort((a, b) => {
+        if (hasSearch && b.score !== a.score) return b.score - a.score;
+        return (Number(b.ref.year) || 0) - (Number(a.ref.year) || 0) || String(a.ref.title || '').localeCompare(String(b.ref.title || ''));
+      });
+      return scored.map(x => x.ref);
     }
 
     function renderMain() {
@@ -1255,6 +1313,18 @@
 
       const hasFilters = filters.domain !== 'all' || filters.search || filters.type !== 'all' || filters.status !== 'all' || filters.tag;
       document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasFilters);
+
+      const domWrap = document.getElementById('active-domain-wrap');
+      if (domWrap) {
+        if (filters.domain !== 'all' && CHAPTER_MAP[filters.domain]) {
+          domWrap.classList.remove('hidden');
+          domWrap.classList.add('inline-flex');
+          document.getElementById('active-domain-label').textContent = CHAPTER_MAP[filters.domain].short;
+        } else {
+          domWrap.classList.add('hidden');
+          domWrap.classList.remove('inline-flex');
+        }
+      }
 
       const tagWrap = document.getElementById('active-tag-wrap');
       if (filters.tag) {
@@ -1831,6 +1901,7 @@
 
     document.getElementById('search-input').addEventListener('input', (e) => { filters.search = e.target.value; renderPopularKeywords(); renderMain(); });
     document.getElementById('btn-clear-tag').addEventListener('click', () => { filters.tag = null; renderAll(); });
+    document.getElementById('btn-clear-domain').addEventListener('click', () => { filters.domain = 'all'; renderAll(); });
     document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
     document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
     document.getElementById('btn-toggle-filters').addEventListener('click', () => {
