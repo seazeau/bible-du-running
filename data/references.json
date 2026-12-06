@@ -1,5 +1,56 @@
 [
   {
+    "id": "bakken-2022-norwegian-model",
+    "title": "The Norwegian Model of Lactate Threshold Training and Lactate Controlled Approach to Training",
+    "authors": "Bakken M (MD, 13:06 5000m)",
+    "year": 2022,
+    "journal": "MariusBakken.com — Monographie de terrain (> 5 500 tests lactate)",
+    "doi": "",
+    "url": "https://www.mariusbakken.com/the-norwegian-model.html",
+    "openAccess": true,
+    "domain": "physio",
+    "type": "Livre de référence",
+    "evidence": "C",
+    "metric": "Double seuil contrôlé à 2,3–3,0 mmol/L · > 5 500 tests lactate",
+    "summary": "Texte fondateur de Marius Bakken (médecin et ancien recordman de Norvège du 5 000 m en 13:06) documentant la genèse empirique du modèle norvégien de double seuil contrôlé par lactatémie (2,3 à 3,0 mmol/L), son transfert vers les frères Ingebrigtsen et les triathlètes norvégiens (Blummenfelt, Iden), ainsi que le rôle clé du tonus musculaire, du tapis roulant et de l’altitude.",
+    "takeaways": [
+      "Viser 2,3 à 3,0 mmol/L de lactate (sous le seuil classique des 4,0 mmol/L) permet d’accumuler un volume massif au seuil sans usure musculaire ni surentraînement.",
+      "Regrouper deux séances de seuil le même jour (matin : intervalles longs 6–10 min ; soir : intervalles courts 45–60 s) séparées par quelques heures laisse le tonus musculaire redescendre tout en doublant la charge utile.",
+      "Garder les footings vraiment faciles (< 1,0 mmol/L, < 70 % FCmax) et privilégier le travail en intervalles plutôt qu’en continu (du 1500 m au 10 km), complété par une séance « X » hebdomadaire (côtes ou intensité supérieure)."
+    ],
+    "limits": "Récit empirique et méthodologique (non évalué par les pairs) issu de coureurs élites courant ~180 km/semaine ; l’auteur précise lui-même que le travail continu reste indispensable pour le marathon.",
+    "fullTextSections": [
+      {
+        "heading": "1. Origine & genèse (> 5 500 mesures de lactate)",
+        "content": "Né à la fin des années 1990 en Norvège avec un projet pilote d’Olympiatoppen (Evertsen, Tønnessen), le modèle norvégien s’est structuré lorsque Marius Bakken a systématiquement mesuré sa lactatémie sur plus de 5 500 tests de terrain et de laboratoire.\n\nL’objectif était de dépasser la stagnation liée à un entraînement trop intense à allure spécifique de course, en combinant l’idée de « blocs » (inspirée de Peter Coe et du coach de Karsten Warholm, Leif Olav Alnes) avec un contrôle précis de l’intensité."
+      },
+      {
+        "heading": "2. Le « sweet spot » : 2,3 à 3,0 mmol/L plutôt que 4,0 mmol/L",
+        "content": "Contrairement au dogme classique du seuil anaérobie à 4,0 mmol/L, Bakken a constaté que baisser l’intensité des séances entre 2,3 et 3,0 mmol/L (voire ~2,0 mmol/L chez certains élites kenyans très expérimentés) offrait de bien meilleurs progrès tout en réduisant drastiquement l’usure musculaire.\n\nTrois variantes sont utilisées selon la période : 1) séances progressives de 2,0 à 3,0 mmol/L ; 2) séances tenues juste sous 3,0 mmol/L ; 3) séances « flottantes » 0,4 à 0,8 mmol/L sous le seuil (ex. en sortie de stage en altitude)."
+      },
+      {
+        "heading": "3. Le Double Seuil (clustering) et le tonus musculaire",
+        "content": "À partir de 1999, Bakken a systématisé les journées de « double seuil » (mardi et jeudi : seuil matin + seuil soir, suivis de jours très faciles), complétées par une séance « X » hebdomadaire (côtes ou intervalles plus rapides à 5–8 mmol/L) dans une semaine type de ~175–180 km.\n\nSelon Bakken, la clé physiologique des quelques heures de pause entre la séance du matin et celle du soir n’est pas tant hormonale ou métabolique que musculaire : ce délai permet au tonus musculaire de redescendre suffisamment pour encaisser une seconde charge qualitative sans basculer dans la surcharge chronique."
+      },
+      {
+        "heading": "4. Semaine type & transfert vers les Ingebrigtsen et le triathlon",
+        "content": "Exemple de semaine type (Bjørnar Kristensen, 2006 — 178 km, structure reprise par la suite par Henrik, Filip et Jakob Ingebrigtsen) :\n\n• Lundi : 15 km facile + 12 km facile\n• Mardi : Seuil matin (ex. intervalles 6–10 min) + Seuil soir (ex. 45–60 s, récup 15–30 s) + renforcement\n• Mercredi : 16 km facile + 10 km facile\n• Jeudi : Seuil matin + Seuil soir\n• Vendredi : 15 km facile + 9 km facile + renforcement\n• Samedi : Séance « X » en côte haute intensité + 10 km facile\n• Dimanche : Sortie longue facile 21 km\n\nLe même contrôle strict autour de 2,5–3,0 mmol/L et les blocs de double seuil sont également utilisés par l’équipe norvégienne de triathlon (Kristian Blummenfelt, Gustav Iden, coach Arild Tveiten)."
+      },
+      {
+        "heading": "5. Tapis roulant, intervalles, footings faciles et altitude",
+        "content": "• Intervalles vs continu : du 1 500 m au 10 km, fractionner le seuil en intervalles (30 s à 10 min) réduit l’usure musculaire, permet de prélever le lactate et d’atteindre une vitesse au seuil plus élevée (le continu reste toutefois nécessaire pour le marathon).\n\n• Footings faciles : strictement faciles (< 1,0 mmol/L, < 70 % FCmax) pour éviter la zone grise entre footing et seuil.\n\n• Tapis roulant : outil de standardisation majeur (vitesse, pente, météo) permettant un pilotage « feu vert / orange / rouge » en croisant FC d’échauffement, vitesse et lactate.\n\n• Altitude : stages courts (7–8 jours avec double seuil J1/J3/J5/J7) ou longs (3–6 semaines) pour stimuler l’adaptation tout en gardant l’intensité sous contrôle lactique."
+      }
+    ],
+    "tags": [
+      "double seuil",
+      "méthode norvégienne",
+      "lactate",
+      "Marius Bakken",
+      "Ingebrigtsen",
+      "seuil"
+    ]
+  },
+  {
     "id": "casado-2021-deliberate",
     "title": "World-Class Long-Distance Running Performances Are Best Predicted by Volume of Easy Runs and Deliberate Practice of Short-Interval and Tempo Runs",
     "authors": "Casado A, Hanley B, Santos-Concejero J, Ruiz-Pérez LM",
