@@ -368,124 +368,166 @@
   <!-- SPACE 3 : QUESTIONS & MYTHES (LA SCIENCE SANS JARGON)     -->
   <!-- ========================================================= -->
   <div id="space-questions" class="space-panel hidden">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-8">
-      <div class="max-w-2xl space-y-2">
-        <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">La Science Sans Jargon</div>
-        <h1 class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] leading-tight">
-          Ce que tout coureur <span class="italic">se demande</span>
+    <!-- Questions Hero Banner -->
+    <section class="relative w-full min-h-[280px] sm:min-h-[340px] flex flex-col justify-end overflow-hidden border-b border-[var(--border)]">
+      <img src="./assets/questions.jpg" alt="Coureur sur une route côtière dans la brume matinale" loading="lazy" decoding="async"
+        class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="cover-vignette absolute inset-0"></div>
+      <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 py-9 sm:py-12 space-y-3">
+        <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] on-photo-dim font-semibold">La Science Sans Jargon · 9 Grands Débats</div>
+        <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl on-photo leading-tight max-w-3xl">
+          Ce que tout coureur <span class="italic font-light">se demande</span>
         </h1>
-        <p class="font-serif-body text-sm sm:text-base text-[var(--muted-foreground)]">
-          Des réponses directes aux grands débats du running — et chaque carte ouvre la vraie étude scientifique originale.
+        <p class="font-serif-body text-sm sm:text-base on-photo-dim max-w-xl">
+          Des réponses directes aux idées reçues du running — chaque carte ouvre l’étude scientifique originale en texte intégral.
         </p>
       </div>
+    </section>
 
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]">
-        <button type="button" data-jump="lauersen-2014" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--error)] font-semibold">Mythe démonté</span>
-              <span class="text-[var(--muted-foreground)]">Lauersen · 2014</span>
+        <button type="button" data-jump="lauersen-2014" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/strength.jpg" alt="Renforcement musculaire du coureur" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#f87171] font-semibold">Mythe démonté</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Lauersen · 2014</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« S’étirer avant ou après courir évite-t-il les blessures ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Non (0 % d’effet préventif).</strong> Sur 26 610 sportifs, seul le renforcement musculaire réduit massivement les blessures (<strong class="text-[var(--foreground)]">-68 %</strong>).</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« S’étirer avant ou après courir évite-t-il les blessures ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Non (0 % d’effet préventif).</strong> Sur 26 610 sportifs, seul le renforcement musculaire réduit massivement les blessures (<strong class="text-[var(--foreground)]">-68 %</strong>).</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir la méta-analyse →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir la méta-analyse →</div>
         </button>
 
-        <button type="button" data-jump="seiler-2010" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--success)] font-semibold">Confirmé</span>
-              <span class="text-[var(--muted-foreground)]">Seiler · 2010</span>
+        <button type="button" data-jump="seiler-2010" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/marathon.jpg" alt="Groupe de coureurs en endurance fondamentale" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#4ade80] font-semibold">Confirmé</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Seiler · 2010</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Pourquoi courir lentement fait-il progresser plus vite ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">Les meilleurs coureurs réalisent <strong class="text-[var(--foreground)]">80 % de leurs séances à basse intensité</strong> pour cumuler du volume sans épuisement nerveux.</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Pourquoi courir lentement fait-il progresser plus vite ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">Les meilleurs coureurs réalisent <strong class="text-[var(--foreground)]">80 % de leurs séances à basse intensité</strong> pour cumuler du volume sans épuisement nerveux.</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Seiler →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Seiler →</div>
         </button>
 
-        <button type="button" data-jump="bakken-2022-norwegian-model" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--primary)] font-semibold">Méthode Norvégienne</span>
-              <span class="text-[var(--muted-foreground)]">Bakken · 2022</span>
+        <button type="button" data-jump="bakken-2022-norwegian-model" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/track.jpg" alt="Séance au seuil sur piste d’athlétisme" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 on-photo font-semibold">Méthode Norvégienne</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Bakken · 2022</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Comment fonctionne vraiment le double seuil des Ingebrigtsen ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">Deux séances contrôlées entre <strong class="text-[var(--foreground)]">2,3 et 3,0 mmol/L</strong> le même jour pour doubler le volume au seuil sans surcharger le tonus musculaire.</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Comment fonctionne vraiment le double seuil des Ingebrigtsen ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">Deux séances contrôlées entre <strong class="text-[var(--foreground)]">2,3 et 3,0 mmol/L</strong> le même jour pour doubler le volume au seuil sans surcharger le tonus musculaire.</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Lire Marius Bakken →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Lire Marius Bakken →</div>
         </button>
 
-        <button type="button" data-jump="hoogkamer-2018" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--success)] font-semibold">Prouvé en labo</span>
-              <span class="text-[var(--muted-foreground)]">Hoogkamer · 2018</span>
+        <button type="button" data-jump="hoogkamer-2018" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/stride.jpg" alt="Foulée en chaussures carbone sur bitume" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#4ade80] font-semibold">Prouvé en labo</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Hoogkamer · 2018</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Les chaussures carbone font-elles vraiment gagner des minutes ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui : -4 % de coût énergétique</strong> en moyenne grâce au duo mousse PEBA + plaque carbone (~2 à 3 % de vitesse en plus sur marathon).</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Les chaussures carbone font-elles vraiment gagner des minutes ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui : -4 % de coût énergétique</strong> en moyenne grâce au duo mousse PEBA + plaque carbone (~2 à 3 % de vitesse en plus sur marathon).</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Vaporfly →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Vaporfly →</div>
         </button>
 
-        <button type="button" data-jump="silbernagel-2007" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--warning)] font-semibold">Nuancé</span>
-              <span class="text-[var(--muted-foreground)]">Silbernagel · 2007</span>
+        <button type="button" data-jump="silbernagel-2007" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/blessures.jpg" alt="Gestion de charge et tendon d’Achille" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#fbbf24] font-semibold">Nuancé</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Silbernagel · 2007</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Tendinite d’Achille : dois-je arrêter complètement de courir ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Pas forcément.</strong> Continuer une charge dosée (douleur ≤ 5/10 sans hausse le lendemain) guérit aussi bien que le repos complet.</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Tendinite d’Achille : dois-je arrêter complètement de courir ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Pas forcément.</strong> Continuer une charge dosée (douleur ≤ 5/10 sans hausse le lendemain) guérit aussi bien que le repos complet.</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’essai clinique →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’essai clinique →</div>
         </button>
 
-        <button type="button" data-jump="jones-2024" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--primary)] font-semibold">4e Dimension</span>
-              <span class="text-[var(--muted-foreground)]">Jones · 2024</span>
+        <button type="button" data-jump="jones-2024" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/physio.jpg" alt="Durabilité physiologique en fin de marathon" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 on-photo font-semibold">4e Dimension</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Jones · 2024</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Pourquoi deux coureurs de même niveau explosent différemment au 32e km ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">C’est la <strong class="text-[var(--foreground)]">durabilité (résilience physiologique)</strong> : la capacité à limiter la dérive du seuil et de l’économie après 2 h d’effort.</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Pourquoi deux coureurs de même niveau explosent différemment au 32e km ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed">C’est la <strong class="text-[var(--foreground)]">durabilité (résilience physiologique)</strong> : la capacité à limiter la dérive du seuil et de l’économie après 2 h d’effort.</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’article Jones →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’article Jones →</div>
         </button>
 
-        <button type="button" data-jump="heiderscheit-2011" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--success)] font-semibold">Confirmé</span>
-              <span class="text-[var(--muted-foreground)]">Heiderscheit · 2011</span>
+        <button type="button" data-jump="heiderscheit-2011" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/biomeca.jpg" alt="Biomécanique de la cadence de course" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#4ade80] font-semibold">Confirmé</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Heiderscheit · 2011</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Augmenter sa cadence protège-t-il vraiment les genoux ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui, dès +5 % de cadence</strong> : réduction significative de l’absorption d’énergie mécanique au genou sans dégrader le coût énergétique.</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Augmenter sa cadence protège-t-il vraiment les genoux ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui, dès +5 % de cadence</strong> : réduction significative de l’absorption d’énergie mécanique au genou sans dégrader le coût énergétique.</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude biomécanique →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude biomécanique →</div>
         </button>
 
-        <button type="button" data-jump="marcora-2009" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--success)] font-semibold">Prouvé</span>
-              <span class="text-[var(--muted-foreground)]">Marcora · 2009</span>
+        <button type="button" data-jump="marcora-2009" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/trail.jpg" alt="Fatigue mentale et endurance" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#4ade80] font-semibold">Prouvé</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Marcora · 2009</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Une grosse journée de bureau ruine-t-elle vraiment ma séance du soir ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui (-15 % d’endurance).</strong> La fatigue mentale fait grimper la perception de l’effort (RPE) à fréquence cardiaque identique.</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Une grosse journée de bureau ruine-t-elle vraiment ma séance du soir ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Oui (-15 % d’endurance).</strong> La fatigue mentale fait grimper la perception de l’effort (RPE) à fréquence cardiaque identique.</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Marcora →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir l’étude Marcora →</div>
         </button>
 
-        <button type="button" data-jump="mountjoy-2023" class="group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 transition-colors cursor-pointer flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em]">
-              <span class="text-[var(--error)] font-semibold">Santé · CIO</span>
-              <span class="text-[var(--muted-foreground)]">Mountjoy · 2023</span>
+        <button type="button" data-jump="mountjoy-2023" class="ed-article group text-left border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] cursor-pointer flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="relative h-36 w-full overflow-hidden border-b border-[var(--border)]">
+              <img src="./assets/nutrition.jpg" alt="Nutrition sportive et disponibilité énergétique" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+              <div class="panel-vignette absolute inset-0"></div>
+              <span class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] px-2 py-0.5 bg-black/70 text-[#f87171] font-semibold">Santé · CIO</span>
+              <span class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider px-2 py-0.5 bg-black/60 on-photo">Mountjoy · 2023</span>
             </div>
-            <h3 class="font-serif-display text-xl text-[var(--foreground)] group-hover:text-[var(--primary)] leading-snug">« Manger moins pour être plus léger fait-il courir plus vite ? »</h3>
-            <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Danger majeur (REDs).</strong> Le déficit énergétique chronique provoque fractures de fatigue, chute hormonale et stagnation — chez les femmes comme chez les hommes.</p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug">« Manger moins pour être plus léger fait-il courir plus vite ? »</h3>
+              <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">Danger majeur (REDs).</strong> Le déficit énergétique chronique provoque fractures de fatigue, chute hormonale et stagnation — chez les femmes comme chez les hommes.</p>
+            </div>
           </div>
-          <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir le consensus CIO →</span>
+          <div class="px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir le consensus CIO →</div>
         </button>
       </div>
     </div>
@@ -737,7 +779,12 @@
       biomeca: './assets/biomeca.jpg',
       blessures: './assets/blessures.jpg',
       nutrition: './assets/nutrition.jpg',
-      psycho: './assets/trail.jpg'
+      psycho: './assets/trail.jpg',
+      track: './assets/track.jpg',
+      stride: './assets/stride.jpg',
+      marathon: './assets/marathon.jpg',
+      strength: './assets/strength.jpg',
+      questions: './assets/questions.jpg'
     };
 
     const CHAPTERS = [
@@ -748,6 +795,30 @@
       { key: 'psycho', num: '05', title: 'Trail, Mental & Profils', short: 'Trail & Mental', sub: 'Ultra-trail, fatigue mentale, femmes & masters.', img: IMAGES.psycho }
     ];
     const CHAPTER_MAP = Object.fromEntries(CHAPTERS.map(c => [c.key, c]));
+
+    const DOMAIN_IMAGE_POOLS = {
+      physio: [IMAGES.physio, IMAGES.track, IMAGES.marathon],
+      biomeca: [IMAGES.stride, IMAGES.biomeca, IMAGES.track],
+      blessures: [IMAGES.blessures, IMAGES.strength, IMAGES.stride],
+      nutrition: [IMAGES.nutrition, IMAGES.marathon, IMAGES.questions],
+      psycho: [IMAGES.psycho, IMAGES.questions, IMAGES.marathon]
+    };
+
+    function pickRefImage(ref) {
+      const text = ref._idx ? `${ref._idx.title} ${ref._idx.tags}` : normalizeStr(`${ref.title || ''} ${(ref.tags || []).join(' ')}`);
+      if (/\b(double.?threshold|double seuil|norwegian|bakken|interval|track|vma|lactate|tempo|sprint|speed)\b/.test(text)) return IMAGES.track;
+      if (/\b(carbon|vaporfly|alphafly|shoe|footwear|midsole|barefoot|minimalist|stride|cadence|foot.?strike|gait)\b/.test(text)) return IMAGES.stride;
+      if (/\b(strength|plyometric|resistance|eccentric|musculation|renforcement|calf|heavy)\b/.test(text)) return IMAGES.strength;
+      if (/\b(marathon|pacing|durability|durabilite|long.?distance|26\.2|42)\b/.test(text)) return IMAGES.marathon;
+      if (/\b(trail|ultra|mountain|skyrunning|downhill|altitude|hypoxi)\b/.test(text)) return IMAGES.psycho;
+      if (/\b(carb|glucid|hydrat|fluid|heat|caffeine|iron|ferritin|sleep|sommeil|reds|nutrition|diet|glycogen)\b/.test(text)) return IMAGES.nutrition;
+      if (/\b(injur|blessure|achilles|tendon|tendinopath|knee|genou|tibial|stress fracture|plantar)\b/.test(text)) return IMAGES.blessures;
+      const pool = DOMAIN_IMAGE_POOLS[ref.domain] || DOMAIN_IMAGE_POOLS.physio;
+      let hash = 0;
+      const s = String(ref.id || ref.title || '');
+      for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash + s.charCodeAt(i)) | 0;
+      return pool[Math.abs(hash) % pool.length];
+    }
 
     let INITIAL_REFS = [];
     const STORAGE_KEY = 'bible_du_running_state_v1';
@@ -990,17 +1061,21 @@
       grid.innerHTML = recent.map(r => {
         const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
         return `
-          <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 flex flex-col justify-between gap-4 cursor-pointer">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
-                <span>${ch.short}</span>
-                <span>${r.year} · <strong class="ev-${r.evidence}">${r.evidence}</strong></span>
+          <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] flex flex-col justify-between cursor-pointer overflow-hidden">
+            <div>
+              <div class="relative h-40 w-full overflow-hidden border-b border-[var(--border)]">
+                <img src="${pickRefImage(r)}" alt="${escapeHtml(r.title)}" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+                <div class="panel-vignette absolute inset-0"></div>
+                <div class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] on-photo bg-black/60 px-2 py-0.5">${ch.short}</div>
+                <div class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider on-photo bg-black/60 px-2 py-0.5">${r.year} · ${r.evidence}</div>
               </div>
-              <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(r.title)}</h3>
-              <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(r.authors)}</p>
-              <p class="font-serif-body text-xs text-[var(--muted-foreground)] line-clamp-3">${escapeHtml(r.summary)}</p>
+              <div class="p-5 space-y-2.5">
+                <h3 class="ed-headline font-serif-display text-lg sm:text-xl text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(r.title)}</h3>
+                <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(r.authors)}</p>
+                <p class="font-serif-body text-xs text-[var(--muted-foreground)] line-clamp-3">${escapeHtml(r.summary)}</p>
+              </div>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-wider">
+            <div class="flex items-center justify-between px-5 py-3.5 border-t border-[var(--card-border)] font-mono-ed text-[10px] uppercase tracking-wider">
               <span class="text-[var(--primary)] font-semibold">${r.pdfUrl ? 'PDF · Texte intégral' : r.type}</span>
               <span class="text-[var(--foreground)]">Lire →</span>
             </div>
@@ -1160,9 +1235,9 @@
         let html = `
           <article data-id="${escapeHtml(lead.id)}" class="ed-article grid grid-cols-1 lg:grid-cols-12 border border-[var(--border)] bg-[var(--card)] cursor-pointer">
             <div class="lg:col-span-6 relative min-h-[240px] sm:min-h-[320px] overflow-hidden">
-              <img src="${leadCh.img}" alt="${escapeHtml(lead.title)}" loading="lazy" decoding="async" class="ed-photo absolute inset-0 w-full h-full object-cover object-center" />
+              <img src="${pickRefImage(lead)}" alt="${escapeHtml(lead.title)}" loading="lazy" decoding="async" class="ed-photo absolute inset-0 w-full h-full object-cover object-center" />
               <div class="panel-vignette absolute inset-0"></div>
-              <div class="absolute top-4 left-4 font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/55 px-3 py-1">À la une · ${leadCh.short}</div>
+              <div class="absolute top-4 left-4 font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/60 px-3 py-1">À la une · ${leadCh.short}</div>
               ${lead.metric ? `<div class="absolute bottom-4 left-4 right-4 font-serif-display italic text-xl on-photo">${escapeHtml(lead.metric)}</div>` : ''}
             </div>
             <div class="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-5">
@@ -1186,17 +1261,22 @@
           html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]">${rest.map(r => {
             const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
             return `
-              <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 flex flex-col justify-between gap-4 cursor-pointer">
-                <div class="space-y-3">
-                  <div class="flex items-center justify-between font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
-                    <span>${ch.short}</span>
-                    <span>${r.year} · <strong class="ev-${r.evidence}">${r.evidence}</strong></span>
+              <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] flex flex-col justify-between cursor-pointer overflow-hidden">
+                <div>
+                  <div class="relative h-40 w-full overflow-hidden border-b border-[var(--border)]">
+                    <img src="${pickRefImage(r)}" alt="${escapeHtml(r.title)}" loading="lazy" decoding="async" class="ed-photo w-full h-full object-cover object-center" />
+                    <div class="panel-vignette absolute inset-0"></div>
+                    <div class="absolute top-3 left-3 font-mono-ed text-[10px] uppercase tracking-[0.18em] on-photo bg-black/60 px-2 py-0.5">${ch.short}</div>
+                    <div class="absolute top-3 right-3 font-mono-ed text-[10px] uppercase tracking-wider on-photo bg-black/60 px-2 py-0.5">${r.year} · ${r.evidence}</div>
+                    ${r.metric ? `<div class="absolute bottom-2.5 left-3 right-3 font-serif-display italic text-sm on-photo truncate">${escapeHtml(r.metric)}</div>` : ''}
                   </div>
-                  <h3 class="ed-headline font-serif-display text-xl text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(r.title)}</h3>
-                  <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(r.authors)} · ${escapeHtml(r.type)}</p>
-                  <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-3">${escapeHtml(r.summary)}</p>
+                  <div class="p-5 space-y-2.5">
+                    <h3 class="ed-headline font-serif-display text-lg sm:text-xl text-[var(--foreground)] leading-snug line-clamp-2">${escapeHtml(r.title)}</h3>
+                    <p class="font-mono-ed text-[11px] text-[var(--muted-foreground)] truncate">${escapeHtml(r.authors)} · ${escapeHtml(r.type)}</p>
+                    <p class="font-serif-body text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-3">${escapeHtml(r.summary)}</p>
+                  </div>
                 </div>
-                <div class="pt-3 border-t border-[var(--card-border)] flex items-center justify-between">
+                <div class="px-5 py-3.5 border-t border-[var(--card-border)] flex items-center justify-between">
                   ${renderActionPills(r)}
                   <span class="font-mono-ed text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">Lire →</span>
                 </div>
@@ -1356,7 +1436,7 @@
       activeRefId = ref.id;
       const ch = CHAPTER_MAP[ref.domain] || CHAPTERS[0];
 
-      document.getElementById('drawer-photo').src = ch.img;
+      document.getElementById('drawer-photo').src = pickRefImage(ref);
       document.getElementById('drawer-dossier-tag').textContent = `Dossier ${ch.num} · ${ch.title}`;
       document.getElementById('drawer-submeta').textContent = `${ref.type} · ${ref.year}`;
       document.getElementById('drawer-title').textContent = ref.title;
