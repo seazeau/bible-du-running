@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RunPassion Lab — La science de la course à pied</title>
-  <meta name="description" content="RunPassion Lab : 386+ études scientifiques complètes Open Access, thèses françaises et calculateurs terrain pour rendre la science du running accessible." />
+  <meta name="description" content="RunPassion Lab : 386+ études scientifiques complètes Open Access et thèses françaises pour rendre la science du running accessible." />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -150,7 +150,7 @@
         <span class="font-serif-display italic text-base sm:text-lg text-[var(--primary)]">Lab</span>
       </button>
 
-      <!-- 4 Main Spaces (Desktop) -->
+      <!-- 3 Main Spaces (Desktop) -->
       <div class="hidden md:flex items-center gap-6 font-mono-ed text-[11px] uppercase tracking-[0.18em]" role="tablist">
         <button type="button" data-space="home" class="space-tab py-4 border-b-2 cursor-pointer transition-colors">
           À la une
@@ -161,9 +161,6 @@
         </button>
         <button type="button" data-space="questions" class="space-tab py-4 border-b-2 cursor-pointer transition-colors">
           Questions &amp; Mythes
-        </button>
-        <button type="button" data-space="labo" class="space-tab py-4 border-b-2 cursor-pointer transition-colors">
-          Le Labo
         </button>
       </div>
 
@@ -186,12 +183,11 @@
       </div>
     </div>
 
-    <!-- Mobile 4-Tab Bar -->
+    <!-- Mobile 3-Tab Bar -->
     <div class="md:hidden border-t border-[var(--border)] flex items-center overflow-x-auto no-scrollbar px-4 gap-5 font-mono-ed text-[11px] uppercase tracking-[0.14em]">
       <button type="button" data-space="home" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">À la une</button>
       <button type="button" data-space="library" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">Bibliothèque (<span id="nav-lib-count-m">386</span>)</button>
-      <button type="button" data-space="questions" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">Questions</button>
-      <button type="button" data-space="labo" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">Le Labo</button>
+      <button type="button" data-space="questions" class="space-tab py-2.5 border-b-2 whitespace-nowrap cursor-pointer">Questions &amp; Mythes</button>
     </div>
   </nav>
 
@@ -225,10 +221,6 @@
           <button id="btn-hero-questions" type="button"
             class="px-5 py-3 font-mono-ed text-xs uppercase tracking-[0.18em] on-photo border on-photo-line hover:bg-white/10 cursor-pointer">
             Questions de coureurs
-          </button>
-          <button id="btn-hero-labo" type="button"
-            class="px-5 py-3 font-mono-ed text-xs uppercase tracking-[0.18em] on-photo border on-photo-line hover:bg-white/10 cursor-pointer">
-            Le Labo interactif
           </button>
         </div>
       </div>
@@ -493,128 +485,6 @@
           </div>
           <span class="font-mono-ed text-[10px] uppercase tracking-[0.18em] text-[var(--primary)]">Ouvrir le consensus CIO →</span>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- SPACE 4 : LE LABO (4 CALCULATEURS SCIENTIFIQUES)          -->
-  <!-- ========================================================= -->
-  <div id="space-labo" class="space-panel hidden">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 space-y-8">
-      <div class="max-w-2xl space-y-2">
-        <div class="font-mono-ed text-[11px] uppercase tracking-[0.24em] text-[var(--primary)] font-semibold">Le Labo RunPassion</div>
-        <h1 class="font-serif-display text-4xl sm:text-5xl text-[var(--foreground)] leading-tight">
-          Appliquer la science <span class="italic">à ton entraînement</span>
-        </h1>
-        <p class="font-serif-body text-sm sm:text-base text-[var(--muted-foreground)]">
-          Quatre outils interactifs calibrés directement sur les publications scientifiques de la bibliothèque.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 border border-[var(--border)] divide-y md:divide-y-0 bg-[var(--card)]">
-        <!-- 1. Semaine 80/20 -->
-        <div class="p-7 border-b md:border-r border-[var(--border)] space-y-5 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-              <span>01 · Modèle Polarisé</span>
-              <button type="button" data-jump="seiler-2010" class="text-[var(--primary)] hover:underline cursor-pointer">Seiler 2010 ↗</button>
-            </div>
-            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Ta semaine 80/20</h2>
-            <label class="block space-y-2">
-              <div class="flex justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">Volume hebdomadaire</span>
-                <span id="lab-vol-val" class="font-mono-ed font-semibold text-[var(--foreground)]">50 km / sem</span>
-              </div>
-              <input id="lab-vol-range" type="range" min="15" max="150" step="5" value="50" class="w-full accent-[var(--primary)] cursor-pointer" />
-            </label>
-          </div>
-          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-[var(--border)]">
-            <div>
-              <div class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">Facile (Z1–Z2)</div>
-              <div id="lab-vol-easy" class="font-serif-display text-4xl text-[var(--foreground)]">40 km</div>
-            </div>
-            <div>
-              <div class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">Intense (Seuil/VMA)</div>
-              <div id="lab-vol-hard" class="font-serif-display text-4xl text-[var(--primary)]">10 km</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Glucides Jeukendrup -->
-        <div class="p-7 border-b border-[var(--border)] space-y-5 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-              <span>02 · Ravitaillement</span>
-              <button type="button" data-jump="jeukendrup-2014" class="text-[var(--primary)] hover:underline cursor-pointer">Jeukendrup 2014 ↗</button>
-            </div>
-            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Dose de glucides / heure</h2>
-            <label class="block space-y-2">
-              <div class="flex justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">Durée de la course</span>
-                <span id="lab-dur-val" class="font-mono-ed font-semibold text-[var(--foreground)]">3 h 00</span>
-              </div>
-              <input id="lab-dur-range" type="range" min="45" max="360" step="15" value="180" class="w-full accent-[var(--primary)] cursor-pointer" />
-            </label>
-          </div>
-          <div class="pt-4 border-t border-[var(--border)] space-y-1.5">
-            <div class="flex items-baseline justify-between">
-              <span id="lab-cho-dose" class="font-serif-display text-4xl text-[var(--primary)]">60–90 g/h</span>
-              <span id="lab-cho-type" class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">Glucose + Fructose</span>
-            </div>
-            <p id="lab-cho-tip" class="text-xs text-[var(--muted-foreground)]"></p>
-          </div>
-        </div>
-
-        <!-- 3. Gain Super-Shoes -->
-        <div class="p-7 md:border-r border-[var(--border)] space-y-5 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-              <span>03 · Plaques Carbone</span>
-              <button type="button" data-jump="hoogkamer-2018" class="text-[var(--primary)] hover:underline cursor-pointer">Hoogkamer 2018 ↗</button>
-            </div>
-            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Gain estimé sur marathon</h2>
-            <label class="block space-y-2">
-              <div class="flex justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">Chrono marathon actuel</span>
-                <span id="lab-mar-val" class="font-mono-ed font-semibold text-[var(--foreground)]">3 h 30</span>
-              </div>
-              <input id="lab-mar-range" type="range" min="135" max="300" step="5" value="210" class="w-full accent-[var(--primary)] cursor-pointer" />
-            </label>
-          </div>
-          <div class="pt-4 border-t border-[var(--border)] space-y-1.5">
-            <div class="flex items-baseline justify-between">
-              <span id="lab-mar-gain" class="font-serif-display text-4xl text-[var(--foreground)]">-4 à -6 min</span>
-              <span id="lab-mar-new" class="font-mono-ed text-sm font-semibold text-[var(--primary)]">≈ 3 h 25</span>
-            </div>
-            <p class="text-xs text-[var(--muted-foreground)]">Estimation prudente (2 à 3 % de gain de vitesse pour -4 % de coût métabolique).</p>
-          </div>
-        </div>
-
-        <!-- 4. Cadence Cible Heiderscheit -->
-        <div class="p-7 space-y-5 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between font-mono-ed text-[10px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-              <span>04 · Biomécanique &amp; Genou</span>
-              <button type="button" data-jump="heiderscheit-2011" class="text-[var(--primary)] hover:underline cursor-pointer">Heiderscheit 2011 ↗</button>
-            </div>
-            <h2 class="font-serif-display text-2xl text-[var(--foreground)]">Cadence anti-choc (+5 % à +10 %)</h2>
-            <label class="block space-y-2">
-              <div class="flex justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">Ta cadence spontanée actuelle</span>
-                <span id="lab-cad-val" class="font-mono-ed font-semibold text-[var(--foreground)]">164 pas / min</span>
-              </div>
-              <input id="lab-cad-range" type="range" min="145" max="190" step="2" value="164" class="w-full accent-[var(--primary)] cursor-pointer" />
-            </label>
-          </div>
-          <div class="pt-4 border-t border-[var(--border)] space-y-1.5">
-            <div class="flex items-baseline justify-between">
-              <span id="lab-cad-target" class="font-serif-display text-4xl text-[var(--primary)]">172–180</span>
-              <span class="font-mono-ed text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">pas / min cible</span>
-            </div>
-            <p class="text-xs text-[var(--muted-foreground)]">+5 % suffit à réduire significativement la charge mécanique au genou sans dégrader l’économie.</p>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -1559,55 +1429,11 @@
       setTimeout(() => { d.classList.add('hidden'); d.classList.remove('flex'); activeRefId = null; }, 260);
     }
 
-    // Labo Calculators
-    function updateLabo() {
-      const vol = Number(document.getElementById('lab-vol-range').value);
-      document.getElementById('lab-vol-val').textContent = `${vol} km / sem`;
-      document.getElementById('lab-vol-easy').textContent = `${Math.round(vol * 0.8)} km`;
-      document.getElementById('lab-vol-hard').textContent = `${Math.round(vol * 0.2)} km`;
-
-      const mins = Number(document.getElementById('lab-dur-range').value);
-      const h = Math.floor(mins / 60), m = mins % 60;
-      document.getElementById('lab-dur-val').textContent = h > 0 ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`;
-      if (mins < 60) {
-        document.getElementById('lab-cho-dose').textContent = '0–15 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Rinçage buccal';
-        document.getElementById('lab-cho-tip').textContent = 'Les réserves de glycogène suffisent : eau ou simple rinçage glucidique.';
-      } else if (mins <= 120) {
-        document.getElementById('lab-cho-dose').textContent = '30–45 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Source simple';
-        document.getElementById('lab-cho-tip').textContent = '1 gel ou 500 ml de boisson isotonique par heure.';
-      } else if (mins <= 150) {
-        document.getElementById('lab-cho-dose').textContent = '60 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Glucose / Malto';
-        document.getElementById('lab-cho-tip').textContent = 'Plafond du transporteur SGLT1 : fractionner toutes les 20 min.';
-      } else {
-        document.getElementById('lab-cho-dose').textContent = '60–90 g/h';
-        document.getElementById('lab-cho-type').textContent = 'Glucose + Fructose';
-        document.getElementById('lab-cho-tip').textContent = 'Mix multi-transporteurs (2:1 ou 1:0,8) + gut training 4 à 6 semaines avant.';
-      }
-
-      const mar = Number(document.getElementById('lab-mar-range').value);
-      document.getElementById('lab-mar-val').textContent = `${Math.floor(mar / 60)} h ${String(mar % 60).padStart(2, '0')}`;
-      const low = Math.round(mar * 0.02), high = Math.round(mar * 0.03), mid = Math.round(mar - (low + high) / 2);
-      document.getElementById('lab-mar-gain').textContent = `-${low} à -${high} min`;
-      document.getElementById('lab-mar-new').textContent = `≈ ${Math.floor(mid / 60)} h ${String(mid % 60).padStart(2, '0')}`;
-
-      const cad = Number(document.getElementById('lab-cad-range').value);
-      document.getElementById('lab-cad-val').textContent = `${cad} pas / min`;
-      document.getElementById('lab-cad-target').textContent = `${Math.round(cad * 1.05)}–${Math.round(cad * 1.10)}`;
-    }
-    ['lab-vol-range', 'lab-dur-range', 'lab-mar-range', 'lab-cad-range'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateLabo);
-    });
-    updateLabo();
-
     // Events
     document.getElementById('brand-home').addEventListener('click', () => switchSpace('home'));
     document.querySelectorAll('.space-tab').forEach(b => b.addEventListener('click', () => switchSpace(b.dataset.space)));
     document.getElementById('btn-hero-library').addEventListener('click', () => switchSpace('library'));
     document.getElementById('btn-hero-questions').addEventListener('click', () => switchSpace('questions'));
-    document.getElementById('btn-hero-labo').addEventListener('click', () => switchSpace('labo'));
     document.getElementById('btn-see-all-recent').addEventListener('click', () => switchSpace('library'));
     document.getElementById('btn-quick-search').addEventListener('click', () => {
       switchSpace('library');
