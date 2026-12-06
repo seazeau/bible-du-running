@@ -81,25 +81,23 @@
     }
 
     .sticky-ed {
-      background: color-mix(in srgb, var(--background) 92%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--background);
     }
 
     /* Expanding 5-Panel Photo Accordion */
-    .accordion-gallery { display: flex; gap: 6px; height: 370px; }
+    .accordion-gallery { display: flex; gap: 6px; height: 370px; contain: layout style; }
     .accordion-panel {
       position: relative;
       flex: 1 1 0%;
       overflow: hidden;
       cursor: pointer;
-      transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: flex-grow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .accordion-panel img { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+    .accordion-panel img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .accordion-gallery:hover .accordion-panel { flex-grow: 0.78; }
     .accordion-gallery .accordion-panel:hover { flex-grow: 2.3; }
-    .accordion-panel:hover img { transform: scale(1.06); }
-    .accordion-desc { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.35s ease; }
+    .accordion-panel:hover img { transform: scale(1.05); }
+    .accordion-desc { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.3s ease, opacity 0.25s ease; }
     .accordion-panel:hover .accordion-desc { max-height: 80px; opacity: 1; }
     @media (max-width: 900px) {
       .accordion-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; gap: 8px; }
@@ -108,11 +106,15 @@
       .accordion-desc { max-height: 80px; opacity: 1; }
     }
 
-    .ed-article { transition: border-color 0.2s ease, background-color 0.2s ease; }
-    .ed-article .ed-photo { transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .ed-article:hover .ed-photo { transform: scale(1.05); }
+    .ed-article {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 260px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .ed-article .ed-photo { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .ed-article:hover .ed-photo { transform: scale(1.04); }
     .ed-article:hover .ed-headline { color: var(--primary); }
-    .ed-headline { transition: color 0.2s ease; }
+    .ed-headline { transition: color 0.15s ease; }
 
     .drop-cap::first-letter {
       font-family: 'Didot', 'Bodoni MT', 'Iowan Old Style', Georgia, serif;
@@ -120,9 +122,9 @@
       padding-right: 0.6rem; padding-top: 0.22rem; font-weight: 700; color: var(--foreground);
     }
 
-    .drawer-backdrop { opacity: 0; transition: opacity 0.24s ease; }
+    .drawer-backdrop { opacity: 0; transition: opacity 0.2s ease; }
     .drawer-backdrop.open { opacity: 1; }
-    .drawer-panel { transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .drawer-panel { transform: translateX(100%); will-change: transform; transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
 
     .ev-A { color: var(--success); }
@@ -500,25 +502,25 @@
   <!-- ========================================================= -->
   <!-- FULL-TEXT EDITORIAL ARTICLE READER DRAWER                 -->
   <!-- ========================================================= -->
-  <div id="detail-drawer" class="drawer-backdrop fixed inset-0 z-50 hidden justify-end bg-black/65 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div id="drawer-panel-box" class="drawer-panel bg-[var(--card)] border-l border-[var(--border)] w-full max-w-3xl h-full flex flex-col shadow-2xl relative transition-[max-width] duration-300">
-      <div class="h-[3px] w-full bg-[var(--border)] shrink-0">
-        <div id="reader-progress" class="h-full bg-[var(--primary)] transition-all duration-100" style="width: 0%"></div>
+  <div id="detail-drawer" class="drawer-backdrop fixed inset-0 z-50 hidden justify-end bg-black/70" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-panel-box" class="drawer-panel bg-[var(--card)] border-l border-[var(--border)] w-full max-w-3xl h-full flex flex-col shadow-2xl relative">
+      <div class="h-[3px] w-full bg-[var(--border)] shrink-0 overflow-hidden">
+        <div id="reader-progress" class="h-full w-full bg-[var(--primary)] origin-left" style="transform: scaleX(0)"></div>
       </div>
 
       <div id="drawer-scroll" class="overflow-y-auto flex-1">
         <div class="relative h-56 sm:h-68 w-full overflow-hidden">
-          <img id="drawer-photo" src="" alt="" class="w-full h-full object-cover object-center" />
+          <img id="drawer-photo" src="" alt="" decoding="async" class="w-full h-full object-cover object-center" />
           <div class="panel-vignette absolute inset-0"></div>
 
           <div class="absolute top-4 left-5 right-5 flex items-center justify-between gap-2">
-            <span id="drawer-dossier-tag" class="font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/55 backdrop-blur-sm px-3 py-1 border on-photo-line"></span>
+            <span id="drawer-dossier-tag" class="font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/70 px-3 py-1 border on-photo-line"></span>
             <div class="flex items-center gap-2">
-              <button id="btn-expand-drawer" type="button" class="px-3 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo font-mono-ed text-[10px] uppercase tracking-wider hover:bg-black/80 cursor-pointer">
+              <button id="btn-expand-drawer" type="button" class="px-3 h-9 bg-black/70 border on-photo-line on-photo font-mono-ed text-[10px] uppercase tracking-wider hover:bg-black/90 cursor-pointer">
                 ⤢ Plein écran
               </button>
               <button id="btn-close-detail" type="button" aria-label="Fermer"
-                class="w-9 h-9 bg-black/55 backdrop-blur-sm border on-photo-line on-photo flex items-center justify-center text-lg hover:bg-black/80 cursor-pointer">&times;</button>
+                class="w-9 h-9 bg-black/70 border on-photo-line on-photo flex items-center justify-center text-lg hover:bg-black/90 cursor-pointer">&times;</button>
             </div>
           </div>
 
@@ -628,7 +630,7 @@
   <!-- ========================================================= -->
   <!-- ADD REFERENCE MODAL (WITH DOI / PUBMED AUTO-FILL)         -->
   <!-- ========================================================= -->
-  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-[3px]" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
     <div class="bg-[var(--card)] border border-[var(--border)] w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--content)]">
         <div>
@@ -760,8 +762,12 @@
     let filters = { domain: 'all', search: '', type: 'all', status: 'all', tag: null, view: 'magazine' };
     let activeRefId = null;
     let currentFilteredList = [];
+    const PAGE_STEP = 24;
+    let visibleLimit = PAGE_STEP;
+    let libraryDirty = true;
+    let cachedAllRefs = [];
 
-    function getAllRefs() { return [...(state.customRefs || []), ...INITIAL_REFS]; }
+    function getAllRefs() { return cachedAllRefs.length ? cachedAllRefs : [...(state.customRefs || []), ...INITIAL_REFS]; }
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
@@ -769,6 +775,17 @@
       return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     }
     function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    function buildSearchIndex() {
+      cachedAllRefs = [...(state.customRefs || []), ...INITIAL_REFS];
+      for (const ref of cachedAllRefs) {
+        const title = normalizeStr(ref.title);
+        const meta = normalizeStr([ref.authors, String(ref.year), ref.journal, ref.doi || '', ref.pmcid || '', ref.type || ''].join(' '));
+        const tags = normalizeStr([(ref.tags || []).join(' '), ref.metric || ''].join(' '));
+        const body = normalizeStr([ref.summary || '', (ref.takeaways || []).join(' '), ref.limits || ''].join(' '));
+        ref._idx = { title, meta, tags, body, full: `${title} ${meta} ${tags} ${body}` };
+      }
+    }
 
     let toastTimer = null;
     function showToast(msg) {
@@ -791,7 +808,12 @@
         btn.classList.toggle('border-transparent', !on);
         btn.classList.toggle('text-[var(--muted-foreground)]', !on);
       });
-      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (spaceName === 'library' && libraryDirty) {
+        libraryDirty = false;
+        renderLibraryControls();
+        renderLibraryFeed(true);
+      }
+      if (scrollTop) window.scrollTo(0, 0);
     }
 
     // Precision Bilingual Search Engine
@@ -867,49 +889,58 @@
       { v: 'read', l: '✓ Lues' }
     ];
 
-    function scoreQueryMatch(ref, rawQuery) {
+    function compileQuery(rawQuery) {
       const qNorm = normalizeStr(rawQuery).trim();
-      if (!qNorm) return 1;
-      const titleNorm = normalizeStr(ref.title);
-      const metaNorm = normalizeStr([ref.authors, String(ref.year), ref.journal, ref.doi || '', ref.pmcid || '', ref.type || ''].join(' '));
-      const tagsNorm = normalizeStr([(ref.tags || []).join(' '), ref.metric || ''].join(' '));
-      const bodyNorm = normalizeStr([ref.summary || '', (ref.takeaways || []).join(' '), ref.limits || '', state.notes[ref.id] || ''].join(' '));
-      const fullHay = `${titleNorm} ${metaNorm} ${tagsNorm} ${bodyNorm}`;
+      if (!qNorm) return null;
+      const phraseRegexes = PHRASE_PATTERNS[qNorm] || null;
+      if (phraseRegexes) return { phraseRegexes, tokenPatterns: null };
+      const tokens = qNorm.split(/\s+/).filter(Boolean);
+      const tokenPatterns = tokens.map(tok => WORD_PATTERNS[tok] || [new RegExp(`\\b${escapeRegex(tok)}`, 'i')]);
+      return { phraseRegexes: null, tokenPatterns };
+    }
 
-      const phraseRegexes = PHRASE_PATTERNS[qNorm];
-      if (phraseRegexes) {
+    function scoreQueryMatch(ref, compiled) {
+      if (!compiled) return 1;
+      const idx = ref._idx;
+      const noteNorm = state.notes[ref.id] ? normalizeStr(state.notes[ref.id]) : '';
+      const bodyNorm = noteNorm ? `${idx.body} ${noteNorm}` : idx.body;
+      const fullHay = noteNorm ? `${idx.full} ${noteNorm}` : idx.full;
+
+      if (compiled.phraseRegexes) {
         let score = 0;
-        if (phraseRegexes.some(rx => rx.test(titleNorm))) score += 100;
-        if (phraseRegexes.some(rx => rx.test(tagsNorm))) score += 40;
-        if (phraseRegexes.some(rx => rx.test(metaNorm))) score += 20;
-        if (phraseRegexes.some(rx => rx.test(bodyNorm))) score += 10;
+        if (compiled.phraseRegexes.some(rx => rx.test(idx.title))) score += 100;
+        if (compiled.phraseRegexes.some(rx => rx.test(idx.tags))) score += 40;
+        if (compiled.phraseRegexes.some(rx => rx.test(idx.meta))) score += 20;
+        if (compiled.phraseRegexes.some(rx => rx.test(bodyNorm))) score += 10;
         return score;
       }
 
-      const tokens = qNorm.split(/\s+/).filter(Boolean);
       let totalScore = 0;
-      for (const tok of tokens) {
-        const patterns = WORD_PATTERNS[tok] || [new RegExp(`\\b${escapeRegex(tok)}`, 'i')];
+      for (const patterns of compiled.tokenPatterns) {
         if (!patterns.some(rx => rx.test(fullHay))) return 0;
-        if (patterns.some(rx => rx.test(titleNorm))) totalScore += 100;
-        else if (patterns.some(rx => rx.test(tagsNorm))) totalScore += 40;
-        else if (patterns.some(rx => rx.test(metaNorm))) totalScore += 25;
+        if (patterns.some(rx => rx.test(idx.title))) totalScore += 100;
+        else if (patterns.some(rx => rx.test(idx.tags))) totalScore += 40;
+        else if (patterns.some(rx => rx.test(idx.meta))) totalScore += 25;
         else totalScore += 8;
       }
       return totalScore;
     }
 
     function getFilteredRefs() {
-      const hasSearch = Boolean(filters.search.trim());
+      const compiled = compileQuery(filters.search);
+      const hasSearch = Boolean(compiled);
+      const favSet = filters.status === 'fav' ? new Set(state.favs) : null;
+      const readSet = filters.status === 'read' ? new Set(state.read) : null;
+      const tagNorm = filters.tag ? normalizeStr(filters.tag) : '';
       const scored = [];
       for (const r of getAllRefs()) {
         if (filters.domain !== 'all' && r.domain !== filters.domain) continue;
         if (filters.type !== 'all' && r.type !== filters.type) continue;
-        if (filters.status === 'fav' && !state.favs.includes(r.id)) continue;
-        if (filters.status === 'read' && !state.read.includes(r.id)) continue;
+        if (favSet && !favSet.has(r.id)) continue;
+        if (readSet && !readSet.has(r.id)) continue;
         if (filters.status === 'fulltext' && !(r.pdfUrl || (r.fullTextSections && r.fullTextSections.length))) continue;
-        if (filters.tag && !(r.tags || []).some(t => normalizeStr(t) === normalizeStr(filters.tag))) continue;
-        const score = hasSearch ? scoreQueryMatch(r, filters.search) : 1;
+        if (tagNorm && !(r.tags || []).some(t => normalizeStr(t) === tagNorm)) continue;
+        const score = hasSearch ? scoreQueryMatch(r, compiled) : 1;
         if (score <= 0) continue;
         scored.push({ ref: r, score });
       }
@@ -929,7 +960,7 @@
       const acc = document.getElementById('accordion-gallery');
       acc.innerHTML = CHAPTERS.map(ch => `
         <button type="button" data-home-domain="${ch.key}" class="accordion-panel text-left border border-[var(--border)]">
-          <img src="${ch.img}" alt="${escapeHtml(ch.title)}" class="absolute inset-0 w-full h-full object-cover object-center" />
+          <img src="${ch.img}" alt="${escapeHtml(ch.title)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center" />
           <div class="panel-vignette absolute inset-0"></div>
           <div class="relative z-10 h-full p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
@@ -947,15 +978,16 @@
           filters.domain = b.dataset.homeDomain;
           filters.search = '';
           document.getElementById('search-input').value = '';
+          libraryDirty = false;
           switchSpace('library');
           renderLibraryControls();
-          renderLibraryFeed();
+          renderLibraryFeed(true);
         });
       });
 
       const recent = [...all].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)).slice(0, 6);
       const grid = document.getElementById('home-recent-grid');
-      grid.innerHTML = recent.map((r, i) => {
+      grid.innerHTML = recent.map(r => {
         const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
         return `
           <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 flex flex-col justify-between gap-4 cursor-pointer">
@@ -974,18 +1006,27 @@
             </div>
           </article>`;
       }).join('');
-      bindItemEvents(grid);
     }
 
     function renderStats() {
       const all = getAllRefs();
       const total = all.length;
-      const favCount = state.favs.filter(id => all.some(r => r.id === id)).length;
-      const readCount = state.read.filter(id => all.some(r => r.id === id)).length;
+      const idSet = new Set(all.map(r => r.id));
+      const favCount = state.favs.filter(id => idSet.has(id)).length;
+      const readCount = state.read.filter(id => idSet.has(id)).length;
       document.getElementById('nav-lib-count').textContent = total;
       document.getElementById('nav-lib-count-m').textContent = total;
       document.getElementById('hero-count-label').textContent = `${total} ÉTUDES COMPLÈTES VÉRIFIÉES`;
       document.getElementById('lib-progress-stat').textContent = `${readCount}/${total} LUES · ${favCount} FAVORI${favCount > 1 ? 'S' : ''}`;
+    }
+
+    function updateKeywordChipsActive() {
+      const currentQ = normalizeStr(filters.search.trim());
+      document.querySelectorAll('#popular-keywords button[data-kw-idx]').forEach(btn => {
+        const k = POPULAR_KEYWORDS[Number(btn.dataset.kwIdx)];
+        const active = k.typeFilter ? filters.type === k.typeFilter : (currentQ && currentQ === normalizeStr(k.query));
+        btn.className = `shrink-0 px-2.5 py-1 font-mono-ed text-[11px] border cursor-pointer transition-colors whitespace-nowrap ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-semibold' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
     }
 
     function renderLibraryControls() {
@@ -1005,7 +1046,7 @@
       domWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
         filters.domain = b.dataset.dom;
         renderLibraryControls();
-        renderLibraryFeed();
+        renderLibraryFeed(true);
       }));
 
       const kwWrap = document.getElementById('popular-keywords');
@@ -1031,7 +1072,7 @@
           document.getElementById('search-input').value = next;
         }
         renderLibraryControls();
-        renderLibraryFeed();
+        renderLibraryFeed(true);
       }));
 
       const tWrap = document.getElementById('type-chips');
@@ -1040,7 +1081,7 @@
         return `<button type="button" data-type="${o.v}"
           class="px-2.5 py-1 border cursor-pointer ${on ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${o.l}</button>`;
       }).join('');
-      tWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.type = b.dataset.type; renderLibraryControls(); renderLibraryFeed(); }));
+      tWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.type = b.dataset.type; renderLibraryControls(); renderLibraryFeed(true); }));
 
       const sWrap = document.getElementById('status-chips');
       sWrap.innerHTML = STATUS_OPTIONS.map(o => {
@@ -1048,7 +1089,7 @@
         return `<button type="button" data-status="${o.v}"
           class="px-2.5 py-1 border cursor-pointer ${on ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${o.l}</button>`;
       }).join('');
-      sWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.status = b.dataset.status; renderLibraryControls(); renderLibraryFeed(); }));
+      sWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { filters.status = b.dataset.status; renderLibraryControls(); renderLibraryFeed(true); }));
 
       document.querySelectorAll('.view-btn').forEach(btn => {
         const on = btn.dataset.view === filters.view;
@@ -1071,7 +1112,25 @@
         </div>`;
     }
 
-    function renderLibraryFeed() {
+    function renderLoadMoreBar(shown, total) {
+      if (shown >= total) return '';
+      const remaining = total - shown;
+      const nextBatch = Math.min(PAGE_STEP, remaining);
+      return `
+        <div class="pt-6 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-load-more" type="button"
+            class="px-6 py-2.5 font-mono-ed text-xs uppercase tracking-[0.16em] bg-[var(--foreground)] text-[var(--background)] font-semibold hover:opacity-85 cursor-pointer">
+            Afficher ${nextBatch} études supplémentaires (${remaining} restantes)
+          </button>
+          <button id="btn-load-all" type="button"
+            class="px-4 py-2.5 font-mono-ed text-xs uppercase tracking-[0.14em] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--foreground)] cursor-pointer">
+            Tout afficher (${total})
+          </button>
+        </div>`;
+    }
+
+    function renderLibraryFeed(resetLimit = true) {
+      if (resetLimit) visibleLimit = PAGE_STEP;
       const list = getFilteredRefs();
       currentFilteredList = list;
       const container = document.getElementById('main-content');
@@ -1092,14 +1151,16 @@
       if (!list.length) { container.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
 
+      const visible = list.slice(0, visibleLimit);
+
       if (filters.view === 'magazine') {
-        const lead = list[0];
-        const rest = list.slice(1);
+        const lead = visible[0];
+        const rest = visible.slice(1);
         const leadCh = CHAPTER_MAP[lead.domain] || CHAPTERS[0];
         let html = `
           <article data-id="${escapeHtml(lead.id)}" class="ed-article grid grid-cols-1 lg:grid-cols-12 border border-[var(--border)] bg-[var(--card)] cursor-pointer">
             <div class="lg:col-span-6 relative min-h-[240px] sm:min-h-[320px] overflow-hidden">
-              <img src="${leadCh.img}" alt="${escapeHtml(lead.title)}" class="ed-photo absolute inset-0 w-full h-full object-cover object-center" />
+              <img src="${leadCh.img}" alt="${escapeHtml(lead.title)}" loading="lazy" decoding="async" class="ed-photo absolute inset-0 w-full h-full object-cover object-center" />
               <div class="panel-vignette absolute inset-0"></div>
               <div class="absolute top-4 left-4 font-mono-ed text-[10px] uppercase tracking-[0.22em] on-photo bg-black/55 px-3 py-1">À la une · ${leadCh.short}</div>
               ${lead.metric ? `<div class="absolute bottom-4 left-4 right-4 font-serif-display italic text-xl on-photo">${escapeHtml(lead.metric)}</div>` : ''}
@@ -1122,7 +1183,7 @@
           </article>`;
 
         if (rest.length) {
-          html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]">${rest.map((r, i) => {
+          html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)]">${rest.map(r => {
             const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
             return `
               <article data-id="${escapeHtml(r.id)}" class="ed-article border-r border-b border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] p-6 flex flex-col justify-between gap-4 cursor-pointer">
@@ -1142,7 +1203,7 @@
               </article>`;
           }).join('')}</div>`;
         }
-        container.innerHTML = html;
+        container.innerHTML = html + renderLoadMoreBar(visible.length, list.length);
       } else if (filters.view === 'table') {
         container.innerHTML = `
           <div class="border border-[var(--border)] bg-[var(--card)] overflow-x-auto">
@@ -1157,7 +1218,7 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-[var(--border)]">
-                ${list.map(r => {
+                ${visible.map(r => {
                   const ch = CHAPTER_MAP[r.domain] || CHAPTERS[0];
                   return `
                     <tr data-id="${escapeHtml(r.id)}" class="hover:bg-[var(--content)] cursor-pointer">
@@ -1173,10 +1234,10 @@
                 }).join('')}
               </tbody>
             </table>
-          </div>`;
+          </div>` + renderLoadMoreBar(visible.length, list.length);
       } else {
         const byYear = {};
-        list.forEach(r => { (byYear[r.year] = byYear[r.year] || []).push(r); });
+        visible.forEach(r => { (byYear[r.year] = byYear[r.year] || []).push(r); });
         const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
         container.innerHTML = `<div class="space-y-10">${years.map(year => `
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4 border-t border-[var(--border)] pt-6">
@@ -1198,38 +1259,39 @@
                   </article>`;
               }).join('')}
             </div>
-          </div>`).join('')}</div>`;
+          </div>`).join('')}</div>` + renderLoadMoreBar(visible.length, list.length);
       }
-      bindItemEvents(container);
     }
 
-    function bindItemEvents(container) {
-      container.querySelectorAll('[data-id]').forEach(el => {
-        if (el.tagName === 'BUTTON') return;
-        el.addEventListener('click', (e) => {
-          const btn = e.target.closest('button[data-action]');
-          if (btn) {
-            e.stopPropagation();
-            if (btn.dataset.action === 'fav') toggleFav(btn.dataset.id);
-            if (btn.dataset.action === 'read') toggleRead(btn.dataset.id);
-            return;
-          }
-          openDrawer(el.dataset.id);
-        });
-      });
-    }
-
-    function toggleFav(id) {
+    function toggleFav(id, btnEl = null) {
       const i = state.favs.indexOf(id);
-      if (i >= 0) state.favs.splice(i, 1); else state.favs.push(id);
-      saveState(); renderStats(); renderLibraryFeed();
+      const isFav = i < 0;
+      if (isFav) state.favs.push(id); else state.favs.splice(i, 1);
+      saveState(); renderStats();
       if (activeRefId === id) updateDrawerButtons();
+      if (filters.status === 'fav') {
+        renderLibraryFeed(false);
+      } else if (btnEl) {
+        btnEl.textContent = isFav ? '★' : '☆';
+        btnEl.className = `px-2 py-0.5 border cursor-pointer ${isFav ? 'bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      } else if (activeSpace === 'library') {
+        renderLibraryFeed(false);
+      }
     }
-    function toggleRead(id) {
+    function toggleRead(id, btnEl = null) {
       const i = state.read.indexOf(id);
-      if (i >= 0) state.read.splice(i, 1); else state.read.push(id);
-      saveState(); renderStats(); renderLibraryFeed();
+      const isRead = i < 0;
+      if (isRead) state.read.push(id); else state.read.splice(i, 1);
+      saveState(); renderStats();
       if (activeRefId === id) updateDrawerButtons();
+      if (filters.status === 'read') {
+        renderLibraryFeed(false);
+      } else if (btnEl) {
+        btnEl.textContent = isRead ? '✓ LU' : 'À LIRE';
+        btnEl.className = `px-2 py-0.5 border cursor-pointer ${isRead ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      } else if (activeSpace === 'library') {
+        renderLibraryFeed(false);
+      }
     }
 
     // Reader Drawer + Live Full-Text XML Fetcher
@@ -1412,7 +1474,7 @@
       updateDrawerButtons();
 
       document.getElementById('drawer-scroll').scrollTop = 0;
-      document.getElementById('reader-progress').style.width = '0%';
+      document.getElementById('reader-progress').style.transform = 'scaleX(0)';
       const drawer = document.getElementById('detail-drawer');
       drawer.classList.remove('hidden'); drawer.classList.add('flex');
       requestAnimationFrame(() => drawer.classList.add('open'));
@@ -1445,23 +1507,56 @@
     });
     document.querySelectorAll('button[data-jump]').forEach(btn => btn.addEventListener('click', () => openDrawer(btn.dataset.jump)));
 
+    // Single delegated click handler for article cards & action buttons (0 per-card listeners)
+    function handleFeedClick(e) {
+      const loadMoreBtn = e.target.closest('#btn-load-more');
+      if (loadMoreBtn) {
+        visibleLimit += PAGE_STEP;
+        renderLibraryFeed(false);
+        return;
+      }
+      const loadAllBtn = e.target.closest('#btn-load-all');
+      if (loadAllBtn) {
+        visibleLimit = currentFilteredList.length;
+        renderLibraryFeed(false);
+        return;
+      }
+      const actionBtn = e.target.closest('button[data-action]');
+      if (actionBtn) {
+        e.stopPropagation();
+        if (actionBtn.dataset.action === 'fav') toggleFav(actionBtn.dataset.id, actionBtn);
+        if (actionBtn.dataset.action === 'read') toggleRead(actionBtn.dataset.id, actionBtn);
+        return;
+      }
+      const card = e.target.closest('[data-id]');
+      if (card && card.tagName !== 'BUTTON') {
+        openDrawer(card.dataset.id);
+      }
+    }
+    document.getElementById('main-content').addEventListener('click', handleFeedClick);
+    document.getElementById('home-recent-grid').addEventListener('click', handleFeedClick);
+
+    let searchTimer = null;
     document.getElementById('search-input').addEventListener('input', (e) => {
       filters.search = e.target.value;
-      renderLibraryControls();
-      renderLibraryFeed();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        updateKeywordChipsActive();
+        renderLibraryFeed(true);
+      }, 120);
     });
     document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
       filters.view = btn.dataset.view;
       renderLibraryControls();
-      renderLibraryFeed();
+      renderLibraryFeed(true);
     }));
     function resetFilters() {
       filters = { domain: 'all', search: '', type: 'all', status: 'all', tag: null, view: filters.view };
       document.getElementById('search-input').value = '';
       renderLibraryControls();
-      renderLibraryFeed();
+      renderLibraryFeed(true);
     }
-    document.getElementById('btn-clear-tag').addEventListener('click', () => { filters.tag = null; renderLibraryControls(); renderLibraryFeed(); });
+    document.getElementById('btn-clear-tag').addEventListener('click', () => { filters.tag = null; renderLibraryControls(); renderLibraryFeed(true); });
     document.getElementById('btn-reset-filters').addEventListener('click', resetFilters);
     document.getElementById('btn-empty-reset').addEventListener('click', resetFilters);
 
@@ -1474,10 +1569,18 @@
       box.classList.toggle('max-w-3xl', !isFull);
       e.currentTarget.textContent = isFull ? '⤡ Réduire' : '⤢ Plein écran';
     });
+    let scrollRaf = 0;
+    const progressEl = document.getElementById('reader-progress');
     document.getElementById('drawer-scroll').addEventListener('scroll', (e) => {
-      const el = e.target, max = el.scrollHeight - el.clientHeight;
-      document.getElementById('reader-progress').style.width = `${max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 0}%`;
-    });
+      if (scrollRaf) return;
+      const el = e.target;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        const max = el.scrollHeight - el.clientHeight;
+        const ratio = max > 0 ? Math.min(1, el.scrollTop / max) : 0;
+        progressEl.style.transform = `scaleX(${ratio})`;
+      });
+    }, { passive: true });
     document.getElementById('drawer-btn-fav').addEventListener('click', () => activeRefId && toggleFav(activeRefId));
     document.getElementById('drawer-btn-read').addEventListener('click', () => activeRefId && toggleRead(activeRefId));
     document.getElementById('drawer-btn-cite').addEventListener('click', () => {
@@ -1589,15 +1692,20 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { if (activeRefId) closeDrawer(); closeAdd(); }
       else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-        e.preventDefault(); switchSpace('library'); setTimeout(() => document.getElementById('search-input').focus(), 80);
+        e.preventDefault(); switchSpace('library'); setTimeout(() => document.getElementById('search-input').focus(), 40);
       }
     });
 
     function renderAll() {
+      buildSearchIndex();
       renderStats();
       renderHome();
-      renderLibraryControls();
-      renderLibraryFeed();
+      libraryDirty = true;
+      if (activeSpace === 'library') {
+        libraryDirty = false;
+        renderLibraryControls();
+        renderLibraryFeed(true);
+      }
     }
 
     async function bootstrap() {
