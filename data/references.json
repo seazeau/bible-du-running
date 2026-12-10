@@ -1,5 +1,42 @@
 [
   {
+    "id": "pmc-pmc8677617",
+    "pmcid": "PMC8677617",
+    "title": "Effects of Weather Parameters on Endurance Running Performance: Discipline-specific Analysis of 1258 Races",
+    "authors": "Mantzios K, Ioannou LG, Panagiotaki Z, Ziaka S, Périard JD, Racinais S, Nybo L, Flouris AD.",
+    "year": 2022,
+    "journal": "Medicine & Science in Sports & Exercise",
+    "doi": "10.1249/mss.0000000000002769",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8677617/",
+    "pdfUrl": "https://europepmc.org/backend/ptpmcrender.fcgi?accid=PMC8677617&blobtype=pdf",
+    "openAccess": true,
+    "domain": "nutrition",
+    "type": "Article scientifique",
+    "evidence": "A",
+    "metric": "-0,3 à -0,4 % / °C WBGT · 1 258 courses · 7 867 athlètes",
+    "summary": "Analyse météorologique de 1 258 courses d’endurance (marathon, 10 000 m, 5 000 m, 3 000 m steeple et marche) disputées entre 1936 et 2019 dans 42 pays (7 867 athlètes). Les conditions optimales pour la performance maximale se situent entre 7,5 °C et 15 °C WBGT (soit 10 °C à 17,5 °C de température de l’air) ; chaque degré WBGT en dehors de cette zone optimale réduit la performance de 0,3 % à 0,4 %.",
+    "takeaways": [
+      "Zone optimale de performance : 7,5 °C à 15 °C WBGT (équivalent à 10 °C–17,5 °C de température de l’air).",
+      "Chaque degré WBGT au-delà de la fenêtre optimale entraîne une perte de performance de 0,3 % à 0,4 %.",
+      "Le WBGT (qui combine température, humidité, vent et rayonnement solaire) prédit nettement mieux la performance (R² = 0,11–0,47) que la seule température de l’air (R² = 0,04–0,34).",
+      "Plus d’un quart (26 %) des grandes courses d’endurance — et près de la moitié hors marathon — se déroulent en chaleur modérée, forte ou extrême, justifiant des stratégies d’acclimatation et de refroidissement."
+    ],
+    "limits": "Données météorologiques issues de stations proches (8,9 ± 9,3 km en moyenne) et focalisation sur des athlètes d’élite en grandes compétitions.",
+    "tags": [
+      "chaleur",
+      "météo",
+      "WBGT",
+      "thermorégulation",
+      "marathon",
+      "10000m",
+      "5000m",
+      "open access",
+      "texte intégral",
+      "PDF",
+      "2022"
+    ]
+  },
+  {
     "id": "bakken-2022-norwegian-model",
     "title": "The Norwegian Model of Lactate Threshold Training and Lactate Controlled Approach to Training",
     "authors": "Bakken M (MD, 13:06 5000m)",
