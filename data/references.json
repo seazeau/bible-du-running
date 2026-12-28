@@ -10396,5 +10396,29 @@
       "PDF",
       "2026"
     ]
+  },
+  {
+    "id": "hal-tel-05798723",
+    "title": "Dynamic similarity during human running: Development and validation of a new dimensionless number",
+    "authors": "Nicolas Delattre",
+    "year": 2008,
+    "journal": "Thèse de doctorat (HAL/TEL) — Université de Lille  II",
+    "doi": "tel-05798723",
+    "url": "https://hal.science/tel-05798723v1",
+    "pdfUrl": "https://hal.science/tel-05798723/document",
+    "openAccess": true,
+    "domain": "physio",
+    "type": "Thèse de doctorat",
+    "evidence": "C",
+    "metric": "Thèse intégrale PDF · Université de Lille  II",
+    "summary": "Initially used in the fluid mechanics field, the dynamic similarity concept is applied here to human locomotion. This concept has already been the subject of studies focused on walking, with a wide spread of applications from anthropology, pathological walking, the study of inter-subject variability, or the study of different gravitational fields. However, few studies have dealt with the application of the concept to running. Our personal contribution is composed of three studies: 1) A first study showed that the Froude number (Nfr), like the Strouhal number (Str), was not sufficient for the determination of similar dynamic conditions during running. Nfr enabled inter-subject similarities to be obtained for antero-posterior parameters of the ground reaction force, whereas Str enabled the similarities to be obtained for temporal parameters. The combination of the two dimensionless numbers, Nfr and Str, could enable their respective effect to be cumulated. 2) Thereafter, a second study enabled a new dimensionless number to be highlighted from the mechanical energy exchange at the center of gravity of a simulated spring-mass model. This new dimensionless number, called Moretto-Delattre number (NMo-Dela), may be expressed as a function of Nfr and Str, and could enable dynamic similarity to be set during bouncing gaits (jumping, running, trotting) in both Humans and Animals. 3) Results of the second study being based on a computer simulation, our third study aimed to test NMo-Dela in vivo during human running. This last study showed that different-sized subjects switched from walking to running with very close values of NMo-Dela, and that NMo-Dela ensured an equivalent mechanical energy exchange from one subject to another. NMo-Dela could be reinvested in all the above-cited fields, from the study of the effects of anthropometry to the study of the effects of different gravitational fields. The spring-mass model having been used for human and animal locomotion, NMo-Dela could be applied to set dynamic similarity during bouncing gaits in both Humans and Animals.",
+    "takeaways": [],
+    "limits": "",
+    "tags": [
+      "thèse française",
+      "PDF intégral",
+      "HAL",
+      "2008"
+    ]
   }
 ]
